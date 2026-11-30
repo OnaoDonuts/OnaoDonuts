@@ -4955,3 +4955,21 @@ text-align: left !important;
         line-height: 1.75;
     }
 }
+
+/* 固定ボトムナビの下にフッター末尾を隠さないスクロール余白を確保 */
+@media (max-width: 991px) {
+    body {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 32px) !important;
+    }
+
+    .footer-area {
+        height: auto !important;
+        padding-bottom: 16px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 20px) !important;
+    }
+}
