@@ -201,19 +201,10 @@ body, h1, h2, h3, h4, h5, h6 {
     width: 100%;         /* スマホでは画面幅いっぱいに広がるように */
 }
 
-/* 検索フォーム内の見た目も少し微調整（ボタンとのバランス） */
-#searchForm {
-    display: flex;
-    gap: 10px;           /* 入力欄とボタンの間に少し隙間を作る */
-}
-
-#searchInput {
-    flex-grow: 1;        /* 入力欄が残りの幅を埋めるように */
-}
-
 #searchForm {
     display: flex !important;
     align-items: center !important;
+    gap: 10px;
     border: 1px solid #4b3e2a !important;
     border-radius: 50px !important;
     padding: 2px 8px 2px 15px !important;
@@ -891,13 +882,13 @@ body, h1, h2, h3, h4, h5, h6 {
     }
 }
 
-
 /* --------------------------------------------------------------------------
    人気のキーワード（スタイリッシュ・エッジ強調版） 
    -------------------------------------------------------------------------- */
 .popular-keywords {
     padding: 15px 0;
     text-align: center;
+    margin-bottom: 10px !important;
 }
 
 /* ラベル：さらにモダンな印象に */
@@ -925,7 +916,6 @@ body, h1, h2, h3, h4, h5, h6 {
     border: 1.5px solid #eaddd0; /* ★少しだけ太くして色を明確に */
     
     border-radius: 5px;      /* スタイリッシュな角丸 */
-    transition: all 0.25s ease;
     text-decoration: none !important;
     letter-spacing: 0.02em;
     box-shadow: 0 3px 5px rgba(0, 0, 0, 0.05) !important;
@@ -943,12 +933,6 @@ body, h1, h2, h3, h4, h5, h6 {
     transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(93, 64, 55, 0.1) !important;
 }
-
-/* 検索窓との隙間が気になる場合はここも調整 */
-.popular-keywords {
-    margin-bottom: 10px !important;
-}
-
 
 /* ==========================================================================
    検索ページ：図鑑風カードデザイン（完全版：画像潰れ解消）
@@ -1232,8 +1216,10 @@ body, h1, h2, h3, h4, h5, h6 {
 
 /* --- 6. スマホ版の微調整（さらに小さい画面用） --- */
 @media (max-width: 767px) {
-    .zukan-content { padding: 4px; }
-    .zukan-content { justify-content: flex-start; }
+    .zukan-content {
+        padding: 4px;
+        justify-content: flex-start;
+    }
 
     #results > .rs-card-col {
         margin-bottom: 12px !important;
@@ -1696,28 +1682,16 @@ body, h1, h2, h3, h4, h5, h6 {
 
 /* スライダーの文字を読みやすく、高級感を出す */
 .hero-content h2 {
-    text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.5) !important;
-    font-weight: 800 !important;
-        padding-top: 3px !important;    /* 文字の上下左右に数ピクセルの隙間を作る */
-    overflow: visible !important;    /* 枠からはみ出しても隠さないようにする */
-    display: inline-block !important; /* paddingを正しく効かせるため */
-}
-
-.hero-content p {
-    text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.6) !important;
-    font-weight: 600 !important;
-}
-
-/* --- スライダー内のテキスト（h2）を白く浮かせる --- */
-.hero-content h2 {
     color: #ffffff !important;
     font-size: 40px !important;      /* PCでのサイズ */
     font-weight: 800 !important;
     text-shadow: 2px 4px 15px rgba(0, 0, 0, 0.8) !important;
     margin-bottom: 10px !important;
+    padding-top: 3px !important;     /* 文字の上下左右に数ピクセルの隙間を作る */
+    overflow: visible !important;    /* 枠からはみ出しても隠さないようにする */
+    display: inline-block !important; /* paddingを正しく効かせるため */
 }
 
-/* --- スライダー内の説明文（p）を白く読みやすく --- */
 .hero-content p {
     color: #ffffff !important;
     font-size: 18px !important;
@@ -1893,23 +1867,11 @@ body, h1, h2, h3, h4, h5, h6 {
     }
 }
 
-/* --- カテゴリーエリア全体の左右に余白を作る --- */
-.top-catagory-area .container {
-    padding-left: 20px !important;  /* 左側の余白 */
-    padding-right: 20px !important; /* 右側の余白 */
-    max-width: 100%;               /* 画面幅いっぱいに広がるのを防ぐ（念のため） */
-}
-
  .best-receipe-area {
     margin-top: -5px !important; /* おすすめレシピの上の余白をゼロにする */
 }
 /* スマホ版ではもう少し広めに余白を取るとスッキリします */
 @media (max-width: 767px) {
-    .top-catagory-area .container {
-        padding-left: 15px !important;
-        padding-right: 15px !important;
-    }
-    
     /* 画像の横幅を微調整して、2列が綺麗に収まるようにする */
     .top-catagory-area .row {
         margin-left: -5px !important;
@@ -2772,6 +2734,8 @@ text-align: left !important;
     display: flex;
     align-items: center;
     justify-content: center; /* ← これを追加：水平方向の中央寄せ */
+    color: #8b7e74; /* 少し薄い茶色 */
+    font-size: 13px;
 }
 
 .onao-meta-inline span {
@@ -2782,15 +2746,6 @@ text-align: left !important;
 
 .meta-badge + .meta-badge {
     margin-left: 25px !important; 
-}
-
-
-/* メタ情報の行のスタイル */
-.onao-meta-inline {
-    display: flex;
-    align-items: center;
-    color: #8b7e74; /* 少し薄い茶色 */
-    font-size: 13px;
 }
 
 
@@ -3191,6 +3146,20 @@ text-align: left !important;
     .top-catagory-area, .best-receipe-area {
         padding-right: 0 !important;
         padding-left: 0 !important;
+    }
+}
+
+/* PC・タブレット幅でトップページの左右余白を共通コンテナに揃える */
+@media screen and (min-width: 768px) {
+    .hero-area {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .top-catagory-area .search-intro-cards-cream {
+        max-width: none;
+        margin-left: -15px !important;
+        margin-right: -15px !important;
     }
 }
 
