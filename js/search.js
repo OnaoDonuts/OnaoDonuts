@@ -3,15 +3,6 @@
  */
 
 let currentCategory = "0";
-let allRecipesData = []; 
-
-// カテゴリー番号と名前の対応表
-const categoryMap = {
-    "1": "ホームベーカリー",
-    "2": "こねないパン",
-    "3": "お菓子・惣菜パン",
-    "4": "成形"
-};
 
 function formatTime(totalMinutes) {
     if (!totalMinutes || totalMinutes === "0" || totalMinutes === "") return '---';
@@ -25,6 +16,11 @@ function formatTime(totalMinutes) {
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
     const clearBtn = document.getElementById('clearSearch');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const filterControls = ['timeFilter', 'difficultyFilter', 'sortOrder']
+        .map(id => document.getElementById(id))
+        .filter(Boolean);
+    const searchForm = document.getElementById('searchForm');
     
     const urlParams = new URLSearchParams(window.location.search);
     const catParam = urlParams.get('cat');    
@@ -37,18 +33,14 @@ document.addEventListener('DOMContentLoaded', () => {
         fetchAndDisplayRecipes("", "0");
     } else if (catParam || searchParam) {
         currentCategory = catParam || "0";
-        const initialQuery = searchParam || categoryMap[catParam] || "";
+        const initialQuery = searchParam || "";
         if (searchInput) {
             searchInput.value = initialQuery;
             sessionStorage.setItem('lastSearchQuery', initialQuery);
         }
         sessionStorage.setItem('lastCategory', currentCategory);
         
-        if (catParam) {
-            fetchAndDisplayRecipes("", currentCategory); 
-        } else {
-            fetchAndDisplayRecipes(initialQuery, currentCategory);
-        }
+        fetchAndDisplayRecipes(initialQuery, currentCategory);
     } 
     else {
         const lastQuery = sessionStorage.getItem('lastSearchQuery') || "";
@@ -56,6 +48,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (searchInput) searchInput.value = lastQuery;
         fetchAndDisplayRecipes(lastQuery, currentCategory);
     }
+
+    if (categoryFilter) categoryFilter.value = currentCategory;
 
     if (searchInput) {
         let timeoutId;
@@ -67,11 +61,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 300); 
         });
     }
+
+    if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', event => {
+            event.preventDefault();
+            sessionStorage.setItem('lastSearchQuery', searchInput.value);
+            fetchAndDisplayRecipes(searchInput.value, currentCategory);
+        });
+    }
+
+    if (categoryFilter) {
+        categoryFilter.addEventListener('change', () => {
+            currentCategory = categoryFilter.value;
+            sessionStorage.setItem('lastCategory', currentCategory);
+            fetchAndDisplayRecipes(searchInput?.value || '', currentCategory);
+        });
+    }
+
+    filterControls.forEach(control => {
+        control.addEventListener('change', () => {
+            fetchAndDisplayRecipes(searchInput?.value || '', currentCategory);
+        });
+    });
     
     if (clearBtn && searchInput) {
         clearBtn.addEventListener('click', () => {
             searchInput.value = "";
             currentCategory = "0";
+            if (categoryFilter) categoryFilter.value = "0";
+            [['timeFilter', 'all'], ['difficultyFilter', 'all'], ['sortOrder', 'newest']]
+                .forEach(([id, value]) => {
+                    const control = document.getElementById(id);
+                    if (control) control.value = value;
+                });
             sessionStorage.setItem('lastSearchQuery', "");
             sessionStorage.setItem('lastCategory', "0");
             fetchAndDisplayRecipes("", "0");
@@ -86,7 +108,6 @@ async function fetchAndDisplayRecipes(query = "", category = "0") {
     try {
         const response = await fetch('js/recipes.json');
         const data = await response.json();
-        allRecipesData = data; 
         
         const resultsDiv = document.getElementById('results');
         const countSpan = document.getElementById('searchCount');
@@ -94,19 +115,29 @@ async function fetchAndDisplayRecipes(query = "", category = "0") {
         if (!resultsDiv) return;
 
         const recipes = [...data];
-        recipes.sort((a, b) => {
-            const idA = parseInt(String(a.id).toLowerCase().replace('v', '')) || 0;
-            const idB = parseInt(String(b.id).toLowerCase().replace('v', '')) || 0;
-            return idB - idA;
-        });
 
         const toKatakana = (str) => str.replace(/[ぁ-ん]/g, s => String.fromCharCode(s.charCodeAt(0) + 0x60));
 
         const currentFavorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
+        const favoritesOnly = document.getElementById('favFilterBtn')?.classList.contains('is-filtering-fav') || false;
+        const timeFilter = document.getElementById('timeFilter')?.value || 'all';
+        const difficultyFilter = document.getElementById('difficultyFilter')?.value || 'all';
+        const sortOrder = document.getElementById('sortOrder')?.value || 'newest';
 
         const filtered = recipes.filter(recipe => {
             if (recipe.isShort === true) return false;
             let matchesCategory = category === "0" || (Array.isArray(recipe.category) ? recipe.category : [recipe.category]).some(c => String(c) === String(category));
+            if (!matchesCategory || (favoritesOnly && !currentFavorites.includes(recipe.id))) return false;
+
+            const totalMinutes = parseInt(recipe.time, 10);
+            if (timeFilter === 'under-120' && (!Number.isFinite(totalMinutes) || totalMinutes > 120)) return false;
+            if (timeFilter === '120-180' && (!Number.isFinite(totalMinutes) || totalMinutes <= 120 || totalMinutes > 180)) return false;
+            if (timeFilter === 'over-180' && (!Number.isFinite(totalMinutes) || totalMinutes <= 180)) return false;
+
+            const difficulty = parseInt(recipe.difficulty, 10) || 0;
+            if (difficultyFilter === 'easy' && (difficulty < 1 || difficulty > 2)) return false;
+            if (difficultyFilter === 'medium' && difficulty !== 3) return false;
+            if (difficultyFilter === 'hard' && (difficulty < 4 || difficulty > 5)) return false;
 
             let allIngs = [];
             if (recipe.ingredients) {
@@ -118,21 +149,34 @@ async function fetchAndDisplayRecipes(query = "", category = "0") {
             recipe._ingNames = allIngs.join(', ');
 
             const q = query.toLowerCase().trim();
-            if (!q) return matchesCategory;
+            if (!q) return true;
 
             const keywordStr = Array.isArray(recipe.keyword) ? recipe.keyword.join(' ') : (recipe.keyword || "");
             const searchTarget = toKatakana([recipe.name, recipe.title, recipe.comment, recipe._ingNames, keywordStr].join(' ').toLowerCase());
             const keywords = toKatakana(q).split(/[\s　]+/).filter(k => k.length > 0);
-            return matchesCategory && keywords.every(word => searchTarget.includes(word));
+            return keywords.every(word => searchTarget.includes(word));
+        });
+
+        filtered.sort((a, b) => {
+            if (sortOrder === 'fastest') {
+                return (parseInt(a.time, 10) || Number.MAX_SAFE_INTEGER) - (parseInt(b.time, 10) || Number.MAX_SAFE_INTEGER);
+            }
+            if (sortOrder === 'easiest') {
+                return (parseInt(a.difficulty, 10) || Number.MAX_SAFE_INTEGER) - (parseInt(b.difficulty, 10) || Number.MAX_SAFE_INTEGER);
+            }
+            const idA = parseInt(String(a.id).toLowerCase().replace('v', '')) || 0;
+            const idB = parseInt(String(b.id).toLowerCase().replace('v', '')) || 0;
+            return idB - idA;
         });
 
         resultsDiv.innerHTML = "";
         if (filtered.length === 0) {
             if (noResultsMsg) noResultsMsg.style.display = 'block';
-            if (countSpan) countSpan.innerHTML = `<strong>0</strong> 件のレシピが見つかりました`;
+            if (countSpan) countSpan.innerHTML = `${favoritesOnly ? 'お気に入り：' : ''}<strong>0</strong> 件のレシピが見つかりました`;
+            document.getElementById('list-json-ld')?.remove();
         } else {
             if (noResultsMsg) noResultsMsg.style.display = 'none';
-            if (countSpan) countSpan.innerHTML = `<strong>${filtered.length}</strong> 件のレシピが見つかりました`;
+            if (countSpan) countSpan.innerHTML = `${favoritesOnly ? 'お気に入り：' : ''}<strong>${filtered.length}</strong> 件のレシピが見つかりました`;
 
             filtered.forEach(recipe => {
                 const zukanNo = recipe.id.replace('v', '');
@@ -154,7 +198,7 @@ const heartHtml = `
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.${zukanNo}</span>
-<img src="https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg" alt="${recipe.name}のレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg" alt="${recipe.name}のレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -200,19 +244,18 @@ document.addEventListener('click', (e) => {
  */
 function filterFavorites() {
     const btn = document.getElementById('favFilterBtn');
+    const searchInput = document.getElementById('searchInput');
     
     // 1. もし現在「お気に入り表示中」なら、通常表示に戻す
     if (btn && btn.classList.contains('is-filtering-fav')) {
-        const searchInput = document.getElementById('searchInput');
-        const query = searchInput ? searchInput.value : "";
-        
         // ボタンを通常状態にリセット
         btn.innerHTML = '<i class="fa-solid fa-heart mr-2"></i> お気に入りレシピを表示';
         btn.style.backgroundColor = "#ff6b6b";
         btn.classList.remove('is-filtering-fav');
+        btn.setAttribute('aria-pressed', 'false');
         
         // 通常の検索表示を実行
-        fetchAndDisplayRecipes(query, currentCategory);
+        fetchAndDisplayRecipes(searchInput?.value || '', currentCategory);
         return;
     }
 
@@ -228,97 +271,10 @@ function filterFavorites() {
         btn.innerHTML = '<i class="fa-solid fa-rotate-left mr-2"></i> 全レシピ表示に戻る';
         btn.style.backgroundColor = "#9b9b9b"; // グレーに変更
         btn.classList.add('is-filtering-fav');
+        btn.setAttribute('aria-pressed', 'true');
     }
 
-    // データがなければ読み込み、あれば表示
-    if (allRecipesData.length === 0) {
-        fetch('js/recipes.json')
-            .then(res => res.json())
-            .then(data => {
-                allRecipesData = data;
-                renderFavoriteResults(favorites);
-            });
-    } else {
-        renderFavoriteResults(favorites);
-    }
-}
-
-/**
- * お気に入りレシピだけを描画する
- */
-function renderFavoriteResults(favorites) {
-    const resultsDiv = document.getElementById('results');
-    const countSpan = document.getElementById('searchCount');
-    const noResultsMsg = document.getElementById('noResults');
-
-    // 常に最新のストレージからお気に入りIDを取得
-    const currentFavs = JSON.parse(localStorage.getItem('onao_favorites')) || [];
-    const favRecipes = allRecipesData.filter(recipe => currentFavs.includes(recipe.id));
-
-    // カウント表示の更新
-    if (countSpan) {
-        countSpan.innerHTML = `<span style="color: #ff6b6b;"><i class="fa-solid fa-heart"></i> お気に入り</span> <strong>${favRecipes.length}</strong> 件を表示中`;
-    }
-
-    if (favRecipes.length === 0) {
-        if (noResultsMsg) noResultsMsg.style.display = 'block';
-        resultsDiv.innerHTML = '';
-        return;
-    }
-
-    if (noResultsMsg) noResultsMsg.style.display = 'none';
-    resultsDiv.innerHTML = '';
-    
-    favRecipes.forEach(recipe => {
-        // 材料テキストの生成
-        let allIngs = [];
-        if (recipe.ingredients) {
-            Object.keys(recipe.ingredients).forEach(key => {
-                if (Array.isArray(recipe.ingredients[key])) {
-                    recipe.ingredients[key].forEach(item => { if (item.name) allIngs.push(item.name); });
-                }
-            });
-        }
-        const ingredientText = allIngs.join(', ');
-        const zukanNo = recipe.id.replace('v', '');
-        const diff = parseInt(recipe.difficulty) || 0;
-        let starHtml = "";
-        for (let i = 1; i <= 5; i++) starHtml += (i <= diff) ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star" style="opacity: 0.3;"></i>';
-
-        const card = `
-            <div class="col-12 col-md-6 col-lg-3 mb-4 rs-card-col">
-            <a href="recipe-${recipe.id}.html" class="rs-link">
-<div class="zukan-card-inner">
-                        <div class="zukan-image-wrapper">
-                            <span class="zukan-no">No.${zukanNo}</span>
-<img src="https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg" alt="${recipe.name}のレシピ" loading="lazy">
-                        </div>
-                        <div class="zukan-content">
-                            <div class="zukan-meta-row">
-                                <div class="rs-meta-top-row">
-                                    <span class="rs-time"><i class="fa-regular fa-clock"></i> ${formatTime(recipe.time)}</span>
-                                    <span class="zukan-heart" onclick="toggleFavorite(event, '${recipe.id}')">
-                                        <i class="fa-heart fa-solid active"></i>
-                                    </span>
-                                </div>
-                                <div class="rs-meta-bottom-row">
-                                    <span class="zukan-difficulty"><span class="rs-lvl-label">難易度：</span>${starHtml}</span>
-                                </div>
-                            </div>
-                            <h3 class="zukan-title">${recipe.name}</h3>
-                            <p class="zukan-description">${ingredientText}</p>
-                        </div>
-                    </div>
-                </a>
-            </div>
-        `;
-        resultsDiv.insertAdjacentHTML('beforeend', card);
-    });
-
-    // スキーマの更新（もしあれば）
-    if (typeof updateListSchema === "function") {
-        updateListSchema(favRecipes);
-    }
+    fetchAndDisplayRecipes(searchInput?.value || '', currentCategory);
 }
 
 /**
@@ -349,15 +305,7 @@ function toggleFavorite(event, recipeId) {
     const searchInput = document.getElementById('searchInput');
     const query = searchInput ? searchInput.value : "";
     
-    // 今「お気に入り一覧」を表示しているかどうかで挙動を変える
-    const countText = document.getElementById('searchCount')?.textContent || "";
-    if (countText.includes("表示中")) {
-        // お気に入り一覧画面なら、消えたことを反映するために再描画
-        renderFavoriteResults(favorites);
-    } else {
-        // 通常の検索画面なら、ハートの色だけ変えるために再描画
-        fetchAndDisplayRecipes(query, currentCategory);
-    }
+    fetchAndDisplayRecipes(query, currentCategory);
 }
 
 /**

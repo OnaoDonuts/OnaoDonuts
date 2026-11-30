@@ -37,43 +37,50 @@
       "@type": "HowToStep",
       "name": "ホームベーカリーで生地を作る",
       "text": "ホームベーカリーに材料をセットして「生地コース」を選び、生地を作ります。コースが終わったら、次の作業に進みます。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-0"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-0",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-1.webp"
     },
     {
       "@type": "HowToStep",
       "name": "生地を取り出し、6分割する",
       "text": "生地を6等分します。できるだけ大きさをそろえておくと、焼き上がりもそろいやすくなります。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-1"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-1",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-2.webp"
     },
     {
       "@type": "HowToStep",
       "name": "生地の上下を折りたたむ",
       "text": "生地を上下から中央に向かって折りたたみ、形を整えます。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-2"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-2",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-3.webp"
     },
     {
       "@type": "HowToStep",
       "name": "生地を閉じる",
       "text": "折りたたんだ生地の表面を張らせるようにしながら、合わせた端をしっかり閉じます。表面をなめらかに整えておくと、この後に生地を伸ばしやすくなります。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-3"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-3",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-4.webp"
     },
     {
       "@type": "HowToStep",
       "name": "室温で10分おく",
       "text": "乾燥しないようにラップをして生地を休ませます。休ませることで生地がゆるみ、次の工程で無理なく伸ばしやすくなります。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-4"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-4",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-5.webp"
     },
     {
       "@type": "HowToStep",
       "name": "生地を50㎝の三角形に伸ばす",
       "text": "生地の中央から上側は横に広げるように伸ばし、下側は生地を少し引っ張りながら細く長く伸ばして、全体を50㎝ほどの三角形に整えます。上側は幅を広げすぎず、長さを出すように伸ばすのがポイントです。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-5"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-5",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-6.webp"
     },
     {
       "@type": "HowToStep",
       "name": "バターを包む",
       "text": "三角形に伸ばした生地の上部にバターをのせ、生地で包みます。バターがはみ出さないように、包んだ部分を閉じ、さらに両サイドの生地を中央に折りたたんで、しっかり閉じます。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-6"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-6",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-7.webp"
     },
     {
       "@type": "HowToStep",
@@ -106,7 +113,8 @@
       "@type": "HowToStep",
       "name": "オーブン220℃で10分、200℃で13分焼く",
       "text": "3分待った後、220℃で10分焼き、続けて200℃に下げて13分焼きます。表面がしっかり色づき、香ばしく焼き上がったら完成です。焼き時間は目安とし、ご家庭のオーブンに合わせて調整してください。",
-      "url": "https://onaodonuts.com/recipe-v109.html#step-0-11"
+      "url": "https://onaodonuts.com/recipe-v109.html#step-0-11",
+      "image": "https://onaodonuts.com/img/recipes/v109/step-12.webp"
     }
   ],
   "video": {
@@ -190,7 +198,7 @@
 </script>
 </head>
 
-<body>
+<body id="page-top" class="recipe-detail-page">
     <div id="preloader">
         <i class="circle-preloader"></i>
         <img src="img/core-img/donut_loading.png" alt="おなおドーナツを準備中...">
@@ -293,11 +301,18 @@
             </div>
         </div>
 
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="container-fluid mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
-                    <div class="onao-ingredients-card shadow-sm">
+                    <div id="ingredientsSection" class="onao-ingredients-card shadow-sm">
                         <div class="onao-section-title">
                             <h2>材料 <span class="yield-inline"><span id="yieldAmount">6</span><span class="yield-unit">個分</span></span></h2>
                         </div>
@@ -368,214 +383,225 @@
 
                 <!-- 作り方・動画・コラムエリア -->
                 <div class="col-12 col-lg-8 order-2 order-lg-1">
-                    <div class="onao-steps-side mb-4 shadow-sm"> 
+                    <div id="stepsSection" class="onao-steps-side mb-4 shadow-sm">
                         <div class="onao-section-title">
                             <h2>作り方</h2>
                         </div>
                         <div id="stepsList" class="mb-5" data-images-prerendered="1">
                             <div class="onao-section-title" id="生地"><h3>生地</h3></div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 1</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">1</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
+                                        <label class="custom-control-label" for="step-0-0"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">ホームベーカリーで生地を作る</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
-                                <label class="custom-control-label" for="step-0-0"></label>
-                            </div>
+                            <div class="step-description">ホームベーカリーに材料をセットして「生地コース」を選び、生地を作ります。コースが終わったら、次の作業に進みます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>ホームベーカリーで生地を作る</strong><br><br>ホームベーカリーに材料をセットして「生地コース」を選び、生地を作ります。コースが終わったら、次の作業に進みます。</div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-1.webp" alt="クラックロール：ホームベーカリーで生地を作る" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">2</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
+                                        <label class="custom-control-label" for="step-0-1"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を取り出し、6分割する</strong>
+                            </div>
+                            <div class="step-description">生地を6等分します。できるだけ大きさをそろえておくと、焼き上がりもそろいやすくなります。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-2.webp" alt="クラックロール：生地を取り出し、6分割する" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">3</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
+                                        <label class="custom-control-label" for="step-0-2"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地の上下を折りたたむ</strong>
+                            </div>
+                            <div class="step-description">生地を上下から中央に向かって折りたたみ、形を整えます。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-3.webp" alt="クラックロール：生地の上下を折りたたむ" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">4</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
+                                        <label class="custom-control-label" for="step-0-3"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を閉じる</strong>
+                            </div>
+                            <div class="step-description">折りたたんだ生地の表面を張らせるようにしながら、合わせた端をしっかり閉じます。表面をなめらかに整えておくと、この後に生地を伸ばしやすくなります。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-4.webp" alt="クラックロール：生地を閉じる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">5</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
+                                        <label class="custom-control-label" for="step-0-4"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">室温で10分おく</strong>
+                            </div>
+                            <div class="step-description">乾燥しないようにラップをして生地を休ませます。休ませることで生地がゆるみ、次の工程で無理なく伸ばしやすくなります。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-5.webp" alt="クラックロール：室温で10分おく" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">6</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
+                                        <label class="custom-control-label" for="step-0-5"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を50㎝の三角形に伸ばす（[動画 01:31]）</strong>
+                            </div>
+                            <div class="step-description">生地の中央から上側は横に広げるように伸ばし、下側は生地を少し引っ張りながら細く長く伸ばして、全体を50㎝ほどの三角形に整えます。上側は幅を広げすぎず、長さを出すように伸ばすのがポイントです。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-6.webp" alt="クラックロール：生地を50㎝の三角形に伸ばす" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">7</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
+                                        <label class="custom-control-label" for="step-0-6"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">バターを包む（[動画 02:14]）</strong>
+                            </div>
+                            <div class="step-description">三角形に伸ばした生地の上部にバターをのせ、生地で包みます。バターがはみ出さないように、包んだ部分を閉じ、さらに両サイドの生地を中央に折りたたんで、しっかり閉じます。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-7.webp" alt="クラックロール：バターを包む" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">8</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-7" aria-label="手順8を完了とする">
+                                        <label class="custom-control-label" for="step-0-7"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を巻き、天板にのせる</strong>
+                            </div>
+                            <div class="step-description">生地を上から下へ向かって巻き、巻き終わりを下にして天板にのせます。生地をきつく巻きすぎず、形を整えながら巻いていきます。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-8.webp" alt="クラックロール：生地を巻き、天板にのせる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">9</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-8" aria-label="手順9を完了とする">
+                                        <label class="custom-control-label" for="step-0-8"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">室温で60分おく</strong>
+                            </div>
+                            <div class="step-description">乾燥しないようにラップをして二次発酵させます。60分を目安に、生地がひとまわり大きくなり、ふっくらとしたら次の工程へ進みます。</div>
+                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-9.webp" alt="クラックロール：室温で60分おく" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">10</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-9" aria-label="手順10を完了とする">
+                                        <label class="custom-control-label" for="step-0-9"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">オーブンを220℃に予熱する</strong>
+                            </div>
+                            <div class="step-description">焼成前にオーブンを220℃に予熱しておきます。焼成温度までしっかり温めておくことで、生地を入れたときから高温で焼き始められます。</div>
                         </div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 2</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">11</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-10" aria-label="手順11を完了とする">
+                                        <label class="custom-control-label" for="step-0-10"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">霧吹きをして塩をかけ、オーブンに3分入れる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
-                                <label class="custom-control-label" for="step-0-1"></label>
-                            </div>
+                            <div class="step-description">生地の表面に霧吹きをして塩をふり、予熱したオーブンに入れます。表面に水分を与えた状態で焼き始めることで、生地が膨らむ間に表面が伸びやすくなり、ひび割れのあるパリッとした焼き上がりになります。ここではオーブンのスイッチを入れず、そのまま3分待ちます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を取り出し、6分割する</strong><br><br>生地を6等分します。できるだけ大きさをそろえておくと、焼き上がりもそろいやすくなります。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-11.webp" alt="クラックロール：霧吹きをして塩をかけ、オーブンに3分入れる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 3</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">12</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-11" aria-label="手順12を完了とする">
+                                        <label class="custom-control-label" for="step-0-11"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">オーブン220℃で10分、200℃で13分焼く</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
-                                <label class="custom-control-label" for="step-0-2"></label>
-                            </div>
+                            <div class="step-description">3分待った後、220℃で10分焼き、続けて200℃に下げて13分焼きます。表面がしっかり色づき、香ばしく焼き上がったら完成です。焼き時間は目安とし、ご家庭のオーブンに合わせて調整してください。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地の上下を折りたたむ</strong><br><br>生地を上下から中央に向かって折りたたみ、形を整えます。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 4</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
-                                <label class="custom-control-label" for="step-0-3"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を閉じる</strong><br><br>折りたたんだ生地の表面を張らせるようにしながら、合わせた端をしっかり閉じます。表面をなめらかに整えておくと、この後に生地を伸ばしやすくなります。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 5</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
-                                <label class="custom-control-label" for="step-0-4"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>室温で10分おく</strong><br><br>乾燥しないようにラップをして生地を休ませます。休ませることで生地がゆるみ、次の工程で無理なく伸ばしやすくなります。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 6</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
-                                <label class="custom-control-label" for="step-0-5"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を50㎝の三角形に伸ばす（[動画 01:31]）</strong><br><br>生地の中央から上側は横に広げるように伸ばし、下側は生地を少し引っ張りながら細く長く伸ばして、全体を50㎝ほどの三角形に整えます。上側は幅を広げすぎず、長さを出すように伸ばすのがポイントです。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 7</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
-                                <label class="custom-control-label" for="step-0-6"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>バターを包む（[動画 02:14]）</strong><br><br>三角形に伸ばした生地の上部にバターをのせ、生地で包みます。バターがはみ出さないように、包んだ部分を閉じ、さらに両サイドの生地を中央に折りたたんで、しっかり閉じます。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 8</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-7" aria-label="手順8を完了とする">
-                                <label class="custom-control-label" for="step-0-7"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を巻き、天板にのせる</strong><br><br>生地を上から下へ向かって巻き、巻き終わりを下にして天板にのせます。生地をきつく巻きすぎず、形を整えながら巻いていきます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-8.webp" alt="クラックロール：生地を巻き、天板にのせる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 9</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-8" aria-label="手順9を完了とする">
-                                <label class="custom-control-label" for="step-0-8"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>室温で60分おく</strong><br><br>乾燥しないようにラップをして二次発酵させます。60分を目安に、生地がひとまわり大きくなり、ふっくらとしたら次の工程へ進みます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-9.webp" alt="クラックロール：室温で60分おく" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 10</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-9" aria-label="手順10を完了とする">
-                                <label class="custom-control-label" for="step-0-9"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>オーブンを220℃に予熱する</strong><br><br>焼成前にオーブンを220℃に予熱しておきます。焼成温度までしっかり温めておくことで、生地を入れたときから高温で焼き始められます。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 11</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-10" aria-label="手順11を完了とする">
-                                <label class="custom-control-label" for="step-0-10"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>霧吹きをして塩をかけ、オーブンに3分入れる</strong><br><br>生地の表面に霧吹きをして塩をふり、予熱したオーブンに入れます。表面に水分を与えた状態で焼き始めることで、生地が膨らむ間に表面が伸びやすくなり、ひび割れのあるパリッとした焼き上がりになります。ここではオーブンのスイッチを入れず、そのまま3分待ちます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-11.webp" alt="クラックロール：霧吹きをして塩をかけ、オーブンに3分入れる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 12</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-11" aria-label="手順12を完了とする">
-                                <label class="custom-control-label" for="step-0-11"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>オーブン220℃で10分、200℃で13分焼く</strong><br><br>3分待った後、220℃で10分焼き、続けて200℃に下げて13分焼きます。表面がしっかり色づき、香ばしく焼き上がったら完成です。焼き時間は目安とし、ご家庭のオーブンに合わせて調整してください。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v109/step-12.webp" alt="クラックロール：オーブン220℃で10分、200℃で13分焼く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                         </div>
@@ -585,18 +611,16 @@
                         </div>
                         <div id="videoContainer" style="max-width: 100%; margin: 0 auto;">
                             <div class="embed-responsive embed-responsive-16by9" style="border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/lwEo7feF7Cw" allowfullscreen></iframe>
+                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/lwEo7feF7Cw" title="クラックロールの作り方動画" loading="lazy" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
                     
-                    <div id="recipeColumnSection" class="p-4 shadow-sm mb-4">
-                        <div class="onao-section-title mb-4">
-                            <h2>おいしく作るための<br>Tipsコラム</h2>
-                        </div>
-                        <div id="recipeColumn" class="column-text" style="line-height: 1.8; color: #4a3f35; white-space: pre-wrap; font-size: 1rem;">
-スチーム機能のない一般的なオーブンでも、表面にあの憧れのひび割れを！特別な道具を使わずに、綺麗なクラックを生み出す魔法の焼き方をご紹介します。 表面の美しいひび割れ（クラック）と、プレッツェルのような香ばしく引き締まった歯ごたえが魅力の『クラックロール』。独特のカリッとした食感と綺麗なひび割れを引き出すための「3つのコツ」をまとめました。<br><br><strong>①</strong> <strong>生地のコツ</strong><br>今回のレシピでは、パンらしいふんわり感だけでなく、歯ごたえと軽さを生み出すために<strong>強力粉に薄力粉をブレンド</strong> して生地を仕込むのがポイント。薄力粉を混ぜることでグルテンの形成が適度に抑えられ、歯切れの良さと噛み応えのある絶妙な食感を生み出します。<br><br><strong>②</strong> <strong>成形のコツ</strong><br>バターをしっかりと閉じ込めるために、まずは生地を<strong>長さ50cmほどの細長い二等辺三角形に伸ばす</strong>ことから始めます。底辺にバターを置いたら、両端を生地で優しく包み込み、<strong>強くもなく弱くもない加減</strong>（つまり普通くらいですね！）で転がすように巻いていくのが綺麗な形に仕上げるコツです。こうすることで、発酵時の生地の破れを防ぎ、均一なボリュームに膨らんでくれます。<br><br><strong>③</strong> <strong>焼成のコツ</strong><br>表面をピキピキに割るためには高温とスチームが不可欠ですが、スチーム機能がない場合は焼く直前に <strong>霧吹きをたっぷりかける（びしゃびしゃになるくらい）</strong>のがコツです。さらに、しっかり予熱したオーブンに入れ<strong>3分間待ってから加熱をスタートする</strong>ことで、表面の水分が程よく馴染んで生地の急激な乾燥を防ぎ、香ばしいクラスト（皮）と心地よいひび割れを生み出すことができます。<br><br>初めて作った時は「スチーム機能がない我が家のオーブンで本当にひび割れるのかしら…」と半信半疑でしたが、焼き上がりの見事なクラックを見て大感動！底に染み出たバターが揚げ焼き状態になってカリカリになった部分や、ちぎった中からじゅわっと広がる濃厚なコクは格別な味わいです！
+                    <div id="recipeColumnSection" class="search-intro-box search-intro-cream search-designed-box search-story-box mb-4">
+                        <h2 class="search-intro-title text-center">おいしく作るための<br>Tipsコラム</h2>
+                        <div id="recipeColumn" class="column-text search-intro-text search-intro-brown">
+スチーム機能のない一般的なオーブンでも、表面にあの憧れのひび割れを！特別な道具を使わずに、綺麗なクラックを生み出す魔法の焼き方をご紹介します。 表面の美しいひび割れ（クラック）と、プレッツェルのような香ばしく引き締まった歯ごたえが魅力の『クラックロール』。独特のカリッとした食感と綺麗なひび割れを引き出すための「3つのコツ」をまとめました。<br><br><strong class="tips-column-number">①</strong> <strong class="tips-column-title search-intro-card-title">生地のコツ</strong><br>今回のレシピでは、パンらしいふんわり感だけでなく、歯ごたえと軽さを生み出すために<strong>強力粉に薄力粉をブレンド</strong> して生地を仕込むのがポイント。薄力粉を混ぜることでグルテンの形成が適度に抑えられ、歯切れの良さと噛み応えのある絶妙な食感を生み出します。<br><br><strong class="tips-column-number">②</strong> <strong class="tips-column-title search-intro-card-title">成形のコツ</strong><br>バターをしっかりと閉じ込めるために、まずは生地を<strong>長さ50cmほどの細長い二等辺三角形に伸ばす</strong>ことから始めます。底辺にバターを置いたら、両端を生地で優しく包み込み、<strong>強くもなく弱くもない加減</strong>（つまり普通くらいですね！）で転がすように巻いていくのが綺麗な形に仕上げるコツです。こうすることで、発酵時の生地の破れを防ぎ、均一なボリュームに膨らんでくれます。<br><br><strong class="tips-column-number">③</strong> <strong class="tips-column-title search-intro-card-title">焼成のコツ</strong><br>表面をピキピキに割るためには高温とスチームが不可欠ですが、スチーム機能がない場合は焼く直前に <strong>霧吹きをたっぷりかける（びしゃびしゃになるくらい）</strong>のがコツです。さらに、しっかり予熱したオーブンに入れ<strong>3分間待ってから加熱をスタートする</strong>ことで、表面の水分が程よく馴染んで生地の急激な乾燥を防ぎ、香ばしいクラスト（皮）と心地よいひび割れを生み出すことができます。<br><br>初めて作った時は「スチーム機能がない我が家のオーブンで本当にひび割れるのかしら…」と半信半疑でしたが、焼き上がりの見事なクラックを見て大感動！底に染み出たバターが揚げ焼き状態になってカリカリになった部分や、ちぎった中からじゅわっと広がる濃厚なコクは格別な味わいです！
                         </div>
                     </div>
                     
@@ -779,7 +803,7 @@
 
 </div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -796,7 +820,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 </div>
     </div>
 

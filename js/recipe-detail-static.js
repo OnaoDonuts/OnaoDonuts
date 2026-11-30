@@ -53,6 +53,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // 2. 手順およびコラム内の「時間・分」をタイマー化 ＆ 「[動画 MM:SS]」をタイムスタンプ化
     enableStepLinks();
+    wrapTipsColumnCards();
+    moveStepVideoTimestampsToChips();
 
     // 3. タイマーの起動・停止ロジックをセットアップ
     setupTimer();
@@ -107,6 +109,82 @@ function enableStepLinks() {
             columnEl.innerHTML = colText;
         }
     }
+}
+
+/** 太字でマークされたTips見出しごとに、見出しと本文をカードにまとめる */
+function wrapTipsColumnCards() {
+    const column = document.getElementById('recipeColumn');
+    if (!column || column.querySelector('.tips-column-card')) return;
+
+    const html = column.innerHTML;
+    const headingPattern = /(?:<strong\s+class="tips-column-number"[^>]*>[\s\S]*?<\/strong>\s*)?<strong\s+class="tips-column-title[^\"]*"[^>]*>[\s\S]*?<\/strong>/gi;
+    const headings = [...html.matchAll(headingPattern)];
+    if (!headings.length) return;
+
+    const breakPattern = /(?:<br\s*\/?>\s*){2,}/gi;
+    const trimTrailingBreaks = value => value.replace(/(?:<br\s*\/?>\s*)+$/gi, '');
+    const trimLeadingBreaks = value => value.replace(/^(?:\s*<br\s*\/?>)+/i, '');
+
+    let intro = trimTrailingBreaks(html.slice(0, headings[0].index));
+    let cards = '';
+
+    headings.forEach((heading, index) => {
+        const start = heading.index;
+        let end = index + 1 < headings.length ? headings[index + 1].index : html.length;
+
+        // 最後のコツとまとめの間にある段落区切りでカードを閉じ、まとめを外に残す。
+        if (index === headings.length - 1) {
+            let lastBreak = -1;
+            for (const match of html.slice(start).matchAll(breakPattern)) {
+                lastBreak = start + match.index;
+            }
+            if (lastBreak > start + heading[0].length) end = lastBreak;
+        }
+
+        const cardContent = trimTrailingBreaks(html.slice(start, end));
+        if (cardContent) {
+            cards += `<div class="search-intro-card tips-column-card">${cardContent}</div>`;
+        }
+    });
+
+    const lastHeading = headings[headings.length - 1];
+    let summaryStart = html.length;
+    for (const match of html.slice(lastHeading.index).matchAll(breakPattern)) {
+        const candidate = lastHeading.index + match.index;
+        if (candidate > lastHeading.index + lastHeading[0].length) summaryStart = candidate;
+    }
+    const summary = summaryStart < html.length
+        ? trimLeadingBreaks(html.slice(summaryStart))
+        : '';
+
+    column.innerHTML = [intro, cards, summary].filter(Boolean).join('');
+}
+
+/** タイトル内の動画時刻を、タイトル直下のクリック可能なチップに移す */
+function moveStepVideoTimestampsToChips() {
+    document.querySelectorAll('#stepsSection .step-heading').forEach(heading => {
+        const title = heading.querySelector('.step-title');
+        if (!title || heading.querySelector('.step-video-chip')) return;
+
+        const match = title.textContent.match(/[（(]?\s*\[動画\s*(\d+:\d{2}(?::\d{2})?)\]\s*[)）]?/);
+        if (!match) return;
+
+        title.textContent = title.textContent.replace(match[0], '').trim();
+
+        const chip = document.createElement('span');
+        chip.className = 'video-timestamp step-video-chip';
+        chip.textContent = `動画 ${match[1]}`;
+        chip.setAttribute('role', 'link');
+        chip.setAttribute('tabindex', '0');
+        chip.setAttribute('aria-label', `動画 ${match[1]} から再生`);
+        chip.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                chip.click();
+            }
+        });
+        heading.appendChild(chip);
+    });
 }
 
 /**

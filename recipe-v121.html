@@ -43,7 +43,8 @@
       "@type": "HowToStep",
       "name": "ヨーグルトの水気を切る",
       "text": "100gのヨーグルトをキッチンペーパーなどで漉し、しっかり水気を切って、50gの水切りヨーグルトを作ります。水切りすると重さが大体半分くらいになりますが、ヨーグルトによって水切り後の重量が変わるため、50gを目安に調整してください。",
-      "url": "https://onaodonuts.com/recipe-v121.html#step-0-0"
+      "url": "https://onaodonuts.com/recipe-v121.html#step-0-0",
+      "image": "https://onaodonuts.com/img/recipes/v121/step-1.webp"
     },
     {
       "@type": "HowToStep",
@@ -61,19 +62,22 @@
       "@type": "HowToStep",
       "name": "バナナと冷凍マンゴーをヘラで潰す",
       "text": "バナナ2本と冷凍マンゴー半量（75g）をボウルに入れ、完全になめらかにせず、少し粒が残る程度に潰します。果物の食感が残るよう、潰しすぎないのがポイントです。残りのバナナと冷凍マンゴーはトッピングに使います。",
-      "url": "https://onaodonuts.com/recipe-v121.html#step-0-3"
+      "url": "https://onaodonuts.com/recipe-v121.html#step-0-3",
+      "image": "https://onaodonuts.com/img/recipes/v121/step-4.webp"
     },
     {
       "@type": "HowToStep",
       "name": "材料を加え、混ぜる",
       "text": "米油、卵、砂糖、水切りヨーグルトを加え、ホイッパーで全体がなめらかになるまで混ぜ合わせます。",
-      "url": "https://onaodonuts.com/recipe-v121.html#step-0-4"
+      "url": "https://onaodonuts.com/recipe-v121.html#step-0-4",
+      "image": "https://onaodonuts.com/img/recipes/v121/step-5.webp"
     },
     {
       "@type": "HowToStep",
       "name": "粉類をふるう",
       "text": "強力粉、米粉、塩、ベーキングパウダー、重曹、シナモンを合わせてふるっておきます。粉類を均一にしておくことで、この後の生地に混ぜ合わせやすくなります。",
-      "url": "https://onaodonuts.com/recipe-v121.html#step-0-5"
+      "url": "https://onaodonuts.com/recipe-v121.html#step-0-5",
+      "image": "https://onaodonuts.com/img/recipes/v121/step-6.webp"
     },
     {
       "@type": "HowToStep",
@@ -100,7 +104,8 @@
       "@type": "HowToStep",
       "name": "オーブン190℃で60分、さらに200℃で15分焼く",
       "text": "まず190℃で60分焼き、さらに200℃に上げて15分焼きます。表面に焼き色がついたら、焦げないようにアルミホイルをかぶせます。果物をたっぷり使った水分の多い生地なので、竹串を刺して生地がついてこないことを確認して焼き上げます。焼き時間は目安とし、ご家庭のオーブンに合わせて調整してください。",
-      "url": "https://onaodonuts.com/recipe-v121.html#step-0-9"
+      "url": "https://onaodonuts.com/recipe-v121.html#step-0-9",
+      "image": "https://onaodonuts.com/img/recipes/v121/step-10.webp"
     }
   ],
   "video": {
@@ -180,7 +185,7 @@
 </script>
 </head>
 
-<body>
+<body id="page-top" class="recipe-detail-page">
     <div id="preloader">
         <i class="circle-preloader"></i>
         <img src="img/core-img/donut_loading.png" alt="おなおドーナツを準備中...">
@@ -283,11 +288,18 @@
             </div>
         </div>
 
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="container-fluid mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
-                    <div class="onao-ingredients-card shadow-sm">
+                    <div id="ingredientsSection" class="onao-ingredients-card shadow-sm">
                         <div class="onao-section-title">
                             <h2>材料</h2>
                         </div>
@@ -394,180 +406,188 @@
 
                 <!-- 作り方・動画・コラムエリア -->
                 <div class="col-12 col-lg-8 order-2 order-lg-1">
-                    <div class="onao-steps-side mb-4 shadow-sm"> 
+                    <div id="stepsSection" class="onao-steps-side mb-4 shadow-sm">
                         <div class="onao-section-title">
                             <h2>作り方</h2>
                         </div>
                         <div id="stepsList" class="mb-5" data-images-prerendered="1">
                             <div class="onao-section-title" id="生地"><h3>生地</h3></div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 1</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">1</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
+                                        <label class="custom-control-label" for="step-0-0"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">ヨーグルトの水気を切る</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
-                                <label class="custom-control-label" for="step-0-0"></label>
-                            </div>
+                            <div class="step-description">100gのヨーグルトをキッチンペーパーなどで漉し、しっかり水気を切って、50gの水切りヨーグルトを作ります。水切りすると重さが大体半分くらいになりますが、ヨーグルトによって水切り後の重量が変わるため、50gを目安に調整してください。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>ヨーグルトの水気を切る</strong><br><br>100gのヨーグルトをキッチンペーパーなどで漉し、しっかり水気を切って、50gの水切りヨーグルトを作ります。水切りすると重さが大体半分くらいになりますが、ヨーグルトによって水切り後の重量が変わるため、50gを目安に調整してください。</div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-1.webp" alt="米粉のクイックブレッド：ヨーグルトの水気を切る" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">2</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
+                                        <label class="custom-control-label" for="step-0-1"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">型にオーブンシートを敷く</strong>
+                            </div>
+                            <div class="step-description">型に合わせてオーブンシートを敷いておきます。焼き上がった生地を型から取り出しやすくするため、底面と側面を覆っておきます。</div>
                         </div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 2</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">3</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
+                                        <label class="custom-control-label" for="step-0-2"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">オーブンを190℃に予熱する</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
-                                <label class="custom-control-label" for="step-0-1"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>型にオーブンシートを敷く</strong><br><br>型に合わせてオーブンシートを敷いておきます。焼き上がった生地を型から取り出しやすくするため、底面と側面を覆っておきます。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 3</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
-                                <label class="custom-control-label" for="step-0-2"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>オーブンを190℃に予熱する</strong><br><br>生地ができたらすぐに焼けるよう、あらかじめ190℃に予熱しておきます。</div>
+                            <div class="step-description">生地ができたらすぐに焼けるよう、あらかじめ190℃に予熱しておきます。</div>
                         </div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 4</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">4</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
+                                        <label class="custom-control-label" for="step-0-3"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">バナナと冷凍マンゴーをヘラで潰す（[動画 01:01]）</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
-                                <label class="custom-control-label" for="step-0-3"></label>
-                            </div>
+                            <div class="step-description">バナナ2本と冷凍マンゴー半量（75g）をボウルに入れ、完全になめらかにせず、少し粒が残る程度に潰します。果物の食感が残るよう、潰しすぎないのがポイントです。残りのバナナと冷凍マンゴーはトッピングに使います。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>バナナと冷凍マンゴーをヘラで潰す（[動画 01:01]）</strong><br><br>バナナ2本と冷凍マンゴー半量（75g）をボウルに入れ、完全になめらかにせず、少し粒が残る程度に潰します。果物の食感が残るよう、潰しすぎないのがポイントです。残りのバナナと冷凍マンゴーはトッピングに使います。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-4.webp" alt="米粉のクイックブレッド：バナナと冷凍マンゴーをヘラで潰す" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 5</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">5</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
+                                        <label class="custom-control-label" for="step-0-4"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">材料を加え、混ぜる（[動画 01:33]）</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
-                                <label class="custom-control-label" for="step-0-4"></label>
-                            </div>
+                            <div class="step-description">米油、卵、砂糖、水切りヨーグルトを加え、ホイッパーで全体がなめらかになるまで混ぜ合わせます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>材料を加え、混ぜる（[動画 01:33]）</strong><br><br>米油、卵、砂糖、水切りヨーグルトを加え、ホイッパーで全体がなめらかになるまで混ぜ合わせます。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-5.webp" alt="米粉のクイックブレッド：材料を加え、混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 6</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">6</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
+                                        <label class="custom-control-label" for="step-0-5"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">粉類をふるう</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
-                                <label class="custom-control-label" for="step-0-5"></label>
-                            </div>
+                            <div class="step-description">強力粉、米粉、塩、ベーキングパウダー、重曹、シナモンを合わせてふるっておきます。粉類を均一にしておくことで、この後の生地に混ぜ合わせやすくなります。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>粉類をふるう</strong><br><br>強力粉、米粉、塩、ベーキングパウダー、重曹、シナモンを合わせてふるっておきます。粉類を均一にしておくことで、この後の生地に混ぜ合わせやすくなります。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-6.webp" alt="米粉のクイックブレッド：粉類をふるう" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 7</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">7</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
+                                        <label class="custom-control-label" for="step-0-6"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">粉類を加えて混ぜる（[動画 02:16]）</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
-                                <label class="custom-control-label" for="step-0-6"></label>
-                            </div>
+                            <div class="step-description">粉類を加え、ヘラでさっくり混ぜ合わせます。捏ねる必要はなく、粉気がなくなる程度まで混ぜればOKです。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>粉類を加えて混ぜる（[動画 02:16]）</strong><br><br>粉類を加え、ヘラでさっくり混ぜ合わせます。捏ねる必要はなく、粉気がなくなる程度まで混ぜればOKです。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-7.webp" alt="米粉のクイックブレッド：粉類を加えて混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-7.webp" alt="米粉のクイックブレッド：粉類を加えて混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 8</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">8</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-7" aria-label="手順8を完了とする">
+                                        <label class="custom-control-label" for="step-0-7"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">胡桃を加えて混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-7" aria-label="手順8を完了とする">
-                                <label class="custom-control-label" for="step-0-7"></label>
-                            </div>
+                            <div class="step-description">胡桃を加え、全体に行き渡るように混ぜ合わせます。果物の水分で生地がゆるめになりやすいですが、このレシピではそのまま型に入れて焼きます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>胡桃を加えて混ぜる</strong><br><br>胡桃を加え、全体に行き渡るように混ぜ合わせます。果物の水分で生地がゆるめになりやすいですが、このレシピではそのまま型に入れて焼きます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-8.webp" alt="米粉のクイックブレッド：胡桃を加えて混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-8.webp" alt="米粉のクイックブレッド：胡桃を加えて混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 9</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">9</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-8" aria-label="手順9を完了とする">
+                                        <label class="custom-control-label" for="step-0-8"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">型に生地を流し入れ、果物をトッピングする</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-8" aria-label="手順9を完了とする">
-                                <label class="custom-control-label" for="step-0-8"></label>
-                            </div>
+                            <div class="step-description">型に生地を流し入れ、残しておいたマンゴーとバナナを表面にのせます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>型に生地を流し入れ、果物をトッピングする</strong><br><br>型に生地を流し入れ、残しておいたマンゴーとバナナを表面にのせます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-9.webp" alt="米粉のクイックブレッド：型に生地を流し入れ、果物をトッピングする" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-9.webp" alt="米粉のクイックブレッド：型に生地を流し入れ、果物をトッピングする" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 10</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">10</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-9" aria-label="手順10を完了とする">
+                                        <label class="custom-control-label" for="step-0-9"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">オーブン190℃で60分、さらに200℃で15分焼く</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-9" aria-label="手順10を完了とする">
-                                <label class="custom-control-label" for="step-0-9"></label>
-                            </div>
+                            <div class="step-description">まず190℃で60分焼き、さらに200℃に上げて15分焼きます。表面に焼き色がついたら、焦げないようにアルミホイルをかぶせます。果物をたっぷり使った水分の多い生地なので、竹串を刺して生地がついてこないことを確認して焼き上げます。焼き時間は目安とし、ご家庭のオーブンに合わせて調整してください。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>オーブン190℃で60分、さらに200℃で15分焼く</strong><br><br>まず190℃で60分焼き、さらに200℃に上げて15分焼きます。表面に焼き色がついたら、焦げないようにアルミホイルをかぶせます。果物をたっぷり使った水分の多い生地なので、竹串を刺して生地がついてこないことを確認して焼き上げます。焼き時間は目安とし、ご家庭のオーブンに合わせて調整してください。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v121/step-10.webp" alt="米粉のクイックブレッド：オーブン190℃で60分、さらに200℃で15分焼く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                         </div>
@@ -577,18 +597,16 @@
                         </div>
                         <div id="videoContainer" style="max-width: 100%; margin: 0 auto;">
                             <div class="embed-responsive embed-responsive-16by9" style="border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/yL9Vs1vCJhY" allowfullscreen></iframe>
+                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/yL9Vs1vCJhY" title="米粉のクイックブレッドの作り方動画" loading="lazy" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
                     
-                    <div id="recipeColumnSection" class="p-4 shadow-sm mb-4">
-                        <div class="onao-section-title mb-4">
-                            <h2>おいしく作るための<br>Tipsコラム</h2>
-                        </div>
-                        <div id="recipeColumn" class="column-text" style="line-height: 1.8; color: #4a3f35; white-space: pre-wrap; font-size: 1rem;">
-『クイックブレッド』はその昔、アメリカの開拓時代に「イーストなしで手早く作れる主食」として生まれた歴史あるおうちパン。発酵時間がいらないので、思い立ったらすぐに作れるのが最大の魅力です！外はサクッと、中はしっとりもっちりした食感に仕上げるための「3つのコツ」をまとめました。<br><br><strong>①</strong> <strong>発酵なしで生地を膨らませるコツ</strong><br>「パンを作りたいけれど発酵を待つ時間がない…」そんなときにおすすめなのが、イースト不要のクイックブレッドです！今回は膨張剤として<strong>ベーキングパウダーと重曹をダブル使いしています。</strong>水分と加熱に素早く反応してガスを発生させるベーキングパウダーに対し、重曹は熱分解によって気泡を作り出し、独特の香ばしい風味や素朴な焼き色を生み出します。<strong>性質の異なる2つの膨張剤を組み合わせることで、発酵なしでもふっくらバランス良く膨らませて</strong>いきます。捏ねる作業も不要で、ボウルでどんどん混ぜていくだけなのも嬉しいポイントですね。<br><br><strong>②</strong> <strong>ギルトフリーな生地</strong><br>今回の生地は、バターを控えて<strong>水切りヨーグルト</strong>でリッチなコクをプラスし、粉の半分に<strong>米粉</strong>を使っています。食べたあとの罪悪感がない「ギルトフリー」な仕上がりが魅力なのですが、一つ覚えておきたい特徴があります。それは、<strong>米粉は強力粉と違って、水分をキープする『グルテン』を作ることができない</strong>ということ。そのため、果物の水分を吸い込むと<strong>生地が少しゆるく（ダレやすく）なりやすい性質</strong>があります。今回も冷凍マンゴーの水分が少し多く、ゆるめの生地になりました。もし生地のゆるさが気になるときは、強力粉の割合を少し増やして調整するのがおすすめです。<br><br><strong>③</strong> <strong>水分を飛ばして香ばしく焼く</strong><br>今回は生地の中にバナナや冷凍マンゴーをたっぷり潰して混ぜ込んでいるため、とてもフルーティーでジューシーな生地になっています。水分が多い生地なので、生焼けを防ぐために<strong>60〜80分</strong>と、じっくり焼き上げるのがコツ。こうすることで、中はしっとり、周りは香ばしい焼き色に仕上がります。<strong>竹串を刺して生地がくっついてこなければ、焼き上がり</strong>の合図です。使う型やご家庭のオーブンによって火加減や時間はご調整ください。<br><br>ぜひ動画の映像も合わせて、生地の合わせ方や焼き上がりの状態などを確認しながら作ってみてください。混ぜるだけで気楽にチャレンジできるのがこのパンの魅力ですね！
+                    <div id="recipeColumnSection" class="search-intro-box search-intro-cream search-designed-box search-story-box mb-4">
+                        <h2 class="search-intro-title text-center">おいしく作るための<br>Tipsコラム</h2>
+                        <div id="recipeColumn" class="column-text search-intro-text search-intro-brown">
+『クイックブレッド』はその昔、アメリカの開拓時代に「イーストなしで手早く作れる主食」として生まれた歴史あるおうちパン。発酵時間がいらないので、思い立ったらすぐに作れるのが最大の魅力です！外はサクッと、中はしっとりもっちりした食感に仕上げるための「3つのコツ」をまとめました。<br><br><strong class="tips-column-number">①</strong> <strong class="tips-column-title search-intro-card-title">発酵なしで生地を膨らませるコツ</strong><br>「パンを作りたいけれど発酵を待つ時間がない…」そんなときにおすすめなのが、イースト不要のクイックブレッドです！今回は膨張剤として<strong>ベーキングパウダーと重曹をダブル使いしています。</strong>水分と加熱に素早く反応してガスを発生させるベーキングパウダーに対し、重曹は熱分解によって気泡を作り出し、独特の香ばしい風味や素朴な焼き色を生み出します。<strong>性質の異なる2つの膨張剤を組み合わせることで、発酵なしでもふっくらバランス良く膨らませて</strong>いきます。捏ねる作業も不要で、ボウルでどんどん混ぜていくだけなのも嬉しいポイントですね。<br><br><strong class="tips-column-number">②</strong> <strong class="tips-column-title search-intro-card-title">ギルトフリーな生地</strong><br>今回の生地は、バターを控えて<strong>水切りヨーグルト</strong>でリッチなコクをプラスし、粉の半分に<strong>米粉</strong>を使っています。食べたあとの罪悪感がない「ギルトフリー」な仕上がりが魅力なのですが、一つ覚えておきたい特徴があります。それは、<strong>米粉は強力粉と違って、水分をキープする『グルテン』を作ることができない</strong>ということ。そのため、果物の水分を吸い込むと<strong>生地が少しゆるく（ダレやすく）なりやすい性質</strong>があります。今回も冷凍マンゴーの水分が少し多く、ゆるめの生地になりました。もし生地のゆるさが気になるときは、強力粉の割合を少し増やして調整するのがおすすめです。<br><br><strong class="tips-column-number">③</strong> <strong class="tips-column-title search-intro-card-title">水分を飛ばして香ばしく焼く</strong><br>今回は生地の中にバナナや冷凍マンゴーをたっぷり潰して混ぜ込んでいるため、とてもフルーティーでジューシーな生地になっています。水分が多い生地なので、生焼けを防ぐために<strong>60〜80分</strong>と、じっくり焼き上げるのがコツ。こうすることで、中はしっとり、周りは香ばしい焼き色に仕上がります。<strong>竹串を刺して生地がくっついてこなければ、焼き上がり</strong>の合図です。使う型やご家庭のオーブンによって火加減や時間はご調整ください。<br><br>ぜひ動画の映像も合わせて、生地の合わせ方や焼き上がりの状態などを確認しながら作ってみてください。混ぜるだけで気楽にチャレンジできるのがこのパンの魅力ですね！
                         </div>
                     </div>
                     
@@ -771,7 +789,7 @@
 
 </div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -788,7 +806,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 </div>
     </div>
 

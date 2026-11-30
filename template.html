@@ -73,7 +73,7 @@
 </script>
 </head>
 
-<body>
+<body id="page-top" class="recipe-detail-page">
     <div id="preloader">
         <i class="circle-preloader"></i>
         <img src="img/core-img/donut_loading.png" alt="おなおドーナツを準備中...">
@@ -131,11 +131,18 @@
             </div>
         </div>
 
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="container-fluid mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
-                    <div class="onao-ingredients-card shadow-sm">
+                    <div id="ingredientsSection" class="onao-ingredients-card shadow-sm">
                         <div class="onao-section-title">
                             <h2>材料{{ yield_heading }}</h2>
                         </div>
@@ -158,7 +165,7 @@
 
                 <!-- 作り方・動画・コラムエリア -->
                 <div class="col-12 col-lg-8 order-2 order-lg-1">
-                    <div class="onao-steps-side mb-4 shadow-sm"> 
+                    <div id="stepsSection" class="onao-steps-side mb-4 shadow-sm">
                         <div class="onao-section-title">
                             <h2>作り方</h2>
                         </div>
@@ -171,17 +178,15 @@
                         </div>
                         <div id="videoContainer" style="max-width: 100%; margin: 0 auto;">
                             <div class="embed-responsive embed-responsive-16by9" style="border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/{{ youtube }}" allowfullscreen></iframe>
+                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/{{ youtube }}" title="{{ name }}の作り方動画" loading="lazy" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
                     {% if column %}
-                    <div id="recipeColumnSection" class="p-4 shadow-sm mb-4">
-                        <div class="onao-section-title mb-4">
-                            <h2>おいしく作るための<br>Tipsコラム</h2>
-                        </div>
-                        <div id="recipeColumn" class="column-text" style="line-height: 1.8; color: #4a3f35; white-space: pre-wrap; font-size: 1rem;">
+                    <div id="recipeColumnSection" class="search-intro-box search-intro-cream search-designed-box search-story-box mb-4">
+                        <h2 class="search-intro-title text-center">おいしく作るための<br>Tipsコラム</h2>
+                        <div id="recipeColumn" class="column-text search-intro-text search-intro-brown">
 {{ column }}
                         </div>
                     </div>

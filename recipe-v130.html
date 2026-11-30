@@ -131,7 +131,7 @@
 </script>
 </head>
 
-<body>
+<body id="page-top" class="recipe-detail-page">
     <div id="preloader">
         <i class="circle-preloader"></i>
         <img src="img/core-img/donut_loading.png" alt="おなおドーナツを準備中...">
@@ -234,11 +234,18 @@
             </div>
         </div>
 
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="container-fluid mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
-                    <div class="onao-ingredients-card shadow-sm">
+                    <div id="ingredientsSection" class="onao-ingredients-card shadow-sm">
                         <div class="onao-section-title">
                             <h2>材料</h2>
                         </div>
@@ -303,61 +310,64 @@
 
                 <!-- 作り方・動画・コラムエリア -->
                 <div class="col-12 col-lg-8 order-2 order-lg-1">
-                    <div class="onao-steps-side mb-4 shadow-sm"> 
+                    <div id="stepsSection" class="onao-steps-side mb-4 shadow-sm">
                         <div class="onao-section-title">
                             <h2>作り方</h2>
                         </div>
                         <div id="stepsList" class="mb-5" data-images-prerendered="1">
                             <div class="onao-section-title" id="生地"><h3>生地</h3></div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 1</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">1</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
+                                        <label class="custom-control-label" for="step-0-0"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">冷たいお水、冷たい牛乳を準備する</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
-                                <label class="custom-control-label" for="step-0-0"></label>
-                            </div>
+                            <div class="step-description">お水と牛乳は冷たいものを使います。ホームベーカリーは捏ねている間にモーターの熱で生地の温度が上がりやすいため、冷たい液体を使って生地の温度が上がりすぎないようにします。特に室温が高いときは、冷たい仕込み水を使うのがおすすめです。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>冷たいお水、冷たい牛乳を準備する</strong><br><br>お水と牛乳は冷たいものを使います。ホームベーカリーは捏ねている間にモーターの熱で生地の温度が上がりやすいため、冷たい液体を使って生地の温度が上がりすぎないようにします。特に室温が高いときは、冷たい仕込み水を使うのがおすすめです。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v130/step-1.webp" alt="HBで最高の食パン：冷たいお水、冷たい牛乳を準備する" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v130/step-1.webp" alt="HBで最高の食パン：冷たいお水、冷たい牛乳を準備する" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 2</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">2</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
+                                        <label class="custom-control-label" for="step-0-1"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">材料を全てケースに入れる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
-                                <label class="custom-control-label" for="step-0-1"></label>
-                            </div>
+                            <div class="step-description">強力粉、砂糖、塩、バターなどの材料をホームベーカリーのケースに入れます。強力粉は「春よ恋」がおすすめです。イーストと塩は離して入れておくと、イーストが塩に直接触れた状態を避けられます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>材料を全てケースに入れる</strong><br><br>強力粉、砂糖、塩、バターなどの材料をホームベーカリーのケースに入れます。強力粉は「春よ恋」がおすすめです。イーストと塩は離して入れておくと、イーストが塩に直接触れた状態を避けられます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v130/step-2.webp" alt="HBで最高の食パン：材料を全てケースに入れる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v130/step-2.webp" alt="HBで最高の食パン：材料を全てケースに入れる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 3</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">3</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
+                                        <label class="custom-control-label" for="step-0-2"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">ホームベーカリーの「食パンコース」で焼く</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
-                                <label class="custom-control-label" for="step-0-2"></label>
-                            </div>
+                            <div class="step-description">今回は早焼きコースではなく、通常の「食パンコース」を使います。じっくり時間をかけて発酵・焼成することで、小麦の風味を引き出しながら、しっとりとした食パンに仕上げます。焼き上がったら、ケースから取り出して冷まします。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>ホームベーカリーの「食パンコース」で焼く</strong><br><br>今回は早焼きコースではなく、通常の「食パンコース」を使います。じっくり時間をかけて発酵・焼成することで、小麦の風味を引き出しながら、しっとりとした食パンに仕上げます。焼き上がったら、ケースから取り出して冷まします。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v130/step-3.webp" alt="HBで最高の食パン：ホームベーカリーの「食パンコース」で焼く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v130/step-3.webp" alt="HBで最高の食パン：ホームベーカリーの「食パンコース」で焼く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                         </div>
@@ -367,18 +377,16 @@
                         </div>
                         <div id="videoContainer" style="max-width: 100%; margin: 0 auto;">
                             <div class="embed-responsive embed-responsive-16by9" style="border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/WTKJsMTOyoI" allowfullscreen></iframe>
+                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/WTKJsMTOyoI" title="HBで最高の食パンの作り方動画" loading="lazy" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
                     
-                    <div id="recipeColumnSection" class="p-4 shadow-sm mb-4">
-                        <div class="onao-section-title mb-4">
-                            <h2>おいしく作るための<br>Tipsコラム</h2>
-                        </div>
-                        <div id="recipeColumn" class="column-text" style="line-height: 1.8; color: #4a3f35; white-space: pre-wrap; font-size: 1rem;">
-「ホームベーカリーで焼くパンを、もう少し美味しくできないかな？」とお悩みの方は、ぜひこのレシピを試してみてください！Nationalのホームベーカリーでパンを焼き続けること十数年。私がたどり着いた最高の配合で、まるでパン屋さん級の絶品食パンが焼き上がります！スーパーで手軽に買える材料で作れるのも嬉しいポイント。今回はHBで『最高の食パン』を焼く「3つのコツ」をご紹介します。<br><br><strong>①</strong> <strong>美味しさを激変させる『春よ恋』</strong><br>HB食パンの味を一番手軽にグレードアップさせるポイントは、強力粉選びです！<strong>私のおすすめはスーパーでも手に入る国産小麦『春よ恋』</strong>。一般的に『春よ恋』などの国産小麦は、外国産小麦に比べて「膨らみがやや控えめになりやすい」と言われることもありますが、このレシピなら相性抜群！高加水としっかりした捏ねのおかげで、おうちのHBでも膨らみ不足を感じさせず、背が高くふっくらとした美しい食パンに焼き上がります（※膨らみ方はお使いのHBの機種やパワーによっても多少変化します）。<strong>しっとり感が格段にアップし、小麦の旨みが引き出された皮まで抜群に美味しいお店レベルの味</strong>になりますよ！ ケースに材料を入れるときは<strong>細かい順番を気にせずどんどん入れてOK</strong>ですが、<strong>イーストとお塩は離して配置するのがおすすめ</strong>。HBが動き出せば最終的に混ざり合いますが、塩が近くにあるとイーストの働きが鈍りやすいため、離してセットするとより確実で丁寧です。<br><br><strong>②</strong> <strong>「高加水×たっぷりバター」</strong><br>このレシピの最大の特徴は、試行錯誤の末にたどり着いた<strong>多めの水分量とたっぷり配合したバター</strong>です。これを手捏ねでやろうとすると生地がベタベタになって本当に大変なのですが、HBなら何の心配もせず完璧に捏ね上げてくれます。高加水ならではの抜群の保水力とリッチなバターのおかげで、焼き上がりは<strong>内側が光り輝くほどしっとりツヤツヤ</strong>に仕上がります。<br><br><strong>③</strong> <strong>過発酵を防ぐ「冷水仕込み」</strong><br>HBならではの失敗を防ぐ一番重要なコツが、仕込みに<strong>冷たいお水や牛乳</strong>を使うことです。HBは捏ねている間にモーター熱で生地温度が上がりやすく、特にあたたかい室温だとイーストが進みすぎて「過発酵（＝パサつきの原因）」を起こしがちに。冷水を使うことでその熱を抑えることができます。また、約4時間かける<strong>通常の食パンコース</strong>でじっくり焼き上げることもポイント。早焼きコースではなく、通常の食パンコースでゆっくり発酵させることで、小麦の旨みをしっかり引き出すことができます。<br><br>同じような材料や配合でも、ちょっとした違いで「こんなに変わるんだ！」と感動していただけること間違いなし！焼きたてはもちろん絶品ですが、冷めてもパサつかず、冷凍保存しても美味しさが長続きします。YouTubeのコメント欄でも大変ご好評いただいている自慢のレシピですので、ぜひおうちのHBで『最高の食パン』を味わってみてください！
+                    <div id="recipeColumnSection" class="search-intro-box search-intro-cream search-designed-box search-story-box mb-4">
+                        <h2 class="search-intro-title text-center">おいしく作るための<br>Tipsコラム</h2>
+                        <div id="recipeColumn" class="column-text search-intro-text search-intro-brown">
+「ホームベーカリーで焼くパンを、もう少し美味しくできないかな？」とお悩みの方は、ぜひこのレシピを試してみてください！Nationalのホームベーカリーでパンを焼き続けること十数年。私がたどり着いた最高の配合で、まるでパン屋さん級の絶品食パンが焼き上がります！スーパーで手軽に買える材料で作れるのも嬉しいポイント。今回はHBで『最高の食パン』を焼く「3つのコツ」をご紹介します。<br><br><strong class="tips-column-number">①</strong> <strong class="tips-column-title search-intro-card-title">美味しさを激変させる『春よ恋』</strong><br>HB食パンの味を一番手軽にグレードアップさせるポイントは、強力粉選びです！<strong>私のおすすめはスーパーでも手に入る国産小麦『春よ恋』</strong>。一般的に『春よ恋』などの国産小麦は、外国産小麦に比べて「膨らみがやや控えめになりやすい」と言われることもありますが、このレシピなら相性抜群！高加水としっかりした捏ねのおかげで、おうちのHBでも膨らみ不足を感じさせず、背が高くふっくらとした美しい食パンに焼き上がります（※膨らみ方はお使いのHBの機種やパワーによっても多少変化します）。<strong>しっとり感が格段にアップし、小麦の旨みが引き出された皮まで抜群に美味しいお店レベルの味</strong>になりますよ！ ケースに材料を入れるときは<strong>細かい順番を気にせずどんどん入れてOK</strong>ですが、<strong>イーストとお塩は離して配置するのがおすすめ</strong>。HBが動き出せば最終的に混ざり合いますが、塩が近くにあるとイーストの働きが鈍りやすいため、離してセットするとより確実で丁寧です。<br><br><strong class="tips-column-number">②</strong> <strong class="tips-column-title search-intro-card-title">「高加水×たっぷりバター」</strong><br>このレシピの最大の特徴は、試行錯誤の末にたどり着いた<strong>多めの水分量とたっぷり配合したバター</strong>です。これを手捏ねでやろうとすると生地がベタベタになって本当に大変なのですが、HBなら何の心配もせず完璧に捏ね上げてくれます。高加水ならではの抜群の保水力とリッチなバターのおかげで、焼き上がりは<strong>内側が光り輝くほどしっとりツヤツヤ</strong>に仕上がります。<br><br><strong class="tips-column-number">③</strong> <strong class="tips-column-title search-intro-card-title">過発酵を防ぐ「冷水仕込み」</strong><br>HBならではの失敗を防ぐ一番重要なコツが、仕込みに<strong>冷たいお水や牛乳</strong>を使うことです。HBは捏ねている間にモーター熱で生地温度が上がりやすく、特にあたたかい室温だとイーストが進みすぎて「過発酵（＝パサつきの原因）」を起こしがちに。冷水を使うことでその熱を抑えることができます。また、約4時間かける<strong>通常の食パンコース</strong>でじっくり焼き上げることもポイント。早焼きコースではなく、通常の食パンコースでゆっくり発酵させることで、小麦の旨みをしっかり引き出すことができます。<br><br>同じような材料や配合でも、ちょっとした違いで「こんなに変わるんだ！」と感動していただけること間違いなし！焼きたてはもちろん絶品ですが、冷めてもパサつかず、冷凍保存しても美味しさが長続きします。YouTubeのコメント欄でも大変ご好評いただいている自慢のレシピですので、ぜひおうちのHBで『最高の食パン』を味わってみてください！
                         </div>
                     </div>
                     
@@ -561,7 +569,7 @@
 
 </div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -578,7 +586,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 </div>
     </div>
 

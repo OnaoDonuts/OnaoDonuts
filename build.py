@@ -1,3 +1,4 @@
+import argparse
 import html as htmllib
 import json
 import os
@@ -49,6 +50,36 @@ def select_adsense_review_step_images(recipe_id, raw_steps):
         candidates.remove(best)
 
     return selected
+
+
+TIPS_HEADING_PATTERN = re.compile(
+    r'(?P<line_breaks>(?:<br\s*/?>\s*){2,})'
+    r'(?:(?P<number><strong>\s*[①-⑳]+\s*</strong>)\s*)?'
+    r'<strong>(?P<title>.*?)</strong>',
+    re.IGNORECASE | re.DOTALL,
+)
+
+
+def format_recipe_column(column):
+    """Style column headings and omit their separate number for bracketed labels."""
+    def format_heading(match):
+        title = match.group("title")
+        number = match.group("number")
+        title_text = htmllib.unescape(re.sub(r"<[^>]+>", "", title)).strip()
+        is_bracketed_title = re.match(r"【[^】]+】", title_text)
+
+        number_html = ""
+        if number and not is_bracketed_title:
+            number_text = re.sub(r"</?strong>", "", number, flags=re.IGNORECASE).strip()
+            number_html = f'<strong class="tips-column-number">{number_text}</strong> '
+
+        title_html = (
+            f'<strong class="tips-column-title search-intro-card-title">{title}</strong>'
+        )
+        return f'{match.group("line_breaks")}{number_html}{title_html}'
+
+    return TIPS_HEADING_PATTERN.sub(format_heading, str(column or ""))
+
 
 def format_time(mins_str):
     try:
@@ -417,7 +448,7 @@ def search_card_html(r):
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.{zukan_no}</span>
-<img src="https://img.youtube.com/vi/{esc(r.get("youtube", ""))}/mqdefault.jpg" alt="{name}のレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/{esc(r.get("youtube", ""))}/mqdefault.jpg" alt="{name}のレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -472,12 +503,12 @@ def video_card_html(r):
     return f'''
             <div class="{grid}">
                 <div class="yt-card {"is-short" if is_short else ""}" id="card-{yt}">
-                    <div class="yt-thumb-container" onclick="playVideoInline('{yt}', {"true" if is_short else "false"})">
+                    <button type="button" class="yt-thumb-container" aria-label="{name}の動画を再生" onclick="playVideoInline('{yt}', {"true" if is_short else "false"})">
                         <div id="player-{yt}" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/{yt}/mqdefault.jpg" alt="{name}の作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/{yt}/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex {"is-short-info" if is_short else ""}">
                         <div class="yt-text-box">
@@ -541,7 +572,7 @@ def inject_list_pages(recipes):
             print(f"変更なし: {page}")
 
 
-def build_recipes():
+def build_recipes(limit_step_images=False):
     json_path = os.path.join("js", "recipes.json")
 
     if not os.path.exists(json_path):
@@ -629,8 +660,9 @@ def build_recipes():
         steps_html = ""
         instructions_ld = []
         raw_steps = recipe.get("steps", [])
-        adsense_review_step_images = select_adsense_review_step_images(
-            recipe_id, raw_steps
+        selected_step_images = (
+            select_adsense_review_step_images(recipe_id, raw_steps)
+            if limit_step_images else None
         )
 
         global_step_no = 0  # 画像ファイル名(step-N.webp)用の、ページ全体の通し番号
@@ -664,18 +696,18 @@ def build_recipes():
 
                 step_title = step_parts[0].strip()
                 step_description = step_parts[1].strip() if len(step_parts) > 1 else ""
-
-                if step_description:
-                    step_content = f'<strong>{step_title}</strong><br><br>{step_description}'
-                else:
-                    step_content = f'<strong>{step_title}</strong>'
+                step_description_html = (
+                    f'\n                            <div class="step-description">{step_description}</div>'
+                    if step_description else ""
+                )
 
                 # 手順画像：ファイルがあれば最初からHTMLに書き出す（JSに頼らない）
                 step_image_html = ""
                 img_rel = f"img/recipes/{recipe_id}/step-{global_step_no}.webp"
 
                 show_step_image = (
-                    global_step_no in adsense_review_step_images
+                    selected_step_images is None
+                    or global_step_no in selected_step_images
                 )
 
                 if show_step_image and os.path.exists(img_rel):
@@ -690,6 +722,7 @@ def build_recipes():
                         f'box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;">'
                         f'</div>'
                     )
+                    step_image_html = f"\n                        {step_image_html}"
 
                 # 構造化データ用の手順（HTMLタグなし。画像があれば image も付ける）
                 ld_name = to_plain_text(step_title)
@@ -707,20 +740,19 @@ def build_recipes():
 
                 steps_html += f'''
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP {display_num}</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="{unique_id}" aria-label="手順{display_num}を完了とする">
-                                <label class="custom-control-label" for="{unique_id}"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">{step_content}</div>{step_image_html}
-                        </div>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">{display_num}</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="{unique_id}" aria-label="手順{display_num}を完了とする">
+                                        <label class="custom-control-label" for="{unique_id}"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">{step_title}</strong>
+                            </div>{step_description_html}
+                        </div>{step_image_html}
                     </div>
                 </div>'''
 
@@ -822,7 +854,7 @@ def build_recipes():
         html = html.replace("{{ steps_attr }}", ' data-images-prerendered="1"')
         html = html.replace("{{ author_box_html }}", build_author_box(recipe))
 
-        column_text = recipe.get("column", "")
+        column_text = format_recipe_column(recipe.get("column", ""))
 
         if column_text:
             html = html.replace("{% if column %}", "").replace("{% endif %}", "")
@@ -845,7 +877,15 @@ def build_recipes():
     generate_sitemap(recipes)
 
     inject_partials_into_static_pages(header_html, footer_html, bottom_nav_html)
+    inject_list_pages(recipes)
 
 
 if __name__ == "__main__":
-    build_recipes()
+    parser = argparse.ArgumentParser(description="Generate static recipe pages.")
+    parser.add_argument(
+        "--limit-step-images",
+        action="store_true",
+        help="Use the existing selection logic to keep up to three step photos per recipe.",
+    )
+    args = parser.parse_args()
+    build_recipes(limit_step_images=args.limit_step_images)

@@ -48,7 +48,8 @@
           "@type": "HowToStep",
           "name": "ホームベーカリーで生地を作る",
           "text": "ホームベーカリーに材料をセットして「生地コース」を選べば、生地作りから一次発酵までお任せできます。コースが終わったら、生地の状態を確認して次の工程へ進みます。",
-          "url": "https://onaodonuts.com/recipe-v040.html#step-0-0"
+          "url": "https://onaodonuts.com/recipe-v040.html#step-0-0",
+          "image": "https://onaodonuts.com/img/recipes/v040/step-1.webp"
         },
         {
           "@type": "HowToStep",
@@ -60,25 +61,29 @@
           "@type": "HowToStep",
           "name": "生地を取り出し丸めて、常温で10分おく",
           "text": "生地を丸めて表面を整え、乾燥しないようにラップをかぶせます。休ませることで生地がゆるみ、次の工程で伸ばしやすくなります。",
-          "url": "https://onaodonuts.com/recipe-v040.html#step-0-2"
+          "url": "https://onaodonuts.com/recipe-v040.html#step-0-2",
+          "image": "https://onaodonuts.com/img/recipes/v040/step-3.webp"
         },
         {
           "@type": "HowToStep",
           "name": "生地を25cm×45cmに伸ばし、カスタードクリームを塗って巻く",
           "text": "生地をできるだけ均一な厚さに伸ばし、端までカスタードクリームを薄く塗り広げます。カスタードは、使う前に軽くほぐすと生地に塗り広げやすくなります。",
-          "url": "https://onaodonuts.com/recipe-v040.html#step-0-3"
+          "url": "https://onaodonuts.com/recipe-v040.html#step-0-3",
+          "image": "https://onaodonuts.com/img/recipes/v040/step-4.webp"
         },
         {
           "@type": "HowToStep",
           "name": "巻いた生地を糸で9等分する",
           "text": "包丁でもカットできますが、糸を使うことで巻いた生地の形を崩しにくく、断面をきれいに保つことができます。また、先に糸で生地の表面に9等分の目印をつけておくと、大きさを揃えてカットすることができます。",
-          "url": "https://onaodonuts.com/recipe-v040.html#step-0-4"
+          "url": "https://onaodonuts.com/recipe-v040.html#step-0-4",
+          "image": "https://onaodonuts.com/img/recipes/v040/step-5.webp"
         },
         {
           "@type": "HowToStep",
           "name": "天板に並べてラップをし、常温で20分おく",
           "text": "焼き上がりがふんわりと仕上がるよう、生地を休ませながら二次発酵させていきます。生地がひと回り大きくなるのを目安に、時間だけでなく膨らみを見て次の工程へ進みます。",
-          "url": "https://onaodonuts.com/recipe-v040.html#step-0-5"
+          "url": "https://onaodonuts.com/recipe-v040.html#step-0-5",
+          "image": "https://onaodonuts.com/img/recipes/v040/step-6.webp"
         },
         {
           "@type": "HowToStep",
@@ -197,7 +202,7 @@
 </script>
 </head>
 
-<body>
+<body id="page-top" class="recipe-detail-page">
     <div id="preloader">
         <i class="circle-preloader"></i>
         <img src="img/core-img/donut_loading.png" alt="おなおドーナツを準備中...">
@@ -300,11 +305,18 @@
             </div>
         </div>
 
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="container-fluid mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
-                    <div class="onao-ingredients-card shadow-sm">
+                    <div id="ingredientsSection" class="onao-ingredients-card shadow-sm">
                         <div class="onao-section-title">
                             <h2>材料 <span class="yield-inline"><span id="yieldAmount">9</span><span class="yield-unit">個分</span></span></h2>
                         </div>
@@ -417,179 +429,187 @@
 
                 <!-- 作り方・動画・コラムエリア -->
                 <div class="col-12 col-lg-8 order-2 order-lg-1">
-                    <div class="onao-steps-side mb-4 shadow-sm"> 
+                    <div id="stepsSection" class="onao-steps-side mb-4 shadow-sm">
                         <div class="onao-section-title">
                             <h2>作り方</h2>
                         </div>
                         <div id="stepsList" class="mb-5" data-images-prerendered="1">
                             <div class="onao-section-title" id="生地"><h3>生地</h3></div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 1</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">1</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
+                                        <label class="custom-control-label" for="step-0-0"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">ホームベーカリーで生地を作る</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
-                                <label class="custom-control-label" for="step-0-0"></label>
-                            </div>
+                            <div class="step-description">ホームベーカリーに材料をセットして「生地コース」を選べば、生地作りから一次発酵までお任せできます。コースが終わったら、生地の状態を確認して次の工程へ進みます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>ホームベーカリーで生地を作る</strong><br><br>ホームベーカリーに材料をセットして「生地コース」を選べば、生地作りから一次発酵までお任せできます。コースが終わったら、生地の状態を確認して次の工程へ進みます。</div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-1.webp" alt="カスタードロールパン：ホームベーカリーで生地を作る" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
+                    </div>
+                </div>
+                <div class="single-preparation-step">
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">2</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
+                                        <label class="custom-control-label" for="step-0-1"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title"><a href="#custard">カスタードクリーム</a>を作る</strong>
+                            </div>
+                            <div class="step-description">ここでカスタードクリームを作って冷やしておきます。冷やすことでクリームが少し締まり、生地に塗り広げやすくなります。</div>
                         </div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 2</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">3</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
+                                        <label class="custom-control-label" for="step-0-2"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を取り出し丸めて、常温で10分おく</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
-                                <label class="custom-control-label" for="step-0-1"></label>
-                            </div>
+                            <div class="step-description">生地を丸めて表面を整え、乾燥しないようにラップをかぶせます。休ませることで生地がゆるみ、次の工程で伸ばしやすくなります。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong><a href="#custard">カスタードクリーム</a>を作る</strong><br><br>ここでカスタードクリームを作って冷やしておきます。冷やすことでクリームが少し締まり、生地に塗り広げやすくなります。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-3.webp" alt="カスタードロールパン：生地を取り出し丸めて、常温で10分おく" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 3</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">4</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
+                                        <label class="custom-control-label" for="step-0-3"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を25cm×45cmに伸ばし、カスタードクリームを塗って巻く</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
-                                <label class="custom-control-label" for="step-0-2"></label>
-                            </div>
+                            <div class="step-description">生地をできるだけ均一な厚さに伸ばし、端までカスタードクリームを薄く塗り広げます。カスタードは、使う前に軽くほぐすと生地に塗り広げやすくなります。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を取り出し丸めて、常温で10分おく</strong><br><br>生地を丸めて表面を整え、乾燥しないようにラップをかぶせます。休ませることで生地がゆるみ、次の工程で伸ばしやすくなります。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-4.webp" alt="カスタードロールパン：生地を25cm×45cmに伸ばし、カスタードクリームを塗って巻く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 4</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">5</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
+                                        <label class="custom-control-label" for="step-0-4"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">巻いた生地を糸で9等分する</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
-                                <label class="custom-control-label" for="step-0-3"></label>
-                            </div>
+                            <div class="step-description">包丁でもカットできますが、糸を使うことで巻いた生地の形を崩しにくく、断面をきれいに保つことができます。また、先に糸で生地の表面に9等分の目印をつけておくと、大きさを揃えてカットすることができます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を25cm×45cmに伸ばし、カスタードクリームを塗って巻く</strong><br><br>生地をできるだけ均一な厚さに伸ばし、端までカスタードクリームを薄く塗り広げます。カスタードは、使う前に軽くほぐすと生地に塗り広げやすくなります。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-5.webp" alt="カスタードロールパン：巻いた生地を糸で9等分する" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 5</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">6</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
+                                        <label class="custom-control-label" for="step-0-5"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">天板に並べてラップをし、常温で20分おく</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
-                                <label class="custom-control-label" for="step-0-4"></label>
-                            </div>
+                            <div class="step-description">焼き上がりがふんわりと仕上がるよう、生地を休ませながら二次発酵させていきます。生地がひと回り大きくなるのを目安に、時間だけでなく膨らみを見て次の工程へ進みます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>巻いた生地を糸で9等分する</strong><br><br>包丁でもカットできますが、糸を使うことで巻いた生地の形を崩しにくく、断面をきれいに保つことができます。また、先に糸で生地の表面に9等分の目印をつけておくと、大きさを揃えてカットすることができます。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-6.webp" alt="カスタードロールパン：天板に並べてラップをし、常温で20分おく" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 6</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">7</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
+                                        <label class="custom-control-label" for="step-0-6"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">牛乳を塗り、アーモンドをかけて予熱なしのオーブン190℃で25分焼く</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
-                                <label class="custom-control-label" for="step-0-5"></label>
-                            </div>
+                            <div class="step-description">表面に牛乳を塗ることで焼き色がつきやすくなり、アーモンドもしっかり付きます。予熱なしで焼くことで、生地にゆっくり熱が入り、焼き始めに生地が膨らむ時間を確保しやすくなります。オーブンによって焼き上がりが異なるため、表面の焼き色や生地の状態を見ながら、必要に応じて焼き時間を調整してください。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>天板に並べてラップをし、常温で20分おく</strong><br><br>焼き上がりがふんわりと仕上がるよう、生地を休ませながら二次発酵させていきます。生地がひと回り大きくなるのを目安に、時間だけでなく膨らみを見て次の工程へ進みます。</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 7</h4>
-                            </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
-                                <label class="custom-control-label" for="step-0-6"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>牛乳を塗り、アーモンドをかけて予熱なしのオーブン190℃で25分焼く</strong><br><br>表面に牛乳を塗ることで焼き色がつきやすくなり、アーモンドもしっかり付きます。予熱なしで焼くことで、生地にゆっくり熱が入り、焼き始めに生地が膨らむ時間を確保しやすくなります。オーブンによって焼き上がりが異なるため、表面の焼き色や生地の状態を見ながら、必要に応じて焼き時間を調整してください。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-7.webp" alt="カスタードロールパン：牛乳を塗り、アーモンドをかけて予熱なしのオーブン190℃で25分焼く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-7.webp" alt="カスタードロールパン：牛乳を塗り、アーモンドをかけて予熱なしのオーブン190℃で25分焼く" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div><div class="onao-section-title" id="custard"><h3>カスタードクリーム</h3></div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 1</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">1</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-1-0" aria-label="手順1を完了とする">
+                                        <label class="custom-control-label" for="step-1-0"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">グラニュー糖、卵黄、薄力粉を混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-1-0" aria-label="手順1を完了とする">
-                                <label class="custom-control-label" for="step-1-0"></label>
-                            </div>
+                            <div class="step-description">卵黄とグラニュー糖をよく混ぜてから薄力粉を加えることで、粉がダマになりにくくなります。薄力粉はあらかじめふるっておき、全体がなめらかになるまで混ぜます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>グラニュー糖、卵黄、薄力粉を混ぜる</strong><br><br>卵黄とグラニュー糖をよく混ぜてから薄力粉を加えることで、粉がダマになりにくくなります。薄力粉はあらかじめふるっておき、全体がなめらかになるまで混ぜます。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-8.webp" alt="カスタードロールパン：グラニュー糖、卵黄、薄力粉を混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-8.webp" alt="カスタードロールパン：グラニュー糖、卵黄、薄力粉を混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 2</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">2</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-1-1" aria-label="手順2を完了とする">
+                                        <label class="custom-control-label" for="step-1-1"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">牛乳を加えて中火にかけ、とろみが出るまで混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-1-1" aria-label="手順2を完了とする">
-                                <label class="custom-control-label" for="step-1-1"></label>
-                            </div>
+                            <div class="step-description">火にかけたらヘラを使い、絶えず混ぜます。沸騰してから30秒〜1分程度しっかり加熱して、粉に火を通します。弱火で長時間加熱すると、卵に先に火が入りダマになりやすいため、少し怖く感じますが、中火で手早く加熱するのがおすすめです。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>牛乳を加えて中火にかけ、とろみが出るまで混ぜる</strong><br><br>火にかけたらヘラを使い、絶えず混ぜます。沸騰してから30秒〜1分程度しっかり加熱して、粉に火を通します。弱火で長時間加熱すると、卵に先に火が入りダマになりやすいため、少し怖く感じますが、中火で手早く加熱するのがおすすめです。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-9.webp" alt="カスタードロールパン：牛乳を加えて中火にかけ、とろみが出るまで混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v040/step-9.webp" alt="カスタードロールパン：牛乳を加えて中火にかけ、とろみが出るまで混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 3</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">3</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-1-2" aria-label="手順3を完了とする">
+                                        <label class="custom-control-label" for="step-1-2"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">お好みでバニラエッセンスを加え、クリームを冷蔵する</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-1-2" aria-label="手順3を完了とする">
-                                <label class="custom-control-label" for="step-1-2"></label>
-                            </div>
-                        </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>お好みでバニラエッセンスを加え、クリームを冷蔵する</strong><br><br>火を止めてからバニラエッセンスを加えて混ぜ、平らな容器に移してならし、表面にラップをぴったり密着させます。卵や牛乳を使ったクリームは傷みやすいため、粗熱が取れたら冷蔵庫に入れ、できるだけ早くしっかり冷やします。</div>
+                            <div class="step-description">火を止めてからバニラエッセンスを加えて混ぜ、平らな容器に移してならし、表面にラップをぴったり密着させます。卵や牛乳を使ったクリームは傷みやすいため、粗熱が取れたら冷蔵庫に入れ、できるだけ早くしっかり冷やします。</div>
                         </div>
                     </div>
                 </div>
@@ -600,18 +620,16 @@
                         </div>
                         <div id="videoContainer" style="max-width: 100%; margin: 0 auto;">
                             <div class="embed-responsive embed-responsive-16by9" style="border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/J6pt5hCBkUU" allowfullscreen></iframe>
+                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/J6pt5hCBkUU" title="カスタードロールパンの作り方動画" loading="lazy" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
                     
-                    <div id="recipeColumnSection" class="p-4 shadow-sm mb-4">
-                        <div class="onao-section-title mb-4">
-                            <h2>おいしく作るための<br>Tipsコラム</h2>
-                        </div>
-                        <div id="recipeColumn" class="column-text" style="line-height: 1.8; color: #4a3f35; white-space: pre-wrap; font-size: 1rem;">
-『カスタードロールパン』は、カスタードシートを何度も折り込むような大変な工程がなく、初めてのパン作りにもおすすめです。糸で生地をカットするなど、楽しい作業もある簡単レシピ！おいしくきれいに仕上げるための3つのコツをまとめました。<br><br><strong>①</strong> <strong>崩れを防ぐ成形のコツ</strong><br>カスタードクリームを塗ったら、生地を優しく丁寧に巻いていきます。焦らずに落ち着いて、最後の<strong>巻き終わりは生地を薄く伸ばす</strong>のがポイントです。こうすることで生地の端が自然とペタッと馴染み、焼き上がりに開いてしまうのを防いで閉じ目を綺麗に一体化させることができます。<br><br><strong>②</strong> <strong>断面を潰さない分割のコツ</strong><br>ロール状の生地を等分にカットする際は、包丁ではなく<strong>糸を使って切る</strong>のがおすすめです。あらかじめ等分にする位置にガイドラインをつけておき、糸を交差させてスッと引くことで、中のクリームや生地を押し潰すことなく、綺麗な渦巻きの断面を出すことができます。糸と生地の感触が気持ち良く、私も大好きな工程です。<br><br><strong>③</strong> <strong>余った生地は魚焼きグリルで！</strong><br>カットした生地がオーブンの天板に一度に乗り切らないときは、余った分を<strong>魚焼きグリルで焼く</strong>こともできます。上部が焦げないようにアルミホイルをかけ、10分ほど加熱するだけで、オーブンに負けないくらいふっくらと美味しく焼き上げることができます。「魚焼きグリルで本当にパンが焼けるの？」と思われるかもしれませんが、今回のロールパンのように厚みのない生地ならしっかり火が通るので、ぜひ一度試してみてください。<br><br>ただ丁寧に巻くだけなのに、とっても可愛く焼き上がるカスタードロールパン。ほんのり甘くて優しい味わいの焼き立てを、ぜひ楽しんでみてください。
+                    <div id="recipeColumnSection" class="search-intro-box search-intro-cream search-designed-box search-story-box mb-4">
+                        <h2 class="search-intro-title text-center">おいしく作るための<br>Tipsコラム</h2>
+                        <div id="recipeColumn" class="column-text search-intro-text search-intro-brown">
+『カスタードロールパン』は、カスタードシートを何度も折り込むような大変な工程がなく、初めてのパン作りにもおすすめです。糸で生地をカットするなど、楽しい作業もある簡単レシピ！おいしくきれいに仕上げるための3つのコツをまとめました。<br><br><strong class="tips-column-number">①</strong> <strong class="tips-column-title search-intro-card-title">崩れを防ぐ成形のコツ</strong><br>カスタードクリームを塗ったら、生地を優しく丁寧に巻いていきます。焦らずに落ち着いて、最後の<strong>巻き終わりは生地を薄く伸ばす</strong>のがポイントです。こうすることで生地の端が自然とペタッと馴染み、焼き上がりに開いてしまうのを防いで閉じ目を綺麗に一体化させることができます。<br><br><strong class="tips-column-number">②</strong> <strong class="tips-column-title search-intro-card-title">断面を潰さない分割のコツ</strong><br>ロール状の生地を等分にカットする際は、包丁ではなく<strong>糸を使って切る</strong>のがおすすめです。あらかじめ等分にする位置にガイドラインをつけておき、糸を交差させてスッと引くことで、中のクリームや生地を押し潰すことなく、綺麗な渦巻きの断面を出すことができます。糸と生地の感触が気持ち良く、私も大好きな工程です。<br><br><strong class="tips-column-number">③</strong> <strong class="tips-column-title search-intro-card-title">余った生地は魚焼きグリルで！</strong><br>カットした生地がオーブンの天板に一度に乗り切らないときは、余った分を<strong>魚焼きグリルで焼く</strong>こともできます。上部が焦げないようにアルミホイルをかけ、10分ほど加熱するだけで、オーブンに負けないくらいふっくらと美味しく焼き上げることができます。「魚焼きグリルで本当にパンが焼けるの？」と思われるかもしれませんが、今回のロールパンのように厚みのない生地ならしっかり火が通るので、ぜひ一度試してみてください。<br><br>ただ丁寧に巻くだけなのに、とっても可愛く焼き上がるカスタードロールパン。ほんのり甘くて優しい味わいの焼き立てを、ぜひ楽しんでみてください。
                         </div>
                     </div>
                     
@@ -794,7 +812,7 @@
 
 </div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -811,7 +829,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 </div>
     </div>
 
