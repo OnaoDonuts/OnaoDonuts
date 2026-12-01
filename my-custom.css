@@ -766,7 +766,7 @@ body, h1, h2, h3, h4, h5, h6 {
     content: "" !important;
     position: absolute !important;
     top: 0; left: 0; width: 100%; height: 100%;
-        background-color: rgba(75, 62, 42, 0.4) !important; 
+    background-color: rgba(75, 62, 42, 0.4) !important; 
     z-index: -1; /* 文字の後ろへ */
 }
 
@@ -1697,7 +1697,7 @@ body, h1, h2, h3, h4, h5, h6 {
 /* もしスマホ版では少し狭くしたい場合はこちら */
 @media screen and (max-width: 767px) {
     .hero-area {
-        margin-bottom: 40px !important; /* スマホでは広すぎないように調整 */
+        margin-bottom: 24px !important; /* スマホでは広すぎないように調整 */
     }
 }
 
@@ -2683,26 +2683,16 @@ text-align: left !important;
 
 /* スマホ版の調整 */
 @media (max-width: 767px) {
-        .onao-poke-img {
+    .onao-poke-img {
         border-radius: 20px 20px 0 0; /* スマホでは上だけ丸く */
-    }
-        #recipeHero {
-        height: 120px !important; /* 少し高さを抑えてコンパクトに */
-        padding: 0 10px !important;
-    }
-
-    #recipeTitle {
-        font-size: 1.5rem !important; /* 文字もスマホサイズに小さく */
-        padding: 0 10px;
     }
 
     /* ポケポケカードの重なり具合もスマホ用に調整 */
     .onao-lead-card {
         border-radius: 20px !important;
-         position: relative; /* 重なり順を指定できるようにする */
-    z-index: 10;        /* 背景の斜め線よりも大きい数字を指定 */
+        position: relative; /* 重なり順を指定できるようにする */
+        z-index: 10;        /* 背景の斜め線よりも大きい数字を指定 */
     }
-
 }
 
 
@@ -2722,43 +2712,45 @@ text-align: left !important;
 
 
 
-/* ヒーローエリア再構築 */
-
-/* ヒーローエリア全体の高さを強制調整 */
+/* ヒーローエリア再構築：レシピ詳細ページは軽い見出しスタイルにしてすぐ内容へ入れるようにする */
 #recipeHero.onao-brand-hero {
-    /* min-height ではなく height で固定してみる */
-    height: 120px !important; 
-    
-    /* 上下の余白が原因の場合があるので、一旦 0 にして中央寄せに任せる */
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fdfbf7 !important;
+    border-bottom: 1px solid #efe7da !important;
+    padding: 18px 16px 14px !important;
     display: flex !important;
     align-items: center;
     justify-content: center;
 }
 
 #recipeHero #recipeTitle.onao-title-main {
-    /* inline-block ではなく inline-flex を使うのが最大のコツです */
-    display: inline-flex !important;
-    align-items: center;    /* 上下中央 */
-    justify-content: center; /* 左右中央 */
-    
-    /* 1.5pxの上下ライン */
-    border-top: 1.5px solid rgba(255, 255, 255, 0.3) !important;
-    border-bottom: 1.5px solid rgba(255, 255, 255, 0.3) !important;
-    
-    /* 高さを明示的に指定することで、PC版の勝手な行間を無視させます */
-    height: 60px !important; /* 文字サイズに合わせて適宜調整（後述） */
-    padding: 0 30px !important; /* 横の余白だけ指定。上下は 0 */
-    
-    /* line-heightを1に固定して、余分な隙間をゼロにする */
-    line-height: 1 !important;
+    display: inline-block !important;
+    height: auto !important;
+    padding: 0 10px 6px !important;
+    border-top: none !important;
+    border-bottom: 3px solid var(--onao-green) !important;
+    line-height: 1.35 !important;
     margin: 0 auto !important;
+    letter-spacing: 0.04em !important;
+    text-indent: 0 !important;
+    color: #4b3e2a !important;
+    text-shadow: none !important;
+    font-size: 30px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+}
 
-    letter-spacing: 0.15em !important;
-    color: #ffffff !important;
-    font-size: 28px !important; /* PC版での見栄え */
+@media (max-width: 767px) {
+    #recipeHero.onao-brand-hero {
+        padding: 12px 12px 10px !important;
+    }
+
+    #recipeHero #recipeTitle.onao-title-main {
+        font-size: clamp(20px, 5.5vw, 24px) !important;
+        padding: 0 6px 5px !important;
+        border-bottom-width: 2.5px !important;
+    }
 }
 
 
@@ -3213,24 +3205,29 @@ text-align: left !important;
 
 
 
-/* スマホ版：レシピ詳細ページ（article）の余白を最小限にする */
+/* スマホ版：レシピ詳細ページ（article）の左右余白を全カードで統一する */
 @media only screen and (max-width: 767px) {
-    article .onao-lead-card {
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-        width: 100% !important;
+    .recipe-detail-page article.container-fluid {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
     }
-    article .onao-ingredients-card, 
+    .recipe-detail-page article .row > [class*="col-"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    article .onao-lead-card,
+    article .onao-ingredients-card,
     article .onao-steps-side,
     article #recipeColumnSection,
     article .onao-author-box,
     article #relatedRecipesSection {
-        margin-left: -30px !important;
-        margin-right: -30px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
     }
 
-    /* 3. BootstrapのRowが持っているマイナスの余白をリセットして、はみ出しを防ぐ */
-    article .row.onao-recipe-main-row {
+    /* BootstrapのRowが持っているマイナスの余白をリセットして、はみ出しを防ぐ */
+    .recipe-detail-page article .row {
         margin-left: 0 !important;
         margin-right: 0 !important;
     }
@@ -3353,7 +3350,7 @@ text-align: left !important;
 
 
 /* =========================================
-   レシピ詳細ページ スマホタイトルの見切れ修正
+   レシピ詳細ページ スマホタイトルの見切れ・折り返し調整
    ========================================= */
 /* スマホ表示（画面の横幅が767px以下のとき）のスタイル設定 */
 @media screen and (max-width: 767px) {
@@ -3361,12 +3358,8 @@ text-align: left !important;
         box-sizing: border-box !important;
         max-width: 100% !important;
         min-width: 0 !important;
-        padding: 0 8px !important;
-        font-size: var(--recipe-title-fit-size, 28px) !important;
-        letter-spacing: 0.02em !important;
-        text-indent: 0 !important;
-        white-space: nowrap !important;
-        word-break: normal !important;
+        white-space: normal !important;
+        word-break: break-word !important;
     }
 }
 
@@ -4479,6 +4472,20 @@ text-align: left !important;
     scroll-margin-top: 16px;
 }
 
+#stepsSection .step-inserted-image {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 16 / 9;
+}
+
+#stepsSection .step-inserted-image img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
+}
+
 .contact-form-card iframe {
     display: block;
     width: 100%;
@@ -4854,13 +4861,14 @@ text-align: left !important;
     justify-self: start;
     display: inline-flex;
     align-items: center;
-    min-height: 26px;
-    padding: 3px 9px;
+    min-height: 34px;
+    margin-top: 2px;
+    padding: 5px 12px;
     border: 1px solid #cfe4c4;
     border-radius: 999px;
     background: #f2f8ee;
     color: var(--onao-green, #52ad1a);
-    font-size: 0.8125rem;
+    font-size: 0.85rem;
     font-weight: 700;
     line-height: 1.2;
     cursor: pointer;
@@ -4971,5 +4979,396 @@ text-align: left !important;
 @media (max-width: 767px) {
     body {
         padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 20px) !important;
+    }
+}
+
+/* ハンバーガーメニュー展開中は、レシピ内の固定ナビよりヘッダーを前面へ */
+.header-area:has(.classy-menu.menu-on) {
+    position: relative !important;
+    z-index: 2147483000 !important;
+}
+
+@media (max-width: 991px) {
+    .recipe-detail-page .onao-recipe-jump-nav {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 999;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px;
+    }
+
+    .recipe-detail-page .onao-recipe-jump-nav a {
+        flex: 1 0 auto;
+        min-width: 64px;
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .recipe-detail-page #scrollUp {
+        display: none !important;
+    }
+
+    .recipe-detail-page #ingredientsSection,
+    .recipe-detail-page #stepsSection,
+    .recipe-detail-page #videoContainer {
+        scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
+    }
+}
+
+/* レシピ詳細のタイトル配色：ページ内のブラウンとTips番号の薄緑に統一 */
+.recipe-detail-page #recipeHero.onao-brand-hero {
+    background: #edf5e9 !important;
+}
+
+.recipe-detail-page #recipeHero #recipeTitle.onao-title-main {
+    color: #5d4037 !important;
+}
+
+/* タブレット・PCではトップ画像と説明カードを他のカードと同じ列幅にする */
+@media (min-width: 768px) {
+    .recipe-detail-page .onao-lead-card {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .recipe-detail-page #recipeDescription {
+        width: 100% !important;
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* ==========================================================================
+   スマホ使いやすさ改善（プリローダー無効化・ヘッダースリム化・調理中UX）
+   ========================================================================== */
+
+/* プリローダーによる表示待ちをなくし、即座にコンテンツを表示する */
+#preloader {
+    display: none !important;
+}
+
+/* スマホ時のヘッダーを 56px にスリム化してファーストビューを広げる */
+@media (max-width: 767px) {
+    .header-area .delicious-main-menu,
+    .header-area .delicious-main-menu .classy-navbar {
+        height: 56px !important;
+    }
+
+    .header-area .delicious-main-menu .classy-navbar {
+        padding: 0 4px !important;
+    }
+
+    .header-area .nav-brand img {
+        max-width: 80px !important;
+        max-height: 40px !important;
+        width: auto !important;
+    }
+
+    .header-area .classy-navbar-toggler {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* レシピ詳細：タイトル直下のジャンプナビと余白調整 */
+.recipe-detail-page .onao-recipe-article {
+    margin-top: 8px !important;
+}
+
+.recipe-detail-page .onao-recipe-jump-nav {
+    margin: 0 auto 12px !important;
+}
+
+@media (max-width: 767px) {
+    .recipe-detail-page .onao-recipe-article {
+        margin-top: 6px !important;
+    }
+
+    .recipe-detail-page .onao-recipe-jump-nav {
+        margin-bottom: 10px !important;
+    }
+}
+
+/* 調理中の画面スリープ防止（Wake Lock）ボタン */
+.onao-cook-utility-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.onao-wakelock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 44px;
+    padding: 6px 12px 6px 14px;
+    border: 1.5px solid #dcd3bd;
+    border-radius: 999px;
+    background: #fff;
+    color: #5d4037;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(75, 62, 42, 0.06);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.onao-wakelock-btn .onao-wakelock-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #5d4037;
+}
+
+.onao-wakelock-btn i {
+    color: #a67c52;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+.onao-wakelock-btn .onao-wakelock-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.onao-wakelock-btn .onao-wakelock-track {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: #ccc5b9;
+    transition: background-color 0.2s ease;
+}
+
+.onao-wakelock-btn .onao-wakelock-thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+}
+
+.onao-wakelock-btn .onao-wakelock-state {
+    min-width: 26px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #7d7468;
+}
+
+.onao-wakelock-btn.is-active {
+    background: #edf6e8;
+    border-color: var(--onao-green, #52ad1a);
+    box-shadow: 0 2px 8px rgba(82, 173, 26, 0.16);
+}
+
+.onao-wakelock-btn.is-active .onao-wakelock-title {
+    color: #2f7410;
+}
+
+.onao-wakelock-btn.is-active i {
+    color: var(--onao-green, #52ad1a);
+}
+
+.onao-wakelock-btn.is-active .onao-wakelock-track {
+    background: var(--onao-green, #52ad1a);
+}
+
+.onao-wakelock-btn.is-active .onao-wakelock-thumb {
+    transform: translateX(18px);
+}
+
+.onao-wakelock-btn.is-active .onao-wakelock-state {
+    color: #2f7410;
+}
+
+/* 材料・手順のチェック一括リセットボタン */
+.onao-check-reset-wrap {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.onao-check-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 4px 12px;
+    border: 1px solid #e0d9c5;
+    border-radius: 999px;
+    background: #fdfbf7;
+    color: #8c7e6d;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.onao-check-reset-btn:hover {
+    background: #f5efe4;
+    color: #5d4037;
+}
+
+/* 動画エリア下：「さっきの手順に戻る」ボタン */
+.onao-video-return-bar {
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.onao-back-to-step-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1.5px solid var(--onao-green, #52ad1a);
+    border-radius: 999px;
+    background: #f2f8ee;
+    color: #2f7410;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(82, 173, 26, 0.14);
+}
+
+.onao-back-to-step-btn:hover {
+    background: var(--onao-green, #52ad1a);
+    color: #fff;
+}
+
+/* フローティングタイマーバー（手順・材料を見ながら使える） */
+#recipeTimer.onao-floating-timer {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1050;
+    width: min(360px, calc(100vw - 24px));
+    background: #ffffff;
+    border: 2px solid var(--onao-green, #52ad1a);
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 28px rgba(75, 62, 42, 0.22);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#recipeTimer.onao-floating-timer.is-finished {
+    border-color: #ff6b6b;
+    background: #fff8f7;
+}
+
+.onao-timer-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.onao-timer-info {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+}
+
+.onao-timer-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #8c7e6d;
+    white-space: nowrap;
+}
+
+#recipeTimer #timerDisplay {
+    font-size: 1.8rem !important;
+    font-weight: 800 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    color: var(--onao-green, #52ad1a) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+#recipeTimer #timerFinishedMessage {
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+    color: #e05252 !important;
+    margin: 0 !important;
+}
+
+.onao-timer-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.onao-timer-btn {
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid #d8cbb8;
+    background: #fff;
+    color: #4b3e2a;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.onao-timer-btn-primary {
+    border-color: var(--onao-green, #52ad1a);
+    background: var(--onao-green, #52ad1a);
+    color: #fff;
+}
+
+.onao-timer-btn-danger {
+    border-color: #ff6b6b;
+    background: #ff6b6b;
+    color: #fff;
+}
+
+@media (max-width: 991px) {
+    #recipeTimer.onao-floating-timer {
+        left: 12px;
+        right: 12px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+    }
+}
+
+/* チェック一括リセットボタン・動画戻りバーの非表示制御を保証 */
+.onao-check-reset-wrap[hidden],
+.onao-video-return-bar[hidden] {
+    display: none !important;
+}
+
+@media print {
+    .onao-recipe-jump-nav,
+    .onao-cook-utility-bar,
+    .onao-check-reset-wrap,
+    .onao-video-return-bar,
+    #recipeTimer {
+        display: none !important;
     }
 }

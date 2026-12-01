@@ -3,21 +3,8 @@
 
     var browserWindow = $(window);
 
-    // :: 1.0 Preloader Active Code
-    browserWindow.on('load', function () {
-        $('#preloader').fadeOut('slow', function () {
-            $(this).remove();
-        });
-    });
-
-    // 保険：もしロードが長引いても3秒経ったら強制的にプレローダーを消す
-    setTimeout(function () {
-        if ($('#preloader').length) {
-            $('#preloader').fadeOut('slow', function () {
-                $(this).remove();
-            });
-        }
-    }, 2000); // 3000ms = 3秒。お好みで 2000 (2秒) とかにしてもOK！
+    // :: 1.0 Preloader Active Code（表示待ちを防ぐため即座に削除）
+    $('#preloader').remove();
     
     // :: 2.0 Newsticker Active Code
     $.simpleTicker($("#breakingNewsTicker"), {
