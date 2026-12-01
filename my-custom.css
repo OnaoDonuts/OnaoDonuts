@@ -5424,3 +5424,206 @@ text-align: left !important;
         font-size: clamp(21px, 5.5vw, 25px) !important;
     }
 }
+
+/* スマホ・タブレット用フローティング・ピル型ボトムナビ */
+@media (max-width: 991px) {
+    #footer-nav-placeholder {
+        right: 12px !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+        left: 12px !important;
+        width: auto !important;
+        pointer-events: none;
+    }
+
+    #footer-nav-placeholder .bottom-nav {
+        position: fixed !important;
+        right: 12px !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+        left: 12px !important;
+        width: calc(100% - 24px) !important;
+        max-width: 560px;
+        height: 66px !important;
+        margin: 0 auto;
+        padding: 6px !important;
+        display: flex !important;
+        align-items: stretch;
+        justify-content: space-around;
+        border: 1px solid rgba(255, 255, 255, 0.78);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.84) !important;
+        box-shadow: 0 8px 28px rgba(64, 48, 35, 0.18), 0 2px 6px rgba(64, 48, 35, 0.08);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        backdrop-filter: blur(16px) saturate(180%);
+        overflow: hidden;
+        pointer-events: auto;
+    }
+
+    #footer-nav-placeholder .bottom-nav .nav-item {
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 52px;
+        margin: 0 2px;
+        padding: 4px 2px;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 3px;
+        border-radius: 999px;
+        color: #4b3e2a !important;
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 1.15;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #footer-nav-placeholder .bottom-nav .nav-item i {
+        margin: 0 !important;
+        font-size: 19px !important;
+        line-height: 1;
+    }
+
+    #footer-nav-placeholder .bottom-nav .nav-item.active {
+        background: rgba(82, 173, 26, 0.88) !important;
+        color: #fff !important;
+    }
+
+    #footer-nav-placeholder .bottom-nav .nav-item.active i,
+    #footer-nav-placeholder .bottom-nav .nav-item.active span {
+        color: #fff !important;
+    }
+
+    body {
+        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px) + 26px) !important;
+    }
+}
+
+@media (max-width: 767px) {
+    body {
+        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px) + 26px) !important;
+    }
+}
+
+/* トップ・レシピ検索の検索窓をフローティングナビと揃えたピル型に */
+#home-main-search #searchForm,
+.search-page-search-tools #searchForm {
+    height: 54px !important;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 4px 6px 4px 18px !important;
+    border: 1px solid rgba(93, 64, 55, 0.14) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 7px 20px rgba(64, 48, 35, 0.12), 0 2px 5px rgba(64, 48, 35, 0.05);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    backdrop-filter: blur(14px) saturate(170%);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+#home-main-search #searchForm:focus-within,
+.search-page-search-tools #searchForm:focus-within {
+    border-color: rgba(82, 173, 26, 0.65) !important;
+    box-shadow: 0 0 0 3px rgba(82, 173, 26, 0.12), 0 8px 22px rgba(64, 48, 35, 0.12);
+}
+
+#home-main-search #searchInput,
+.search-page-search-tools #searchInput {
+    min-width: 0;
+    font-size: 15px !important;
+    color: #5d4037 !important;
+}
+
+#home-main-search #searchForm .search-clear-btn,
+.search-page-search-tools #searchForm .search-clear-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    min-height: 44px;
+    height: 44px;
+    align-self: center;
+    align-items: center !important;
+    justify-content: center;
+    line-height: 1 !important;
+    padding: 0 !important;
+    border-radius: 50%;
+}
+
+#home-main-search #searchForm button[type="submit"],
+.search-page-search-tools #searchForm button[type="submit"] {
+    min-width: 68px;
+    min-height: 44px;
+    padding: 8px 16px !important;
+    border-radius: 999px !important;
+    background: var(--onao-green, #52ad1a) !important;
+    box-shadow: 0 3px 8px rgba(82, 173, 26, 0.22);
+}
+
+/* 検索ページ固有の旧44px指定に負けず、トップと同じ高さを維持 */
+.container.search-page-search-tools #searchForm {
+    height: 54px !important;
+}
+
+/* トップページだけ検索窓をヘッダーから少し離す */
+#home-main-search {
+    padding-top: 8px;
+}
+
+/* レシピ検索：入力欄直下の人気キーワードを横スクロール式チップに */
+@media (max-width: 991px) {
+    .search-page-search-tools + .popular-keywords.search-page-band {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 8px 12px;
+        margin: 0 0 10px !important;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .search-page-search-tools + .popular-keywords.search-page-band::-webkit-scrollbar {
+        display: none;
+    }
+
+    .search-page-search-tools + .popular-keywords .label {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        margin: 0 2px 0 0;
+        color: #5d4037;
+        font-size: 12px;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em;
+    }
+
+    .search-page-search-tools + .popular-keywords .label br {
+        display: none;
+    }
+
+    .search-page-search-tools + .popular-keywords .keyword-tag {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 14px;
+        border: 1px solid rgba(93, 64, 55, 0.14);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 4px 12px rgba(64, 48, 35, 0.08) !important;
+        color: #5d4037 !important;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transform: none;
+    }
+
+    .search-page-search-tools + .popular-keywords .keyword-tag:active {
+        background: #edf5e9;
+        border-color: rgba(82, 173, 26, 0.42);
+        color: #356d18 !important;
+    }
+}

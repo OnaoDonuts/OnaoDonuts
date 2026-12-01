@@ -144,27 +144,27 @@
 <div class="container mt-4 search-page-search-tools">
     <div class="search-box mb-3">
         <form id="searchForm" role="search">
-            <input type="text" id="searchInput" aria-label="材料やパンの名前で検索" placeholder="材料やパンの名前で検索...">
+            <input type="text" id="searchInput" aria-label="材料やパンの名前で検索" placeholder="例：米粉、白パン、トースター">
             <button type="button" id="clearSearch" class="search-clear-btn" aria-label="検索語を消去">×</button>
             <button type="submit" class="btn btn-success">検索</button>
         </form>
     </div>
 </div>
 
-<div class="text-center mb-3 search-page-band search-band-cream" id="favFilterContainer">
-    <button type="button" id="favFilterBtn" class="btn" aria-pressed="false" onclick="filterFavorites()" style="background-color: #ff6b6b; color: white; border-radius: 25px; padding: 8px 25px; font-weight: bold; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s;">
-        <i class="fa-solid fa-heart mr-2"></i> お気に入りレシピを表示
-    </button>
-</div>
-
 <div class="popular-keywords text-center mb-5 search-page-band" role="group" aria-label="人気のキーワード">
-    <span class="label">人気のキーワード<br></span>
-    <a href="recipe-search.html?search=おなお厳選" class="keyword-tag">#おなお厳選</a> 
+    <span class="label">人気のキーワード</span>
+    <a href="recipe-search.html?search=おなお厳選" class="keyword-tag">#おなお厳選</a>
     <a href="recipe-search.html?search=食パン" class="keyword-tag">#食パン</a>
     <a href="recipe-search.html?search=フランスパン" class="keyword-tag">#フランスパン</a>
     <a href="recipe-search.html?search=デニッシュ" class="keyword-tag">#デニッシュ</a>
     <a href="recipe-search.html?search=ホームベーカリー" class="keyword-tag">#ホームベーカリー</a>
     <a href="recipe-search.html?search=朝食" class="keyword-tag">#朝食</a>
+</div>
+
+<div class="text-center mb-3 search-page-band search-band-cream" id="favFilterContainer">
+    <button type="button" id="favFilterBtn" class="btn" aria-pressed="false" onclick="filterFavorites()" style="background-color: #ff6b6b; color: white; border-radius: 25px; padding: 8px 25px; font-weight: bold; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s;">
+        <i class="fa-solid fa-heart mr-2"></i> お気に入りレシピを表示
+    </button>
 </div>
 
 <details id="recipeFilters" class="recipe-filter-panel search-page-band search-band-cream">
