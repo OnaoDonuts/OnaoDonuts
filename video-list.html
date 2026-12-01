@@ -142,33 +142,33 @@
  
 <div class="onao-v-nav-container mt-0 mb-1">
     <div class="onao-v-nav">
-        <div class="v-nav-item active" onclick="filterVideoCards('すべて', this)">
+        <button type="button" class="v-nav-item active" aria-pressed="true" onclick="filterVideoCards('すべて', this)">
             <div class="v-icon-circle">
                 <i class="fas fa-th-large"></i>
             </div>
             <span class="v-nav-label">すべて</span>
-        </div>
+        </button>
         
-        <div class="v-nav-item" onclick="filterVideoCards('おすすめ', this)">
+        <button type="button" class="v-nav-item" aria-pressed="false" onclick="filterVideoCards('おすすめ', this)">
             <div class="v-icon-circle">
                 <i class="fas fa-star"></i>
             </div>
             <span class="v-nav-label">おすすめ</span>
-        </div>
+        </button>
         
-        <div class="v-nav-item" onclick="filterVideoCards('成形', this)">
+        <button type="button" class="v-nav-item" aria-pressed="false" onclick="filterVideoCards('成形', this)">
             <div class="v-icon-circle">
                 <i class="fa-solid fa-mitten"></i>
             </div>
             <span class="v-nav-label">成形</span>
-        </div>
+        </button>
         
-        <div class="v-nav-item" onclick="filterVideoCards('ショート', this)">
+        <button type="button" class="v-nav-item" aria-pressed="false" onclick="filterVideoCards('ショート', this)">
             <div class="v-icon-circle">
                 <i class="fas fa-bolt"></i>
             </div>
             <span class="v-nav-label">ショート</span>
-        </div>
+        </button>
     </div>
 </div>
 
@@ -177,13 +177,37 @@
 <div class="container">
     <div id="video-results" class="row g-3 g-md-4"><!-- prerender:video-results:start -->
             <div class="col-12 col-md-6 col-lg-4 mb-4">
-                <div class="yt-card " id="card-eaQ4GxRCHPg">
-                    <div class="yt-thumb-container" onclick="playVideoInline('eaQ4GxRCHPg', false)">
-                        <div id="player-eaQ4GxRCHPg" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/eaQ4GxRCHPg/mqdefault.jpg" alt="チョコレートバブカの作り方動画" class="yt-thumb-img" loading="lazy">
+                <div class="yt-card " id="card-pwsEQLg6yP4">
+                    <button type="button" class="yt-thumb-container" aria-label="全粒粉食パンの動画を再生" onclick="playVideoInline('pwsEQLg6yP4', false)">
+                        <div id="player-pwsEQLg6yP4" class="video-embed-wrapper">
+                    <img src="https://img.youtube.com/vi/pwsEQLg6yP4/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
+                    </button>
+
+                    <div class="yt-info-flex ">
+                        <div class="yt-text-box">
+                            <a href="recipe-v145.html" style="text-decoration: none; color: inherit;">
+                                <h3 class="yt-video-title">全粒粉食パン</h3>
+                            </a>
+                            <div class="yt-video-meta">
+                                <span class="yt-diff-label">難易度: </span>
+                                <span class="yt-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
+                                <span class="yt-sep">•</span>
+                                <span>おなおドーナツ</span>
+                            </div>
+                        </div>
                     </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4 mb-4">
+                <div class="yt-card " id="card-eaQ4GxRCHPg">
+                    <button type="button" class="yt-thumb-container" aria-label="チョコレートバブカの動画を再生" onclick="playVideoInline('eaQ4GxRCHPg', false)">
+                        <div id="player-eaQ4GxRCHPg" class="video-embed-wrapper">
+                    <img src="https://img.youtube.com/vi/eaQ4GxRCHPg/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
+                            <div class="yt-play-badge"><i class="fas fa-play"></i></div>
+                        </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -202,12 +226,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-TeD8XWDbmJo">
-                    <div class="yt-thumb-container" onclick="playVideoInline('TeD8XWDbmJo', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="シナモンロールの動画を再生" onclick="playVideoInline('TeD8XWDbmJo', false)">
                         <div id="player-TeD8XWDbmJo" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/TeD8XWDbmJo/mqdefault.jpg" alt="シナモンロールの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/TeD8XWDbmJo/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -226,12 +250,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-Dn3eqdSjmyQ">
-                    <div class="yt-thumb-container" onclick="playVideoInline('Dn3eqdSjmyQ', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="レーズンチョコブリオッシュの動画を再生" onclick="playVideoInline('Dn3eqdSjmyQ', false)">
                         <div id="player-Dn3eqdSjmyQ" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/Dn3eqdSjmyQ/mqdefault.jpg" alt="レーズンチョコブリオッシュの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/Dn3eqdSjmyQ/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -250,12 +274,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-a-B0tSFlkw8">
-                    <div class="yt-thumb-container" onclick="playVideoInline('a-B0tSFlkw8', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="シュガーバターパンの動画を再生" onclick="playVideoInline('a-B0tSFlkw8', false)">
                         <div id="player-a-B0tSFlkw8" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/a-B0tSFlkw8/mqdefault.jpg" alt="シュガーバターパンの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/a-B0tSFlkw8/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -274,12 +298,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-MqOOASp3x9M">
-                    <div class="yt-thumb-container" onclick="playVideoInline('MqOOASp3x9M', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="オレンジデニッシュ食パンの動画を再生" onclick="playVideoInline('MqOOASp3x9M', false)">
                         <div id="player-MqOOASp3x9M" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/MqOOASp3x9M/mqdefault.jpg" alt="オレンジデニッシュ食パンの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/MqOOASp3x9M/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -298,12 +322,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-2wZx8_gpxY0">
-                    <div class="yt-thumb-container" onclick="playVideoInline('2wZx8_gpxY0', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="マーブル食パンの動画を再生" onclick="playVideoInline('2wZx8_gpxY0', false)">
                         <div id="player-2wZx8_gpxY0" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/2wZx8_gpxY0/mqdefault.jpg" alt="マーブル食パンの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/2wZx8_gpxY0/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -322,12 +346,12 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-mDtQzPgmqJk">
-                    <div class="yt-thumb-container" onclick="playVideoInline('mDtQzPgmqJk', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="チョコデニッシュ食パンの動画を再生" onclick="playVideoInline('mDtQzPgmqJk', false)">
                         <div id="player-mDtQzPgmqJk" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/mDtQzPgmqJk/mqdefault.jpg" alt="チョコデニッシュ食パンの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/mDtQzPgmqJk/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
@@ -346,41 +370,17 @@
             </div>
             <div class="col-12 col-md-6 col-lg-4 mb-4">
                 <div class="yt-card " id="card-VOHPtbox_VQ">
-                    <div class="yt-thumb-container" onclick="playVideoInline('VOHPtbox_VQ', false)">
+                    <button type="button" class="yt-thumb-container" aria-label="レーズンデニッシュドーナツの動画を再生" onclick="playVideoInline('VOHPtbox_VQ', false)">
                         <div id="player-VOHPtbox_VQ" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/VOHPtbox_VQ/mqdefault.jpg" alt="揚げないレーズンデニッシュドーナツの作り方動画" class="yt-thumb-img" loading="lazy">
+                    <img src="https://img.youtube.com/vi/VOHPtbox_VQ/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ">
                         <div class="yt-text-box">
                             <a href="recipe-v133.html" style="text-decoration: none; color: inherit;">
-                                <h3 class="yt-video-title">揚げないレーズンデニッシュドーナツ</h3>
-                            </a>
-                            <div class="yt-video-meta">
-                                <span class="yt-diff-label">難易度: </span>
-                                <span class="yt-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></span>
-                                <span class="yt-sep">•</span>
-                                <span>おなおドーナツ</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-12 col-md-6 col-lg-4 mb-4">
-                <div class="yt-card " id="card-QfBOaD1_VRM">
-                    <div class="yt-thumb-container" onclick="playVideoInline('QfBOaD1_VRM', false)">
-                        <div id="player-QfBOaD1_VRM" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/QfBOaD1_VRM/mqdefault.jpg" alt="鍋パンの作り方動画" class="yt-thumb-img" loading="lazy">
-                            <div class="yt-play-badge"><i class="fas fa-play"></i></div>
-                        </div>
-                    </div>
-
-                    <div class="yt-info-flex ">
-                        <div class="yt-text-box">
-                            <a href="recipe-v131.html" style="text-decoration: none; color: inherit;">
-                                <h3 class="yt-video-title">鍋パン</h3>
+                                <h3 class="yt-video-title">レーズンデニッシュドーナツ</h3>
                             </a>
                             <div class="yt-video-meta">
                                 <span class="yt-diff-label">難易度: </span>
@@ -565,7 +565,7 @@
 <!-- prerender:footer:end --></div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- prerender:bottom-nav:start -->
 <!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -582,7 +582,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 <!-- prerender:bottom-nav:end --></div>
     </div>
 

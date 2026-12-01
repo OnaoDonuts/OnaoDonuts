@@ -143,22 +143,21 @@
 
 <div class="container mt-4 search-page-search-tools">
     <div class="search-box mb-3">
-        <form id="searchForm">
-            <input type="text" id="searchInput" placeholder="材料やパンの名前で検索...">
-            <button type="button" id="clearSearch" class="search-clear-btn">×</button> 
+        <form id="searchForm" role="search">
+            <input type="text" id="searchInput" aria-label="材料やパンの名前で検索" placeholder="材料やパンの名前で検索...">
+            <button type="button" id="clearSearch" class="search-clear-btn" aria-label="検索語を消去">×</button>
             <button type="submit" class="btn btn-success">検索</button>
         </form>
     </div>
 </div>
 
-
 <div class="text-center mb-3 search-page-band search-band-cream" id="favFilterContainer">
-    <button id="favFilterBtn" class="btn" onclick="filterFavorites()" style="background-color: #ff6b6b; color: white; border-radius: 25px; padding: 8px 25px; font-weight: bold; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s;">
+    <button type="button" id="favFilterBtn" class="btn" aria-pressed="false" onclick="filterFavorites()" style="background-color: #ff6b6b; color: white; border-radius: 25px; padding: 8px 25px; font-weight: bold; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.3s;">
         <i class="fa-solid fa-heart mr-2"></i> お気に入りレシピを表示
     </button>
 </div>
 
-<div class="popular-keywords text-center mb-5 search-page-band search-band-green">
+<div class="popular-keywords text-center mb-5 search-page-band" role="group" aria-label="人気のキーワード">
     <span class="label">人気のキーワード<br></span>
     <a href="recipe-search.html?search=おなお厳選" class="keyword-tag">#おなお厳選</a> 
     <a href="recipe-search.html?search=食パン" class="keyword-tag">#食パン</a>
@@ -168,18 +167,78 @@
     <a href="recipe-search.html?search=朝食" class="keyword-tag">#朝食</a>
 </div>
 
-    <div id="searchCount" class="text-center mb-4 search-page-band search-band-cream" style="font-weight: bold; color: #4b3e2a;"><!-- prerender:search-count:start -->
-        <span id="currentSearchTerm"></span> <strong>85</strong> 件のレシピが見つかりました
+<details id="recipeFilters" class="recipe-filter-panel search-page-band search-band-cream">
+    <summary><i class="fa-solid fa-filter" aria-hidden="true"></i><span>絞り込み・並べ替え</span></summary>
+    <div class="recipe-filter-controls">
+        <label for="categoryFilter">カテゴリ
+            <select id="categoryFilter" class="native-mobile-select">
+                <option value="0">すべて</option>
+                <option value="1">ホームベーカリー</option>
+                <option value="2">こねないパン</option>
+                <option value="3">お菓子・惣菜パン</option>
+                <option value="4">成形パン</option>
+            </select>
+        </label>
+        <label for="timeFilter">所要時間
+            <select id="timeFilter" class="native-mobile-select">
+                <option value="all">指定なし</option>
+                <option value="under-120">2時間以内</option>
+                <option value="120-180">2〜3時間</option>
+                <option value="over-180">3時間超</option>
+            </select>
+        </label>
+        <label for="difficultyFilter">難易度
+            <select id="difficultyFilter" class="native-mobile-select">
+                <option value="all">指定なし</option>
+                <option value="easy">かんたん（★1〜2）</option>
+                <option value="medium">ふつう（★3）</option>
+                <option value="hard">チャレンジ（★4〜5）</option>
+            </select>
+        </label>
+        <label for="sortOrder">並べ替え
+            <select id="sortOrder" class="native-mobile-select">
+                <option value="newest">新着順</option>
+                <option value="fastest">時間が短い順</option>
+                <option value="easiest">難易度が低い順</option>
+            </select>
+        </label>
+    </div>
+</details>
+
+    <div id="searchCount" class="text-center mb-4 search-page-band search-band-cream" aria-live="polite" aria-atomic="true" style="font-weight: bold; color: #4b3e2a;"><!-- prerender:search-count:start -->
+        <span id="currentSearchTerm"></span> <strong>86</strong> 件のレシピが見つかりました
     <!-- prerender:search-count:end --></div>
     
     <div id="results" class="row"><!-- prerender:search-results:start -->
-
+                    <div class="col-12 col-md-6 col-lg-3 mb-4 rs-card-col">
+                       <a href="recipe-v145.html" class="rs-link">
+                       <div class="zukan-card-inner">
+                                <div class="zukan-image-wrapper">
+                                    <span class="zukan-no">No.145</span>
+<img src="https://img.youtube.com/vi/pwsEQLg6yP4/mqdefault.jpg" alt="全粒粉食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
+                                </div>
+                                <div class="zukan-content">
+                                    <div class="zukan-meta-row">
+                                        <div class="rs-meta-top-row">
+                                            <span class="rs-time"><i class="fa-regular fa-clock"></i> 4h 00m</span>
+                                            <span class="zukan-heart"><i class="fa-heart fa-regular inactive"></i></span>
+                                        </div>
+                                        <div class="rs-meta-bottom-row">
+                                            <span class="zukan-difficulty"><span class="rs-lvl-label">難易度：</span><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i></span>
+                                        </div>
+                                    </div>
+                                    <h3 class="zukan-title">全粒粉食パン</h3>
+                                    <p class="zukan-description">強力粉 (春よ恋), 全粒粉 (北海道産), 水, 砂糖, ドライイースト, 塩, 有塩バター</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
                     <div class="col-12 col-md-6 col-lg-3 mb-4 rs-card-col">
                        <a href="recipe-v144.html" class="rs-link">
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.144</span>
-<img src="https://img.youtube.com/vi/eaQ4GxRCHPg/mqdefault.jpg" alt="チョコレートバブカのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/eaQ4GxRCHPg/mqdefault.jpg" alt="チョコレートバブカのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -202,7 +261,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.143</span>
-<img src="https://img.youtube.com/vi/TeD8XWDbmJo/mqdefault.jpg" alt="シナモンロールのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/TeD8XWDbmJo/mqdefault.jpg" alt="シナモンロールのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -225,7 +284,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.142</span>
-<img src="https://img.youtube.com/vi/Dn3eqdSjmyQ/mqdefault.jpg" alt="レーズンチョコブリオッシュのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/Dn3eqdSjmyQ/mqdefault.jpg" alt="レーズンチョコブリオッシュのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -248,7 +307,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.141</span>
-<img src="https://img.youtube.com/vi/a-B0tSFlkw8/mqdefault.jpg" alt="シュガーバターパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/a-B0tSFlkw8/mqdefault.jpg" alt="シュガーバターパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -271,7 +330,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.140</span>
-<img src="https://img.youtube.com/vi/MqOOASp3x9M/mqdefault.jpg" alt="オレンジデニッシュ食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/MqOOASp3x9M/mqdefault.jpg" alt="オレンジデニッシュ食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -294,7 +353,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.139</span>
-<img src="https://img.youtube.com/vi/rm5mF2KJSkY/mqdefault.jpg" alt="ペッパーチーズパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/rm5mF2KJSkY/mqdefault.jpg" alt="ペッパーチーズパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -317,7 +376,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.138</span>
-<img src="https://img.youtube.com/vi/8amQNpiGnSc/mqdefault.jpg" alt="チャバタのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/8amQNpiGnSc/mqdefault.jpg" alt="チャバタのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -340,7 +399,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.137</span>
-<img src="https://img.youtube.com/vi/hIAn88m5EqA/mqdefault.jpg" alt="HBでチーズバトンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/hIAn88m5EqA/mqdefault.jpg" alt="HBでチーズバトンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -363,7 +422,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.136</span>
-<img src="https://img.youtube.com/vi/2wZx8_gpxY0/mqdefault.jpg" alt="マーブル食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/2wZx8_gpxY0/mqdefault.jpg" alt="マーブル食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -386,7 +445,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.135</span>
-<img src="https://img.youtube.com/vi/mDtQzPgmqJk/mqdefault.jpg" alt="チョコデニッシュ食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/mDtQzPgmqJk/mqdefault.jpg" alt="チョコデニッシュ食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -409,7 +468,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.134</span>
-<img src="https://img.youtube.com/vi/I8ui0HTpAJA/mqdefault.jpg" alt="HBでハードパン風のレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/I8ui0HTpAJA/mqdefault.jpg" alt="HBでハードパン風のレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -432,7 +491,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.133</span>
-<img src="https://img.youtube.com/vi/VOHPtbox_VQ/mqdefault.jpg" alt="揚げないレーズンデニッシュドーナツのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/VOHPtbox_VQ/mqdefault.jpg" alt="レーズンデニッシュドーナツのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -444,7 +503,7 @@
                                             <span class="zukan-difficulty"><span class="rs-lvl-label">難易度：</span><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i></span>
                                         </div>
                                     </div>
-                                    <h3 class="zukan-title">揚げないレーズンデニッシュドーナツ</h3>
+                                    <h3 class="zukan-title">レーズンデニッシュドーナツ</h3>
                                     <p class="zukan-description">強力粉, 水, 砂糖, ドライイースト, 塩, 有塩バター, 有塩バター, レーズン</p>
                                 </div>
                             </div>
@@ -455,7 +514,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.132</span>
-<img src="https://img.youtube.com/vi/j0jgPQIs_oI/mqdefault.jpg" alt="ゴールデンフォカッチャのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/j0jgPQIs_oI/mqdefault.jpg" alt="ゴールデンフォカッチャのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -478,7 +537,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.131</span>
-<img src="https://img.youtube.com/vi/QfBOaD1_VRM/mqdefault.jpg" alt="鍋パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/QfBOaD1_VRM/mqdefault.jpg" alt="鍋パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -501,7 +560,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.130</span>
-<img src="https://img.youtube.com/vi/WTKJsMTOyoI/mqdefault.jpg" alt="HBで最高の食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/WTKJsMTOyoI/mqdefault.jpg" alt="HBで最高の食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -524,7 +583,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.129</span>
-<img src="https://img.youtube.com/vi/Foa2SNmFQKI/mqdefault.jpg" alt="マーブルあん食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/Foa2SNmFQKI/mqdefault.jpg" alt="マーブルあん食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -547,7 +606,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.128</span>
-<img src="https://img.youtube.com/vi/h_rKhiRTlRI/mqdefault.jpg" alt="はちみつバターパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/h_rKhiRTlRI/mqdefault.jpg" alt="はちみつバターパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -570,7 +629,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.127</span>
-<img src="https://img.youtube.com/vi/qE3Wezziyjk/mqdefault.jpg" alt="デニッシュ生地のレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/qE3Wezziyjk/mqdefault.jpg" alt="デニッシュ生地のレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -593,7 +652,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.126</span>
-<img src="https://img.youtube.com/vi/8QOht61RTuo/mqdefault.jpg" alt="薄皮あんぱんのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/8QOht61RTuo/mqdefault.jpg" alt="薄皮あんぱんのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -616,7 +675,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.125</span>
-<img src="https://img.youtube.com/vi/u0BxvqtoaBs/mqdefault.jpg" alt="デニッシュ食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/u0BxvqtoaBs/mqdefault.jpg" alt="デニッシュ食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -639,7 +698,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.124</span>
-<img src="https://img.youtube.com/vi/JooPJihCv6A/mqdefault.jpg" alt="カステラサンドのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/JooPJihCv6A/mqdefault.jpg" alt="カステラサンドのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -662,7 +721,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.123</span>
-<img src="https://img.youtube.com/vi/YhSNeDHCIx0/mqdefault.jpg" alt="ふわふわ白パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/YhSNeDHCIx0/mqdefault.jpg" alt="お花の白パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -674,7 +733,7 @@
                                             <span class="zukan-difficulty"><span class="rs-lvl-label">難易度：</span><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i></span>
                                         </div>
                                     </div>
-                                    <h3 class="zukan-title">ふわふわ白パン</h3>
+                                    <h3 class="zukan-title">お花の白パン</h3>
                                     <p class="zukan-description">強力粉, 塩, 水, 砂糖, ドライイースト, バター</p>
                                 </div>
                             </div>
@@ -685,7 +744,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.122</span>
-<img src="https://img.youtube.com/vi/yIrWCcFv7qI/mqdefault.jpg" alt="フランスパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/yIrWCcFv7qI/mqdefault.jpg" alt="フランスパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -708,7 +767,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.121</span>
-<img src="https://img.youtube.com/vi/yL9Vs1vCJhY/mqdefault.jpg" alt="米粉のクイックブレッドのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/yL9Vs1vCJhY/mqdefault.jpg" alt="米粉のクイックブレッドのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -731,7 +790,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.120</span>
-<img src="https://img.youtube.com/vi/7jJ95nSRdkM/mqdefault.jpg" alt="もこもこパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/7jJ95nSRdkM/mqdefault.jpg" alt="もこもこパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -754,7 +813,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.118</span>
-<img src="https://img.youtube.com/vi/ImrL72zKxvU/mqdefault.jpg" alt="ばらパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/ImrL72zKxvU/mqdefault.jpg" alt="ばらパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -777,7 +836,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.117</span>
-<img src="https://img.youtube.com/vi/Sxq3WbVtlkM/mqdefault.jpg" alt="米粉のアメリカンビスケットのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/Sxq3WbVtlkM/mqdefault.jpg" alt="米粉のアメリカンビスケットのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -800,7 +859,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.116</span>
-<img src="https://img.youtube.com/vi/AiRnNQUziqU/mqdefault.jpg" alt="たい焼き風マフィンパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/AiRnNQUziqU/mqdefault.jpg" alt="たい焼き風マフィンパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -823,7 +882,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.115</span>
-<img src="https://img.youtube.com/vi/LvFa1xIBBWQ/mqdefault.jpg" alt="魚焼きグリルピザのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/LvFa1xIBBWQ/mqdefault.jpg" alt="魚焼きグリルピザのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -846,7 +905,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.114</span>
-<img src="https://img.youtube.com/vi/x72vRIHdaWY/mqdefault.jpg" alt="キャロットケーキのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/x72vRIHdaWY/mqdefault.jpg" alt="キャロットケーキのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -869,7 +928,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.113</span>
-<img src="https://img.youtube.com/vi/YoWK36NfeWU/mqdefault.jpg" alt="捏ねない米油パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/YoWK36NfeWU/mqdefault.jpg" alt="捏ねない米油パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -892,7 +951,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.112</span>
-<img src="https://img.youtube.com/vi/T5craCIXJqo/mqdefault.jpg" alt="バブルフォカッチャのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/T5craCIXJqo/mqdefault.jpg" alt="バブルフォカッチャのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -915,7 +974,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.110</span>
-<img src="https://img.youtube.com/vi/F6B5wYatxqA/mqdefault.jpg" alt="スフォリアテッラのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/F6B5wYatxqA/mqdefault.jpg" alt="スフォリアテッラのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -938,7 +997,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.109</span>
-<img src="https://img.youtube.com/vi/lwEo7feF7Cw/mqdefault.jpg" alt="クラックロールのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/lwEo7feF7Cw/mqdefault.jpg" alt="クラックロールのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -961,7 +1020,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.107</span>
-<img src="https://img.youtube.com/vi/eVnzwSWMCRM/mqdefault.jpg" alt="HBでマーブル食パンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/eVnzwSWMCRM/mqdefault.jpg" alt="HBでマーブル食パンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -984,7 +1043,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.105</span>
-<img src="https://img.youtube.com/vi/IJ6eueGG7rQ/mqdefault.jpg" alt="りんごカスタードパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/IJ6eueGG7rQ/mqdefault.jpg" alt="りんごカスタードパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1007,7 +1066,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.103</span>
-<img src="https://img.youtube.com/vi/umnNOQHubtY/mqdefault.jpg" alt="マフィン型デニッシュのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/umnNOQHubtY/mqdefault.jpg" alt="マフィン型デニッシュのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1030,7 +1089,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.100</span>
-<img src="https://img.youtube.com/vi/Y4C92QbCBBM/mqdefault.jpg" alt="ティーバッグクッキーのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/Y4C92QbCBBM/mqdefault.jpg" alt="ティーバッグクッキーのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1053,7 +1112,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.099</span>
-<img src="https://img.youtube.com/vi/gRH_0zo9oY4/mqdefault.jpg" alt="スターブレッドのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/gRH_0zo9oY4/mqdefault.jpg" alt="スターブレッドのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1076,7 +1135,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.098</span>
-<img src="https://img.youtube.com/vi/6besUsKoMLc/mqdefault.jpg" alt="柿とクリームチーズのパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/6besUsKoMLc/mqdefault.jpg" alt="柿とクリームチーズのパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1099,7 +1158,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.096</span>
-<img src="https://img.youtube.com/vi/hZOCBmQeu6w/mqdefault.jpg" alt="チョコブリオッシュのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/hZOCBmQeu6w/mqdefault.jpg" alt="チョコブリオッシュのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1122,7 +1181,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.095</span>
-<img src="https://img.youtube.com/vi/K89873YdZdY/mqdefault.jpg" alt="ハラーブレッドのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/K89873YdZdY/mqdefault.jpg" alt="ハラーブレッドのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1145,7 +1204,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.094</span>
-<img src="https://img.youtube.com/vi/SYtiPSDJgGs/mqdefault.jpg" alt="アーモンドブレッドのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/SYtiPSDJgGs/mqdefault.jpg" alt="アーモンドブレッドのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1168,7 +1227,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.093</span>
-<img src="https://img.youtube.com/vi/xxTh_2FGd3c/mqdefault.jpg" alt="HBでカンパーニュのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/xxTh_2FGd3c/mqdefault.jpg" alt="HBでカンパーニュのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1191,7 +1250,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.092</span>
-<img src="https://img.youtube.com/vi/kPTQOjnEbAA/mqdefault.jpg" alt="バナナブレッドのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/kPTQOjnEbAA/mqdefault.jpg" alt="バナナブレッドのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1214,7 +1273,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.089</span>
-<img src="https://img.youtube.com/vi/5jRs6e_6ctY/mqdefault.jpg" alt="ロシア風ツップフクーヘンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/5jRs6e_6ctY/mqdefault.jpg" alt="ロシア風ツップフクーヘンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1237,7 +1296,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.088</span>
-<img src="https://img.youtube.com/vi/cSfhAXFjqto/mqdefault.jpg" alt="ビアリーのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/cSfhAXFjqto/mqdefault.jpg" alt="ビアリーのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1260,7 +1319,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.086</span>
-<img src="https://img.youtube.com/vi/SkMjrbqx2dk/mqdefault.jpg" alt="レーズンバターフランスのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/SkMjrbqx2dk/mqdefault.jpg" alt="レーズンバターフランスのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1283,7 +1342,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.085</span>
-<img src="https://img.youtube.com/vi/JcmCD4-DG5g/mqdefault.jpg" alt="クリームチーズの三つ編みパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/JcmCD4-DG5g/mqdefault.jpg" alt="クリームチーズの三つ編みパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1306,7 +1365,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.084</span>
-<img src="https://img.youtube.com/vi/yoxOONndhJo/mqdefault.jpg" alt="コーヒーシナモンバブカのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/yoxOONndhJo/mqdefault.jpg" alt="コーヒーシナモンバブカのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1329,7 +1388,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.082</span>
-<img src="https://img.youtube.com/vi/ZgXDGXJ7dSQ/mqdefault.jpg" alt="パーネ・ビアンコのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/ZgXDGXJ7dSQ/mqdefault.jpg" alt="パーネ・ビアンコのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1352,7 +1411,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.080</span>
-<img src="https://img.youtube.com/vi/w8p-0t5mtSw/mqdefault.jpg" alt="有塩バタークッキーのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/w8p-0t5mtSw/mqdefault.jpg" alt="有塩バタークッキーのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1375,7 +1434,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.079</span>
-<img src="https://img.youtube.com/vi/xpbrA4XpoLA/mqdefault.jpg" alt="カスタード渦巻きパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/xpbrA4XpoLA/mqdefault.jpg" alt="カスタード渦巻きパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1398,7 +1457,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.077</span>
-<img src="https://img.youtube.com/vi/GUylvtJLiLw/mqdefault.jpg" alt="アメリカンドーナツのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/GUylvtJLiLw/mqdefault.jpg" alt="アメリカンドーナツのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1421,7 +1480,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.076</span>
-<img src="https://img.youtube.com/vi/2isACkqaOIg/mqdefault.jpg" alt="ハンバーガーバンズのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/2isACkqaOIg/mqdefault.jpg" alt="ハンバーガーバンズのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1444,7 +1503,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.075</span>
-<img src="https://img.youtube.com/vi/8_OSZ9MEZ3Y/mqdefault.jpg" alt="コルネッティのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/8_OSZ9MEZ3Y/mqdefault.jpg" alt="コルネッティのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1467,7 +1526,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.072</span>
-<img src="https://img.youtube.com/vi/oL_D1t81_DA/mqdefault.jpg" alt="じゃりパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/oL_D1t81_DA/mqdefault.jpg" alt="じゃりパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1490,7 +1549,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.071</span>
-<img src="https://img.youtube.com/vi/4a3KLeVOUBE/mqdefault.jpg" alt="アメリカンシナモンロールのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/4a3KLeVOUBE/mqdefault.jpg" alt="アメリカンシナモンロールのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1513,7 +1572,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.070</span>
-<img src="https://img.youtube.com/vi/oSWfh-NTpO4/mqdefault.jpg" alt="苺カスタードパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/oSWfh-NTpO4/mqdefault.jpg" alt="苺カスタードパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1536,7 +1595,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.068</span>
-<img src="https://img.youtube.com/vi/EvON7t3cbm0/mqdefault.jpg" alt="ニューヨークロールのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/EvON7t3cbm0/mqdefault.jpg" alt="ニューヨークロールのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1559,7 +1618,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.066</span>
-<img src="https://img.youtube.com/vi/zX5fVl-XJ14/mqdefault.jpg" alt="パンオショコラのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/zX5fVl-XJ14/mqdefault.jpg" alt="パンオショコラのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1582,7 +1641,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.065</span>
-<img src="https://img.youtube.com/vi/lp3dfhGhdUE/mqdefault.jpg" alt="パンオレザンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/lp3dfhGhdUE/mqdefault.jpg" alt="パンオレザンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1605,7 +1664,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.063</span>
-<img src="https://img.youtube.com/vi/-bce9Jho3tw/mqdefault.jpg" alt="HBでシュトーレンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/-bce9Jho3tw/mqdefault.jpg" alt="HBでシュトーレンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1618,7 +1677,7 @@
                                         </div>
                                     </div>
                                     <h3 class="zukan-title">HBでシュトーレン</h3>
-                                    <p class="zukan-description">ドライフルーツ, ラム酒, アーモンドプードル, グラニュー糖, 卵白, 強力粉, 薄力粉, 豆乳(または牛乳), 全卵＋卵黄, 砂糖, ドライイースト, オールスパイス, シナモン, バニラエッセンス, グラニュー糖, 有塩バター, 塩, クルミ, 有塩バター, 粉砂糖</p>
+                                    <p class="zukan-description">ドライフルーツ, ラム酒, アーモンドプードル, グラニュー糖, 卵白, 強力粉, 薄力粉, 牛乳(または豆乳), 全卵＋卵黄, 砂糖, ドライイースト, オールスパイス, シナモン, バニラエッセンス, 有塩バター, 塩, クルミ, 有塩バター, 粉砂糖, グラニュー糖</p>
                                 </div>
                             </div>
                         </a>
@@ -1628,7 +1687,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.062</span>
-<img src="https://img.youtube.com/vi/WDFtF64wlK4/mqdefault.jpg" alt="プチシュークリームのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/WDFtF64wlK4/mqdefault.jpg" alt="プチシュークリームのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1651,7 +1710,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.060</span>
-<img src="https://img.youtube.com/vi/DFJ9n2zpUCc/mqdefault.jpg" alt="和風ドーナツのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/DFJ9n2zpUCc/mqdefault.jpg" alt="和風ドーナツのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1674,7 +1733,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.058</span>
-<img src="https://img.youtube.com/vi/SfhMfcziRzc/mqdefault.jpg" alt="オーブンで放置！プリン食感フレンチトーストのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/SfhMfcziRzc/mqdefault.jpg" alt="オーブンでフレンチトーストのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1686,7 +1745,7 @@
                                             <span class="zukan-difficulty"><span class="rs-lvl-label">難易度：</span><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i><i class="fa-regular fa-star" style="opacity: 0.3;"></i></span>
                                         </div>
                                     </div>
-                                    <h3 class="zukan-title">オーブンで放置！プリン食感フレンチトースト</h3>
+                                    <h3 class="zukan-title">オーブンでフレンチトースト</h3>
                                     <p class="zukan-description">強力粉, 米粉, 砂糖, 塩, バター, ドライイースト, 水, 豆乳, 卵, 牛乳, グラニュー糖, バター(有塩), バニラエッセンス, 粉砂糖</p>
                                 </div>
                             </div>
@@ -1697,7 +1756,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.057</span>
-<img src="https://img.youtube.com/vi/YqjIgTGrItk/mqdefault.jpg" alt="バターインプレッツェルのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/YqjIgTGrItk/mqdefault.jpg" alt="バターインプレッツェルのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1720,7 +1779,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.056</span>
-<img src="https://img.youtube.com/vi/yYwZ7PlyH4Y/mqdefault.jpg" alt="米粉のチーズベーグルのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/yYwZ7PlyH4Y/mqdefault.jpg" alt="米粉のチーズベーグルのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1743,7 +1802,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.053</span>
-<img src="https://img.youtube.com/vi/C9i34wkwRI8/mqdefault.jpg" alt="ラウゲンシュタンゲのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/C9i34wkwRI8/mqdefault.jpg" alt="ラウゲンシュタンゲのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1766,7 +1825,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.045</span>
-<img src="https://img.youtube.com/vi/Y8tjeC6IbPU/mqdefault.jpg" alt="ガーリックフォカッチャのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/Y8tjeC6IbPU/mqdefault.jpg" alt="ガーリックフォカッチャのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1789,7 +1848,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.042</span>
-<img src="https://img.youtube.com/vi/ojZZ_XtRtVA/mqdefault.jpg" alt="タルトシュクレのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/ojZZ_XtRtVA/mqdefault.jpg" alt="タルトシュクレのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1812,7 +1871,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.040</span>
-<img src="https://img.youtube.com/vi/J6pt5hCBkUU/mqdefault.jpg" alt="カスタードロールパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/J6pt5hCBkUU/mqdefault.jpg" alt="カスタードロールパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1835,7 +1894,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.038</span>
-<img src="https://img.youtube.com/vi/j_xw5PFVtYc/mqdefault.jpg" alt="ボンボローニのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/j_xw5PFVtYc/mqdefault.jpg" alt="ボンボローニのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1858,7 +1917,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.035</span>
-<img src="https://img.youtube.com/vi/9So6QXh5j-0/mqdefault.jpg" alt="アーモンドクリームパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/9So6QXh5j-0/mqdefault.jpg" alt="アーモンドクリームパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1881,7 +1940,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.034</span>
-<img src="https://img.youtube.com/vi/ByNgqUEZMRY/mqdefault.jpg" alt="プレッツェルベーグルのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/ByNgqUEZMRY/mqdefault.jpg" alt="プレッツェルベーグルのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1904,7 +1963,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.033</span>
-<img src="https://img.youtube.com/vi/dQIEIc46fgM/mqdefault.jpg" alt="クラプフェンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/dQIEIc46fgM/mqdefault.jpg" alt="クラプフェンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1927,7 +1986,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.029</span>
-<img src="https://img.youtube.com/vi/KuZoP1Gath8/mqdefault.jpg" alt="初めてのバゲットのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/KuZoP1Gath8/mqdefault.jpg" alt="初めてのバゲットのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1950,7 +2009,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.027</span>
-<img src="https://img.youtube.com/vi/ar7UBoxxHdw/mqdefault.jpg" alt="クロフィンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/ar7UBoxxHdw/mqdefault.jpg" alt="クロフィンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1973,7 +2032,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.025</span>
-<img src="https://img.youtube.com/vi/bxnTciqYo5Y/mqdefault.jpg" alt="パイバスケットのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/bxnTciqYo5Y/mqdefault.jpg" alt="パイバスケットのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -1996,7 +2055,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.019</span>
-<img src="https://img.youtube.com/vi/mKSva3m8P24/mqdefault.jpg" alt="切り株シナモンロールのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/mKSva3m8P24/mqdefault.jpg" alt="切り株シナモンロールのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -2019,7 +2078,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.017</span>
-<img src="https://img.youtube.com/vi/PHqCUMLPsuM/mqdefault.jpg" alt="ウールロールパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/PHqCUMLPsuM/mqdefault.jpg" alt="ウールロールパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -2042,7 +2101,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.013</span>
-<img src="https://img.youtube.com/vi/btJjo9Fa2cI/mqdefault.jpg" alt="パイ生地のレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/btJjo9Fa2cI/mqdefault.jpg" alt="パイ生地のレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -2065,7 +2124,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.012</span>
-<img src="https://img.youtube.com/vi/8G0AeF-8aRs/mqdefault.jpg" alt="海外風クリームパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/8G0AeF-8aRs/mqdefault.jpg" alt="海外風クリームパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -2088,7 +2147,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.011</span>
-<img src="https://img.youtube.com/vi/4NvoMrH4O90/mqdefault.jpg" alt="お花ドーナツのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/4NvoMrH4O90/mqdefault.jpg" alt="お花ドーナツのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -2111,7 +2170,7 @@
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.010</span>
-<img src="https://img.youtube.com/vi/39XC1fQbZYA/mqdefault.jpg" alt="おしゃれピザパンのレシピ" loading="lazy">
+<img src="https://img.youtube.com/vi/39XC1fQbZYA/mqdefault.jpg" alt="おしゃれピザパンのレシピ" loading="lazy" decoding="async" width="320" height="180">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -2133,7 +2192,7 @@
 
 
         <!-- 見つからない時のメッセージ -->
-        <div id="noResults" style="display:none; text-align:center; padding: 50px 0;">
+        <div id="noResults" role="status" aria-live="polite" style="display:none; text-align:center; padding: 50px 0;">
             <p>ごめんなさい、お探しのレシピは見つかりませんでした。</p>
         </div>
     </div>
@@ -2324,7 +2383,7 @@
 <!-- prerender:footer:end --></div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- prerender:bottom-nav:start -->
 <!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -2341,7 +2400,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 <!-- prerender:bottom-nav:end --></div>
     </div>
 

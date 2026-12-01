@@ -39,31 +39,36 @@
       "@type": "HowToStep",
       "name": "粉をふるい、卵を溶いておく",
       "text": "粉をあらかじめふるっておくことで、ダマになるのを防ぎます。卵は後の工程で使うため、ここで溶いておくと作業がスムーズになります。",
-      "url": "https://onaodonuts.com/recipe-v033.html#step-0-0"
+      "url": "https://onaodonuts.com/recipe-v033.html#step-0-0",
+      "image": "https://onaodonuts.com/img/recipes/v033/step-1.webp"
     },
     {
       "@type": "HowToStep",
       "name": "鍋に水とバターを入れ、沸騰直前まで温める",
       "text": "バターをしっかり溶かし、水と一緒に温めます。完全に沸騰させる必要はありませんが、バターが溶けて全体が温まった状態にしておきます。",
-      "url": "https://onaodonuts.com/recipe-v033.html#step-0-1"
+      "url": "https://onaodonuts.com/recipe-v033.html#step-0-1",
+      "image": "https://onaodonuts.com/img/recipes/v033/step-2.webp"
     },
     {
       "@type": "HowToStep",
       "name": "粉を入れ弱火〜中火くらいにかけ、3〜4分混ぜる",
       "text": "鍋底から生地を練るように混ぜながら加熱します。粉に水分をしっかり吸わせながら余分な水分を蒸発させます。ここで水分が多く残っていると、卵を加えたときに生地がゆるくなりすぎるため、適度に水分を飛ばすことが大切です。焦げつかないよう、火加減に注意しながら混ぜます。",
-      "url": "https://onaodonuts.com/recipe-v033.html#step-0-2"
+      "url": "https://onaodonuts.com/recipe-v033.html#step-0-2",
+      "image": "https://onaodonuts.com/img/recipes/v033/step-3.webp"
     },
     {
       "@type": "HowToStep",
       "name": "生地をボウルに取り出し、卵を3回に分け加えながら混ぜる",
       "text": "卵は一度に加えると生地がゆるくなりすぎることがあるため、3回程度に分けて加え、その都度しっかり混ぜ合わせます。",
-      "url": "https://onaodonuts.com/recipe-v033.html#step-0-3"
+      "url": "https://onaodonuts.com/recipe-v033.html#step-0-3",
+      "image": "https://onaodonuts.com/img/recipes/v033/step-4.webp"
     },
     {
       "@type": "HowToStep",
       "name": "ベーキングパウダーを入れさらに混ぜる",
       "text": "ベーキングパウダーを加えることで、揚げたときに生地がふんわりと膨らみやすくなります。粉っぽさが残らないよう、全体に均一になるまで混ぜ合わせます。",
-      "url": "https://onaodonuts.com/recipe-v033.html#step-0-4"
+      "url": "https://onaodonuts.com/recipe-v033.html#step-0-4",
+      "image": "https://onaodonuts.com/img/recipes/v033/step-5.webp"
     },
     {
       "@type": "HowToStep",
@@ -90,7 +95,8 @@
       "@type": "HowToStep",
       "name": "グラニュー糖とシナモンをまぶす",
       "text": "揚げたてのうちにグラニュー糖とシナモンをまぶすと、表面に付きやすくなります。これで美味しいクラプフェンの完成です。",
-      "url": "https://onaodonuts.com/recipe-v033.html#step-0-8"
+      "url": "https://onaodonuts.com/recipe-v033.html#step-0-8",
+      "image": "https://onaodonuts.com/img/recipes/v033/step-9.webp"
     }
   ],
   "video": {
@@ -174,7 +180,7 @@
 </script>
 </head>
 
-<body>
+<body id="page-top" class="recipe-detail-page">
     <div id="preloader">
         <i class="circle-preloader"></i>
         <img src="img/core-img/donut_loading.png" alt="おなおドーナツを準備中...">
@@ -277,11 +283,18 @@
             </div>
         </div>
 
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="container-fluid mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
-                    <div class="onao-ingredients-card shadow-sm">
+                    <div id="ingredientsSection" class="onao-ingredients-card shadow-sm">
                         <div class="onao-section-title">
                             <h2>材料 <span class="yield-inline"><span id="yieldAmount">6</span><span class="yield-unit">個分</span></span></h2>
                         </div>
@@ -364,163 +377,172 @@
 
                 <!-- 作り方・動画・コラムエリア -->
                 <div class="col-12 col-lg-8 order-2 order-lg-1">
-                    <div class="onao-steps-side mb-4 shadow-sm"> 
+                    <div id="stepsSection" class="onao-steps-side mb-4 shadow-sm">
                         <div class="onao-section-title">
                             <h2>作り方</h2>
                         </div>
                         <div id="stepsList" class="mb-5" data-images-prerendered="1">
                             <div class="onao-section-title" id="生地"><h3>生地</h3></div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 1</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">1</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
+                                        <label class="custom-control-label" for="step-0-0"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">粉をふるい、卵を溶いておく</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-0" aria-label="手順1を完了とする">
-                                <label class="custom-control-label" for="step-0-0"></label>
-                            </div>
+                            <div class="step-description">粉をあらかじめふるっておくことで、ダマになるのを防ぎます。卵は後の工程で使うため、ここで溶いておくと作業がスムーズになります。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>粉をふるい、卵を溶いておく</strong><br><br>粉をあらかじめふるっておくことで、ダマになるのを防ぎます。卵は後の工程で使うため、ここで溶いておくと作業がスムーズになります。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-1.webp" alt="クラプフェン：粉をふるい、卵を溶いておく" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 2</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">2</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
+                                        <label class="custom-control-label" for="step-0-1"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">鍋に水とバターを入れ、沸騰直前まで温める</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-1" aria-label="手順2を完了とする">
-                                <label class="custom-control-label" for="step-0-1"></label>
-                            </div>
+                            <div class="step-description">バターをしっかり溶かし、水と一緒に温めます。完全に沸騰させる必要はありませんが、バターが溶けて全体が温まった状態にしておきます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>鍋に水とバターを入れ、沸騰直前まで温める</strong><br><br>バターをしっかり溶かし、水と一緒に温めます。完全に沸騰させる必要はありませんが、バターが溶けて全体が温まった状態にしておきます。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-2.webp" alt="クラプフェン：鍋に水とバターを入れ、沸騰直前まで温める" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 3</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">3</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
+                                        <label class="custom-control-label" for="step-0-2"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">粉を入れ弱火〜中火くらいにかけ、3〜4分混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-2" aria-label="手順3を完了とする">
-                                <label class="custom-control-label" for="step-0-2"></label>
-                            </div>
+                            <div class="step-description">鍋底から生地を練るように混ぜながら加熱します。粉に水分をしっかり吸わせながら余分な水分を蒸発させます。ここで水分が多く残っていると、卵を加えたときに生地がゆるくなりすぎるため、適度に水分を飛ばすことが大切です。焦げつかないよう、火加減に注意しながら混ぜます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>粉を入れ弱火〜中火くらいにかけ、3〜4分混ぜる</strong><br><br>鍋底から生地を練るように混ぜながら加熱します。粉に水分をしっかり吸わせながら余分な水分を蒸発させます。ここで水分が多く残っていると、卵を加えたときに生地がゆるくなりすぎるため、適度に水分を飛ばすことが大切です。焦げつかないよう、火加減に注意しながら混ぜます。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-3.webp" alt="クラプフェン：粉を入れ弱火〜中火くらいにかけ、3〜4分混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 4</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">4</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
+                                        <label class="custom-control-label" for="step-0-3"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地をボウルに取り出し、卵を3回に分け加えながら混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-3" aria-label="手順4を完了とする">
-                                <label class="custom-control-label" for="step-0-3"></label>
-                            </div>
+                            <div class="step-description">卵は一度に加えると生地がゆるくなりすぎることがあるため、3回程度に分けて加え、その都度しっかり混ぜ合わせます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地をボウルに取り出し、卵を3回に分け加えながら混ぜる</strong><br><br>卵は一度に加えると生地がゆるくなりすぎることがあるため、3回程度に分けて加え、その都度しっかり混ぜ合わせます。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-4.webp" alt="クラプフェン：生地をボウルに取り出し、卵を3回に分け加えながら混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 5</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">5</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
+                                        <label class="custom-control-label" for="step-0-4"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">ベーキングパウダーを入れさらに混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-4" aria-label="手順5を完了とする">
-                                <label class="custom-control-label" for="step-0-4"></label>
-                            </div>
+                            <div class="step-description">ベーキングパウダーを加えることで、揚げたときに生地がふんわりと膨らみやすくなります。粉っぽさが残らないよう、全体に均一になるまで混ぜ合わせます。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>ベーキングパウダーを入れさらに混ぜる</strong><br><br>ベーキングパウダーを加えることで、揚げたときに生地がふんわりと膨らみやすくなります。粉っぽさが残らないよう、全体に均一になるまで混ぜ合わせます。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-5.webp" alt="クラプフェン：ベーキングパウダーを入れさらに混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 6</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">6</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
+                                        <label class="custom-control-label" for="step-0-5"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">クランベリー、くるみを入れ混ぜる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-5" aria-label="手順6を完了とする">
-                                <label class="custom-control-label" for="step-0-5"></label>
-                            </div>
+                            <div class="step-description">具材は生地全体に偏らないよう、さっくりと混ぜ合わせます。混ぜすぎると生地が扱いにくくなるため、具材が均一に行き渡れば十分です。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>クランベリー、くるみを入れ混ぜる</strong><br><br>具材は生地全体に偏らないよう、さっくりと混ぜ合わせます。混ぜすぎると生地が扱いにくくなるため、具材が均一に行き渡れば十分です。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-6.webp" alt="クラプフェン：クランベリー、くるみを入れ混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-6.webp" alt="クラプフェン：クランベリー、くるみを入れ混ぜる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 7</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">7</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
+                                        <label class="custom-control-label" for="step-0-6"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">生地を6等分してオーブンシートにのせる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-6" aria-label="手順7を完了とする">
-                                <label class="custom-control-label" for="step-0-6"></label>
-                            </div>
+                            <div class="step-description">生地をできるだけ均等に6等分すると、揚げ上がりの大きさや火の通りを揃えやすくなります。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>生地を6等分してオーブンシートにのせる</strong><br><br>生地をできるだけ均等に6等分すると、揚げ上がりの大きさや火の通りを揃えやすくなります。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-7.webp" alt="クラプフェン：生地を6等分してオーブンシートにのせる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-7.webp" alt="クラプフェン：生地を6等分してオーブンシートにのせる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 8</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">8</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-7" aria-label="手順8を完了とする">
+                                        <label class="custom-control-label" for="step-0-7"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">160℃の油で10分程揚げる</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-7" aria-label="手順8を完了とする">
-                                <label class="custom-control-label" for="step-0-7"></label>
-                            </div>
+                            <div class="step-description">油の温度が高すぎると表面だけが先に色づいて中まで火が通りにくくなるため、温度を保ちながらじっくり揚げるのがポイントです。表面の色だけで判断せず、中まで火が通っていることを確認します。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>160℃の油で10分程揚げる</strong><br><br>油の温度が高すぎると表面だけが先に色づいて中まで火が通りにくくなるため、温度を保ちながらじっくり揚げるのがポイントです。表面の色だけで判断せず、中まで火が通っていることを確認します。</div><div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-8.webp" alt="クラプフェン：160℃の油で10分程揚げる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-8.webp" alt="クラプフェン：160℃の油で10分程揚げる" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                 <div class="single-preparation-step">
-                    <div class="d-flex align-items-start">
-                        <div class="step-left-column d-flex flex-column align-items-start mr-3">
-                            <div class="step-number mb-2">
-                                <h4>STEP 9</h4>
+                    <div class="step-right-column flex-grow-1">
+                        <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;">
+                            <div class="step-heading">
+                                <div class="step-controls">
+                                    <span class="step-number">9</span>
+                                    <div class="step-check-control custom-control custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input step-check" id="step-0-8" aria-label="手順9を完了とする">
+                                        <label class="custom-control-label" for="step-0-8"></label>
+                                    </div>
+                                </div>
+                                <strong class="step-title">グラニュー糖とシナモンをまぶす</strong>
                             </div>
-                            <div class="custom-control custom-checkbox p-0 m-0">
-                                <input type="checkbox" class="custom-control-input step-check" id="step-0-8" aria-label="手順9を完了とする">
-                                <label class="custom-control-label" for="step-0-8"></label>
-                            </div>
+                            <div class="step-description">揚げたてのうちにグラニュー糖とシナモンをまぶすと、表面に付きやすくなります。これで美味しいクラプフェンの完成です。</div>
                         </div>
-
-                        <div class="step-right-column flex-grow-1">
-                            <div class="step-text" style="font-size: 1rem; font-weight: 400; line-height: 1.8; color: #5d4037;"><strong>グラニュー糖とシナモンをまぶす</strong><br><br>揚げたてのうちにグラニュー糖とシナモンをまぶすと、表面に付きやすくなります。これで美味しいクラプフェンの完成です。</div>
-                        </div>
+                        <div class="step-inserted-image mt-2 mb-2"><img src="img/recipes/v033/step-9.webp" alt="クラプフェン：グラニュー糖とシナモンをまぶす" loading="lazy" style="width: 100%; max-width: 420px; height: auto; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: block; margin-top: 8px;"></div>
                     </div>
                 </div>
                         </div>
@@ -530,18 +552,16 @@
                         </div>
                         <div id="videoContainer" style="max-width: 100%; margin: 0 auto;">
                             <div class="embed-responsive embed-responsive-16by9" style="border-radius:15px; overflow:hidden; box-shadow:0 8px 20px rgba(0,0,0,0.15);">
-                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/dQIEIc46fgM" allowfullscreen></iframe>
+                                <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/dQIEIc46fgM" title="クラプフェンの作り方動画" loading="lazy" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
                     
-                    <div id="recipeColumnSection" class="p-4 shadow-sm mb-4">
-                        <div class="onao-section-title mb-4">
-                            <h2>おいしく作るための<br>Tipsコラム</h2>
-                        </div>
-                        <div id="recipeColumn" class="column-text" style="line-height: 1.8; color: #4a3f35; white-space: pre-wrap; font-size: 1rem;">
-ドイツの伝統的な揚げパン『クラプフェン』は、軽やかな生地なのにしっとりジューシーな食感が魅力！同じくドイツの揚げパンにジャム詰めの『ベルリーナクラプフェン』がありますが、今回はシュー生地をサッと揚げて作るタイプです。私がパン屋さんで出会い「どうしてもおうちで再現したい！」と試行錯誤して作りました。より簡単に、そして本場のお店の味に近づけるための「3つのコツ」をまとめました。<br><br><strong>①</strong> <strong>軽やかさと食感を生む粉と水分のコツ</strong><br>今回のレシピでは、<strong>強力粉と薄力粉を半分ずつの割合で合わせる</strong>のがポイントです。強力粉の持つ弾力と薄力粉の歯切れの良さをバランスよく組み合わせることで、水分をたっぷり吸い込みながらもダレにくい扱いやすい生地になります。また、<strong>牛乳ではなく水を使う</strong>ことで、<strong>外側がサクッと軽やかに、内側はしっとりとした食感</strong>に揚がります。<br><br><strong>②</strong> <strong>ふっくら膨らませる生地作りのコツ</strong><br>鍋に材料を入れて火にかけたら、<strong>3分から3分30秒ほどしっかりと練り上げる</strong>のがポイントです。火にかけてでんぷんをしっかり糊化させることで、卵を加えたときに綺麗に繋がり、油に入れたあと内側からふっくらと大きく膨らむ生地に仕上がります。<br><br><strong>③</strong> <strong>贅沢な味わいを生む具材のコツ</strong><br>本場の風味豊かな味わいを再現するために、生地の中に<strong>レーズン（クランベリーなど）と胡桃を粉の量と同じくらいたっぷりと混ぜ込み</strong>ます。日本のレシピではレーズンのみが多いですが、ナッツ類を贅沢に加えることで、シュー生地のしっとり感に香ばしい歯ごたえが加わり、味の深みがアップします。油の温度は<strong>160℃の低めの温度で10分ほどじっくり</strong>揚げて中まで火を通しましょう。<br><br>ゴツゴツとした素朴な見た目ですが、一口食べればその美味しさに驚くはず！揚げたて熱々にシナモンシュガーをたっぷりまぶしてガブッと頬張れば、お口いっぱいに幸せが広がります。新しい美味しさに出会うワクワク感を、ぜひおうちで体験してみてください。
+                    <div id="recipeColumnSection" class="search-intro-box search-intro-cream search-designed-box search-story-box mb-4">
+                        <h2 class="search-intro-title text-center">おいしく作るための<br>Tipsコラム</h2>
+                        <div id="recipeColumn" class="column-text search-intro-text search-intro-brown">
+ドイツの伝統的な揚げパン『クラプフェン』は、軽やかな生地なのにしっとりジューシーな食感が魅力！同じくドイツの揚げパンにジャム詰めの『ベルリーナクラプフェン』がありますが、今回はシュー生地をサッと揚げて作るタイプです。私がパン屋さんで出会い「どうしてもおうちで再現したい！」と試行錯誤して作りました。より簡単に、そして本場のお店の味に近づけるための「3つのコツ」をまとめました。<br><br><strong class="tips-column-number">①</strong> <strong class="tips-column-title search-intro-card-title">軽やかさと食感を生む粉と水分のコツ</strong><br>今回のレシピでは、<strong>強力粉と薄力粉を半分ずつの割合で合わせる</strong>のがポイントです。強力粉の持つ弾力と薄力粉の歯切れの良さをバランスよく組み合わせることで、水分をたっぷり吸い込みながらもダレにくい扱いやすい生地になります。また、<strong>牛乳ではなく水を使う</strong>ことで、<strong>外側がサクッと軽やかに、内側はしっとりとした食感</strong>に揚がります。<br><br><strong class="tips-column-number">②</strong> <strong class="tips-column-title search-intro-card-title">ふっくら膨らませる生地作りのコツ</strong><br>鍋に材料を入れて火にかけたら、<strong>3分から3分30秒ほどしっかりと練り上げる</strong>のがポイントです。火にかけてでんぷんをしっかり糊化させることで、卵を加えたときに綺麗に繋がり、油に入れたあと内側からふっくらと大きく膨らむ生地に仕上がります。<br><br><strong class="tips-column-number">③</strong> <strong class="tips-column-title search-intro-card-title">贅沢な味わいを生む具材のコツ</strong><br>本場の風味豊かな味わいを再現するために、生地の中に<strong>レーズン（クランベリーなど）と胡桃を粉の量と同じくらいたっぷりと混ぜ込み</strong>ます。日本のレシピではレーズンのみが多いですが、ナッツ類を贅沢に加えることで、シュー生地のしっとり感に香ばしい歯ごたえが加わり、味の深みがアップします。油の温度は<strong>160℃の低めの温度で10分ほどじっくり</strong>揚げて中まで火を通しましょう。<br><br>ゴツゴツとした素朴な見た目ですが、一口食べればその美味しさに驚くはず！揚げたて熱々にシナモンシュガーをたっぷりまぶしてガブッと頬張れば、お口いっぱいに幸せが広がります。新しい美味しさに出会うワクワク感を、ぜひおうちで体験してみてください。
                         </div>
                     </div>
                     
@@ -724,7 +744,7 @@
 
 </div>
         <div id="footer-nav-placeholder" class="d-md-none" data-prerendered="1"><!-- HTML: 4つのメニューに整理 -->
-<div class="bottom-nav">
+<nav class="bottom-nav" aria-label="メインナビゲーション">
     <a href="index.html" class="nav-item">
         <i class="fa fa-home"></i>
         <span>ホーム</span>
@@ -741,7 +761,7 @@
         <i class="fa fa-envelope"></i>
         <span>コンタクト</span>
     </a>
-</div>
+</nav>
 </div>
     </div>
 

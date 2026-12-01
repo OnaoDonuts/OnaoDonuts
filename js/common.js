@@ -56,6 +56,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const linkHref = link.getAttribute('href').split("/").pop().split("?")[0];
             if (linkHref === currentFile) {
                 link.parentElement.classList.add('active');
+                link.setAttribute('aria-current', 'page');
                 const parentDropdown = link.closest('.dropdown');
                 if (parentDropdown) parentDropdown.classList.add('active');
             }
@@ -91,6 +92,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // ---- 3. ボトムナビ ----
     const bottomNavPlaceholder = document.getElementById('footer-nav-placeholder');
 
+    // Footer wrapper は独自の stacking context を持つため、その中の fixed ナビは
+    // ページ内の埋め込みや装飾より前に出られないことがある。body 直下へ移して独立させる。
+    if (bottomNavPlaceholder && bottomNavPlaceholder.parentElement !== document.body) {
+        document.body.appendChild(bottomNavPlaceholder);
+    }
+
     const markBottomNavActive = () => {
         const currentPath = window.location.pathname.split("/").pop().split("?")[0] || "index.html";
         const navLinks = bottomNavPlaceholder.querySelectorAll('a');
@@ -98,6 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const href = link.getAttribute('href').split("/").pop().split("?")[0];
             if (href === currentPath) {
                 link.classList.add('active');
+                link.setAttribute('aria-current', 'page');
             }
         });
     };

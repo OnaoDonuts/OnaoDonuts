@@ -45,6 +45,7 @@
     if ($.fn.owlCarousel) {
         var welcomeSlide = $('.hero-slides');
         var receipeSlide = $('.receipe-slider');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         welcomeSlide.owlCarousel({
             items: 1,
@@ -53,13 +54,13 @@
             nav: true,
             navText: ['Prev', 'Next'],
             dots: true,
-            autoplay: true,
+            autoplay: !reduceMotion,
             autoplayTimeout: 5000,
-            smartSpeed: 1000
+            smartSpeed: reduceMotion ? 0 : 1000
         });
 
         welcomeSlide.on('translate.owl.carousel', function () {
-            var slideLayer = $("[data-animation]");
+            var slideLayer = welcomeSlide.find("[data-animation]");
             slideLayer.each(function () {
                 var anim_name = $(this).data('animation');
                 $(this).removeClass('animated ' + anim_name).css('opacity', '0');
@@ -72,6 +73,11 @@
                 var anim_name = $(this).data('animation');
                 $(this).addClass('animated ' + anim_name).css('opacity', '1');
             });
+        });
+
+        welcomeSlide.find('.owl-item.active [data-animation]').each(function () {
+            var anim_name = $(this).data('animation');
+            $(this).addClass('animated ' + anim_name).css('opacity', '1');
         });
 
         $("[data-delay]").each(function () {
@@ -132,7 +138,7 @@
 
     // :: 9.0 nice Select Active Code
     if ($.fn.niceSelect) {
-        $('select').niceSelect();
+        $('select').not('.native-mobile-select').niceSelect();
     }
 
     // :: 10.0 wow Active Code

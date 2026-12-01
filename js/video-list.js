@@ -141,12 +141,12 @@ function renderMoreCards() {
         const videoCard = `
             <div class="${gridClass}">
                 <div class="yt-card ${isShort ? 'is-short' : ''}" id="card-${recipe.youtube}">
-                    <div class="yt-thumb-container" onclick="playVideoInline('${recipe.youtube}', ${isShort})">
+                    <button type="button" class="yt-thumb-container" aria-label="${recipe.name}の動画を再生" onclick="playVideoInline('${recipe.youtube}', ${isShort})">
                         <div id="player-${recipe.youtube}" class="video-embed-wrapper">
-                            <img src="${thumbImg}" alt="${recipe.name}の作り方動画" class="yt-thumb-img" loading="lazy">
+                            <img src="${thumbImg}" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
-                    </div>
+                    </button>
 
                     <div class="yt-info-flex ${isShort ? 'is-short-info' : ''}">
                         <div class="yt-text-box">
@@ -202,14 +202,15 @@ function playVideoInline(youtubeId, isShort) {
 
 
 function filterVideoCards(category, element) {
-    // 1. すべてのボタンから緑色（activeクラス）を消す（クラス名を .v-nav-item に修正）
     const navItems = document.querySelectorAll('.v-nav-item');
-    navItems.forEach(item => item.classList.remove('active'));
+    navItems.forEach(item => {
+        item.classList.remove('active');
+        item.setAttribute('aria-pressed', 'false');
+    });
 
-    // 2. クリックされたボタンだけに緑色（activeクラス）をつける
     element.classList.add('active');
+    element.setAttribute('aria-pressed', 'true');
 
-    // 3. 実際の動画フィルタリング機能を実行（既存の関数を呼び出す）
     if (typeof filterVideos === 'function') {
         filterVideos(category);
     }
