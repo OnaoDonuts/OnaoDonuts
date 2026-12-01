@@ -4,51 +4,29 @@
 
 let countdown;
 let timerSeconds = 0;
+let initialTimerSeconds = 0;
+let isTimerPaused = false;
 let currentRecipeData = null;
+let currentRecipeId = null;
 let ytPlayer = null;
-
-function fitRecipeTitle() {
-    const title = document.querySelector('#recipeHero #recipeTitle.onao-title-detail');
-    if (!title || !window.matchMedia('(max-width: 767px)').matches) return;
-
-    title.style.setProperty('--recipe-title-fit-size', '28px');
-
-    const styles = getComputedStyle(title);
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    const textWidth = range.getBoundingClientRect().width;
-    const horizontalPadding = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
-    const borders = parseFloat(styles.borderLeftWidth) + parseFloat(styles.borderRightWidth);
-    const availableWidth = title.parentElement.clientWidth - horizontalPadding - borders - 4;
-
-    if (textWidth > 0 && availableWidth > 0) {
-        const fontSize = Math.min(28, Math.max(12, 28 * availableWidth / textWidth));
-        title.style.setProperty('--recipe-title-fit-size', `${fontSize}px`);
-    }
-}
-
-let recipeTitleResizeFrame = 0;
-window.addEventListener('resize', () => {
-    cancelAnimationFrame(recipeTitleResizeFrame);
-    recipeTitleResizeFrame = requestAnimationFrame(fitRecipeTitle);
-}, { passive: true });
+let lastVideoOriginEl = null;
+let wakeLockSentinel = null;
+let wakeLockEnabled = false;
 
 document.addEventListener('DOMContentLoaded', async () => {
-    fitRecipeTitle();
-
-    // 0. HTML上にタイマーモーダルが無い場合、JSで自動挿入する
+    // 0. HTML上にタイマーバーが無い場合、JSで自動挿入する
     injectTimerModal();
 
     // 1. URLから現在のレシピIDを取得
     const path = window.location.pathname;
     const match = path.match(/recipe-(v\d+)\.html/);
-    const currentId = match ? match[1] : null;
+    currentRecipeId = match ? match[1] : null;
 
-    if (currentId) {
-        setupFavorite(currentId);
-        await loadRecipeDataAndSetupFlour(currentId);
-        await loadRelatedRecipes(currentId);
-        loadStepImages(currentId);
+    if (currentRecipeId) {
+        setupFavorite(currentRecipeId);
+        await loadRecipeDataAndSetupFlour(currentRecipeId);
+        await loadRelatedRecipes(currentRecipeId);
+        loadStepImages(currentRecipeId);
     }
 
     // 2. 手順およびコラム内の「時間・分」をタイマー化 ＆ 「[動画 MM:SS]」をタイムスタンプ化
@@ -59,10 +37,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     // 3. タイマーの起動・停止ロジックをセットアップ
     setupTimer();
 
-    // 4. チェックボックスのイベント
+    // 4. チェックボックスのイベントと状態復元・リセットUI
     setupCheckEvent();
+    restoreChecksState();
 
-    // 5. YouTube動画プレイヤーの初期化＆タイムスタンプクリック設定
+    // 5. 調理中の画面スリープ防止トグル（対応ブラウザのみ表示）
+    setupWakeLockToggle();
+
+    // 6. YouTube動画プレイヤーの初期化＆タイムスタンプクリック設定
     setupMutedYouTubePlayer();
     setupVideoTimestampLinks();
 });
@@ -191,6 +173,31 @@ function moveStepVideoTimestampsToChips() {
  * ★ タイムスタンプをクリックしたときにYouTubeを指定時間にジャンプさせる処理
  */
 function setupVideoTimestampLinks() {
+    const videoContainer = document.getElementById('videoContainer');
+    let returnBar = document.getElementById('videoReturnBar');
+
+    if (videoContainer && !returnBar) {
+        returnBar = document.createElement('div');
+        returnBar.id = 'videoReturnBar';
+        returnBar.className = 'onao-video-return-bar';
+        returnBar.hidden = true;
+        returnBar.innerHTML = `
+            <button type="button" id="backToStepBtn" class="onao-back-to-step-btn">
+                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+                <span>さっきの手順に戻る</span>
+            </button>
+        `;
+        videoContainer.insertAdjacentElement('afterend', returnBar);
+
+        const backBtn = returnBar.querySelector('#backToStepBtn');
+        backBtn.addEventListener('click', () => {
+            if (lastVideoOriginEl && document.body.contains(lastVideoOriginEl)) {
+                lastVideoOriginEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            returnBar.hidden = true;
+        });
+    }
+
     document.addEventListener('click', (e) => {
         const target = e.target.closest('.video-timestamp');
         if (!target) return;
@@ -199,6 +206,9 @@ function setupVideoTimestampLinks() {
         const text = target.innerText;
         const match = text.match(/(\d+:\d{2}(?:\:\d{2})?)/);
         if (!match) return;
+
+        // 元の位置へ戻れるよう、クリックされた手順またはセクションを記憶
+        lastVideoOriginEl = target.closest('.single-preparation-step, #recipeColumn') || target;
 
         const timeStr = match[1];
         const seconds = convertVideoTimeToSeconds(timeStr);
@@ -210,9 +220,11 @@ function setupVideoTimestampLinks() {
             const separator = src.includes('?') ? '&' : '?';
             iframe.src = `${src}${separator}start=${seconds}&autoplay=1`;
 
-            const videoContainer = document.getElementById('videoContainer');
             if (videoContainer) {
                 videoContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (returnBar) {
+                returnBar.hidden = false;
             }
         }
     });
@@ -297,20 +309,23 @@ function setupMutedYouTubePlayer() {
 }
 
 /**
- * タイマー用HTML（モーダル）を動的にページへ注入する関数
+ * フローティングタイマー用HTMLを動的にページへ注入する関数
  */
 function injectTimerModal() {
     if (document.getElementById('recipeTimer')) return;
 
     const modalHtml = `
-    <div id="recipeTimer" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center;">
-        <div style="background:#fff; padding:30px; border-radius:15px; text-align:center; min-width:280px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
-            <h4 style="margin-bottom:15px; font-weight:bold; color:#4b3e2a;">タイマー</h4>
-            <div id="timerDisplay" style="font-size:3rem; font-weight:bold; margin:20px 0; color:#4b3e2a;">00:00</div>
-            <div id="timerFinishedMessage" style="display:none; font-size:1.5rem; color:#ff6b6b; font-weight:bold; margin:20px 0;">時間になりました！</div>
-            <div style="display:flex; justify-content:center; gap:10px;">
-                <button id="timerStop" class="btn btn-danger" style="background-color:#ff6b6b; border:none; padding:8px 20px;">ストップ</button>
-                <button id="timerClose" class="btn btn-secondary" style="padding:8px 20px;">閉じる</button>
+    <div id="recipeTimer" class="onao-floating-timer" role="region" aria-label="調理タイマー">
+        <div class="onao-timer-row">
+            <div class="onao-timer-info">
+                <span id="timerLabel" class="onao-timer-label">タイマー</span>
+                <div id="timerDisplay">00:00</div>
+                <div id="timerFinishedMessage" style="display:none;">時間になりました！</div>
+            </div>
+            <div class="onao-timer-actions">
+                <button type="button" id="timerPause" class="onao-timer-btn onao-timer-btn-primary">一時停止</button>
+                <button type="button" id="timerStop" class="onao-timer-btn">リセット</button>
+                <button type="button" id="timerClose" class="onao-timer-btn" aria-label="タイマーを閉じる">×</button>
             </div>
         </div>
     </div>`;
@@ -435,12 +450,25 @@ if (yieldAmount && baseYield > 0) {
     }
     listDiv.innerHTML = html;
 
-    setupCheckEvent();
+    // 粉量計算での再描画後もチェック状態を維持する
+    restoreIngredientChecksOnly();
+    updateCheckResetButtons();
 }
 
 /**
- * タイマー機能
+ * フローティングタイマー機能（裏で動かしたまま手順を確認可能）
  */
+function formatTimerClock(totalSec) {
+    const safeSec = Math.max(0, totalSec);
+    const hrs = Math.floor(safeSec / 3600);
+    const mins = Math.floor((safeSec % 3600) / 60);
+    const secs = safeSec % 60;
+    if (hrs > 0) {
+        return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
 function setupTimer() {
     const handleTimerClick = (e) => {
         const target = e.target.closest('.timer-link');
@@ -450,12 +478,12 @@ function setupTimer() {
             e.preventDefault();
         }
 
-        const fullText = target.innerText;
+        const fullText = target.innerText.trim();
         let totalSeconds = 0;
 
         const numMatch = fullText.match(/\d+/);
         if (!numMatch) return;
-        const num = parseInt(numMatch[0]);
+        const num = parseInt(numMatch[0], 10);
 
         if (fullText.includes('時間')) {
             totalSeconds = num * 3600;
@@ -466,12 +494,13 @@ function setupTimer() {
         }
 
         if (totalSeconds > 0) {
-            startTimer(totalSeconds);
+            startTimer(totalSeconds, fullText);
         }
     };
 
     let isTouched = false;
     document.addEventListener('touchend', (e) => {
+        if (!e.target.closest('.timer-link')) return;
         isTouched = true;
         handleTimerClick(e);
         setTimeout(() => { isTouched = false; }, 500);
@@ -483,28 +512,49 @@ function setupTimer() {
         }
     });
 
+    const pauseBtn = document.getElementById('timerPause');
     const stopBtn = document.getElementById('timerStop');
     const closeBtn = document.getElementById('timerClose');
+
+    if (pauseBtn) {
+        pauseBtn.onclick = () => {
+            if (timerSeconds <= 0 && initialTimerSeconds > 0) {
+                const labelEl = document.getElementById('timerLabel');
+                startTimer(initialTimerSeconds, labelEl ? labelEl.textContent : 'タイマー');
+                return;
+            }
+            isTimerPaused = !isTimerPaused;
+            pauseBtn.textContent = isTimerPaused ? '再開' : '一時停止';
+        };
+    }
 
     if (stopBtn) {
         stopBtn.onclick = () => {
             clearInterval(countdown);
+            isTimerPaused = true;
+            timerSeconds = initialTimerSeconds;
+            const timerOverlay = document.getElementById('recipeTimer');
             const display = document.getElementById('timerDisplay');
             const msgEl = document.getElementById('timerFinishedMessage');
+            if (timerOverlay) timerOverlay.classList.remove('is-finished');
             if (display) {
                 display.style.display = 'block';
-                display.textContent = "00:00";
+                display.textContent = formatTimerClock(timerSeconds);
             }
             if (msgEl) msgEl.style.display = 'none';
-            stopBtn.textContent = "ストップ";
+            if (pauseBtn) pauseBtn.textContent = 'スタート';
         };
     }
 
     if (closeBtn) {
         closeBtn.onclick = () => {
             clearInterval(countdown);
+            isTimerPaused = false;
             const timerOverlay = document.getElementById('recipeTimer');
-            if (timerOverlay) timerOverlay.style.display = 'none';
+            if (timerOverlay) {
+                timerOverlay.style.display = 'none';
+                timerOverlay.classList.remove('is-finished');
+            }
             const display = document.getElementById('timerDisplay');
             const msgEl = document.getElementById('timerFinishedMessage');
             if (display) display.style.display = 'block';
@@ -513,7 +563,7 @@ function setupTimer() {
     }
 }
 
-function startTimer(seconds) {
+function startTimer(seconds, labelText = 'タイマー') {
     try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (AudioCtx) {
@@ -523,44 +573,48 @@ function startTimer(seconds) {
     } catch (e) {}
 
     const timerOverlay = document.getElementById('recipeTimer');
+    const labelEl = document.getElementById('timerLabel');
     const display = document.getElementById('timerDisplay');
     const msgEl = document.getElementById('timerFinishedMessage');
-    const stopBtn = document.getElementById('timerStop');
-    
-    if (display) display.style.display = 'block';
-    if (msgEl) msgEl.style.display = 'none';
+    const pauseBtn = document.getElementById('timerPause');
 
-    if (stopBtn) {
-        stopBtn.style.backgroundColor = "#ff6b6b"; 
-        stopBtn.style.color = "white";
-        stopBtn.style.border = "none";
-        stopBtn.style.outline = "none";
-        stopBtn.textContent = "ストップ";
-    }
-    
-    clearInterval(countdown);
-    if (timerOverlay) timerOverlay.style.display = 'flex';
+    initialTimerSeconds = seconds;
     timerSeconds = seconds;
+    isTimerPaused = false;
+
+    if (timerOverlay) {
+        timerOverlay.classList.remove('is-finished');
+        timerOverlay.style.display = 'flex';
+    }
+    if (labelEl) labelEl.textContent = labelText;
+    if (display) {
+        display.style.display = 'block';
+        display.textContent = formatTimerClock(timerSeconds);
+    }
+    if (msgEl) msgEl.style.display = 'none';
+    if (pauseBtn) pauseBtn.textContent = '一時停止';
+
+    clearInterval(countdown);
 
     countdown = setInterval(() => {
+        if (isTimerPaused) return;
+
         timerSeconds--;
-        const mins = Math.floor(timerSeconds / 60);
-        const secs = timerSeconds % 60;
         if (display) {
-            display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            display.textContent = formatTimerClock(timerSeconds);
         }
 
         if (timerSeconds <= 0) {
             clearInterval(countdown);
-            playTimerSound(); 
+            playTimerSound();
+            if (navigator.vibrate) {
+                try { navigator.vibrate([200, 100, 200]); } catch (e) {}
+            }
 
+            if (timerOverlay) timerOverlay.classList.add('is-finished');
             if (display) display.style.display = 'none';
             if (msgEl) msgEl.style.display = 'block';
-
-            if (stopBtn) {
-                stopBtn.textContent = "リセット";
-                stopBtn.style.backgroundColor = "#52ad1a";
-            }
+            if (pauseBtn) pauseBtn.textContent = 'もう一度';
         }
     }, 1000);
 }
@@ -684,27 +738,209 @@ function setupFavorite(recipeId) {
 }
 
 /**
- * チェックボックスの打ち消し線などのイベント
+ * チェックボックスの打ち消し線・状態保存・リセットボタン管理
  */
-function setupCheckEvent() {
-    document.querySelectorAll('.step-check').forEach(check => {
-        check.addEventListener('change', function() {
-            const stepText = this.closest('.single-preparation-step')?.querySelector('.step-text');
-            if (stepText) {
-                if (this.checked) stepText.classList.add('checked-item');
-                else stepText.classList.remove('checked-item');
-            }
-        });
+let checkEventBound = false;
+
+function getChecksStorageKey() {
+    return currentRecipeId ? `onao_recipe_checks_${currentRecipeId}` : null;
+}
+
+function readChecksState() {
+    const key = getChecksStorageKey();
+    if (!key) return { ingredients: [], steps: [] };
+    try {
+        const raw = JSON.parse(localStorage.getItem(key) || '{}');
+        return {
+            ingredients: Array.isArray(raw.ingredients) ? raw.ingredients : [],
+            steps: Array.isArray(raw.steps) ? raw.steps : []
+        };
+    } catch (e) {
+        return { ingredients: [], steps: [] };
+    }
+}
+
+function saveChecksState() {
+    const key = getChecksStorageKey();
+    if (!key) return;
+    const ingredients = [...document.querySelectorAll('.ingredient-check:checked')]
+        .map(el => el.id)
+        .filter(Boolean);
+    const steps = [...document.querySelectorAll('.step-check:checked')]
+        .map(el => el.id)
+        .filter(Boolean);
+    try {
+        if (ingredients.length === 0 && steps.length === 0) {
+            localStorage.removeItem(key);
+        } else {
+            localStorage.setItem(key, JSON.stringify({ ingredients, steps }));
+        }
+    } catch (e) {}
+}
+
+function applyCheckVisual(inputEl) {
+    if (inputEl.classList.contains('step-check')) {
+        const stepText = inputEl.closest('.single-preparation-step')?.querySelector('.step-text');
+        if (stepText) {
+            stepText.classList.toggle('checked-item', inputEl.checked);
+        }
+    } else if (inputEl.classList.contains('ingredient-check')) {
+        const label = inputEl.parentElement?.querySelector('label');
+        if (label) {
+            label.classList.toggle('checked-item', inputEl.checked);
+        }
+    }
+}
+
+function restoreIngredientChecksOnly() {
+    const saved = new Set(readChecksState().ingredients);
+    document.querySelectorAll('.ingredient-check').forEach(check => {
+        check.checked = saved.has(check.id);
+        applyCheckVisual(check);
     });
+}
+
+function restoreChecksState() {
+    const state = readChecksState();
+    const savedIng = new Set(state.ingredients);
+    const savedSteps = new Set(state.steps);
 
     document.querySelectorAll('.ingredient-check').forEach(check => {
-        check.addEventListener('change', function() {
-            const label = this.parentElement.querySelector('label');
-            if (label) {
-                if (this.checked) label.classList.add('checked-item');
-                else label.classList.remove('checked-item');
-            }
+        check.checked = savedIng.has(check.id);
+        applyCheckVisual(check);
+    });
+
+    document.querySelectorAll('.step-check').forEach(check => {
+        check.checked = savedSteps.has(check.id);
+        applyCheckVisual(check);
+    });
+
+    updateCheckResetButtons();
+}
+
+function ensureResetButton(containerId, selector, btnId, labelText) {
+    const container = document.getElementById(containerId);
+    if (!container) return null;
+    let wrap = container.querySelector(`#${btnId}-wrap`);
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = `${btnId}-wrap`;
+        wrap.className = 'onao-check-reset-wrap';
+        wrap.hidden = true;
+        wrap.innerHTML = `<button type="button" id="${btnId}" class="onao-check-reset-btn"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> ${labelText}</button>`;
+        container.appendChild(wrap);
+
+        wrap.querySelector('button').addEventListener('click', () => {
+            document.querySelectorAll(selector).forEach(check => {
+                check.checked = false;
+                applyCheckVisual(check);
+            });
+            saveChecksState();
+            updateCheckResetButtons();
         });
+    }
+    return wrap;
+}
+
+function updateCheckResetButtons() {
+    const ingWrap = ensureResetButton('ingredientsList', '.ingredient-check', 'resetIngredientsBtn', '材料のチェックを外す');
+    if (ingWrap) {
+        ingWrap.hidden = document.querySelectorAll('.ingredient-check:checked').length === 0;
+    }
+
+    const stepsWrap = ensureResetButton('stepsList', '.step-check', 'resetStepsBtn', '手順のチェックを外す');
+    if (stepsWrap) {
+        stepsWrap.hidden = document.querySelectorAll('.step-check:checked').length === 0;
+    }
+}
+
+function setupCheckEvent() {
+    if (checkEventBound) return;
+    checkEventBound = true;
+
+    document.addEventListener('change', (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement)) return;
+        if (!target.classList.contains('step-check') && !target.classList.contains('ingredient-check')) return;
+
+        applyCheckVisual(target);
+        saveChecksState();
+        updateCheckResetButtons();
+    });
+}
+
+/**
+ * 調理中の画面スリープ防止（Wake Lock API）トグル
+ */
+function setupWakeLockToggle() {
+    if (!('wakeLock' in navigator)) return;
+    const mainRow = document.querySelector('.onao-recipe-main-row');
+    if (!mainRow || document.getElementById('wakeLockToggleBtn')) return;
+
+    const bar = document.createElement('div');
+    bar.className = 'onao-cook-utility-bar';
+    bar.innerHTML = `
+        <button type="button" id="wakeLockToggleBtn" class="onao-wakelock-btn" role="switch" aria-checked="false">
+            <span class="onao-wakelock-title">
+                <i class="fa-regular fa-sun" aria-hidden="true"></i>
+                <span>画面を消さない</span>
+            </span>
+            <span class="onao-wakelock-switch" aria-hidden="true">
+                <span class="onao-wakelock-track">
+                    <span class="onao-wakelock-thumb"></span>
+                </span>
+                <span class="onao-wakelock-state">OFF</span>
+            </span>
+        </button>
+    `;
+    mainRow.insertAdjacentElement('beforebegin', bar);
+
+    const btn = bar.querySelector('#wakeLockToggleBtn');
+    const stateLabel = btn.querySelector('.onao-wakelock-state');
+    const icon = btn.querySelector('i');
+    const updateUI = (active) => {
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        if (stateLabel) {
+            stateLabel.textContent = active ? 'ON' : 'OFF';
+        }
+        if (icon) {
+            icon.classList.toggle('fa-solid', active);
+            icon.classList.toggle('fa-regular', !active);
+        }
+    };
+
+    const acquireWakeLock = async () => {
+        try {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => {
+                wakeLockSentinel = null;
+                if (!wakeLockEnabled) updateUI(false);
+            });
+            updateUI(true);
+        } catch (err) {
+            wakeLockEnabled = false;
+            updateUI(false);
+        }
+    };
+
+    btn.addEventListener('click', async () => {
+        wakeLockEnabled = !wakeLockEnabled;
+        if (wakeLockEnabled) {
+            await acquireWakeLock();
+        } else {
+            if (wakeLockSentinel) {
+                try { await wakeLockSentinel.release(); } catch (e) {}
+                wakeLockSentinel = null;
+            }
+            updateUI(false);
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && wakeLockEnabled && !wakeLockSentinel) {
+            acquireWakeLock();
+        }
     });
 }
 

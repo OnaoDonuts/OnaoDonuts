@@ -213,7 +213,7 @@
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="my-custom.css?v=2">
+    <link rel="stylesheet" href="my-custom.css?v=4">
 
     <link rel="stylesheet" href="css/all.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
@@ -286,13 +286,20 @@
         </div>
 </header>
 
-    <div class="onao-brand-hero" id="recipeHero" style="background-color: #4b3e2a;">
+    <div class="onao-brand-hero" id="recipeHero">
         <div class="onao-hero-content">
             <h1 id="recipeTitle" class="onao-title-main onao-title-detail">苺カスタードパン</h1>
         </div>
     </div>
 
-    <article class="container-fluid mt-4">
+    <article class="container-fluid mt-2 mt-md-3 onao-recipe-article">
+        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
+            <a href="#ingredientsSection">材料</a>
+            <a href="#stepsSection">作り方</a>
+            <a href="#videoContainer">動画</a>
+            <a href="#page-top">トップ</a>
+        </nav>
+
         <div class="row justify-content-center align-items-center">
             <div class="col-lg-12">
                 <div class="onao-lead-card shadow-sm">
@@ -336,14 +343,7 @@
             </div>
         </div>
 
-        <nav class="onao-recipe-jump-nav" aria-label="レシピ内の目次">
-            <a href="#ingredientsSection">材料</a>
-            <a href="#stepsSection">作り方</a>
-            <a href="#videoContainer">動画</a>
-            <a href="#page-top">トップ</a>
-        </nav>
-
-        <div class="container-fluid mt-3"> 
+        <div class="mt-3"> 
             <div class="row onao-recipe-main-row">
                 <!-- 材料エリア -->
                 <div class="col-12 col-lg-4 order-1 order-lg-2 mb-4">
@@ -970,7 +970,7 @@
     <script src="js/plugins/plugins.js" defer></script>
 
     <script src="js/common.js?v=3" defer></script>    
-    <script src="js/active.js" defer></script>
-    <script src="js/recipe-detail-static.js?v=3" defer></script>
+    <script src="js/active.js?v=2" defer></script>
+    <script src="js/recipe-detail-static.js?v=5" defer></script>
 </body>
 </html>
