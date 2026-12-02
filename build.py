@@ -282,7 +282,7 @@ def build_related_html(picked):
                                 <img src="https://img.youtube.com/vi/{yt}/hqdefault.jpg" alt="{name}の完成写真" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                             </div>
                             <div class="onao-related-body">
-                                <h3 style="font-size:1rem; margin-top:10px; color:#4b3e2a;">{name}</h3>
+                                <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">{name}</h3>
                             </div>
                         </a>
                     </div>
@@ -647,14 +647,9 @@ def build_recipes(limit_step_images=False):
 
                 ingredients_ld.append(f"{name} {amt}{unit}".strip())
 
-                check_id = f"check-{re.sub(r'\\s+', '', group)}-{idx}"
-
                 ingredients_html += f'''
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="{check_id}">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="{check_id}" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>{name}</span><span>{amt}{unit}</span>
-                    </label>
                 </div>'''
 
         steps_html = ""

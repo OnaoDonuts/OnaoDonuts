@@ -86,7 +86,7 @@ function enableStepLinks() {
         if (colVideoMatch) {
             colText = colText.replace(
                 /\[動画\s*(\d+:\d{2}(?::\d{2})?)\]/g, 
-                `<span class="video-timestamp" style="color:var(--onao-green, #52ad1a); font-weight:bold; cursor:pointer; text-decoration:underline;">[動画 $1]</span>`
+                `<span class="video-timestamp column-video-chip" role="link" tabindex="0" aria-label="動画 $1 から再生">動画 $1</span>`
             );
             columnEl.innerHTML = colText;
         }
@@ -182,8 +182,8 @@ function setupVideoTimestampLinks() {
         returnBar.className = 'onao-video-return-bar';
         returnBar.hidden = true;
         returnBar.innerHTML = `
-            <button type="button" id="backToStepBtn" class="onao-back-to-step-btn">
-                <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+            <button type="button" id="backToStepBtn" class="onao-back-to-step-btn onao-view-more-btn">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
                 <span>さっきの手順に戻る</span>
             </button>
         `;
@@ -227,6 +227,13 @@ function setupVideoTimestampLinks() {
                 returnBar.hidden = false;
             }
         }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        const target = e.target.closest('.column-video-chip');
+        if (!target || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        target.click();
     });
 }
 
@@ -437,21 +444,14 @@ if (yieldAmount && baseYield > 0) {
             }
 
             const unit = item.unit || "";
-            const id = `check-${group.replace(/\s+/g, '')}-${index}`;
-            
             html += `
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="${id}">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="${id}" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>${item.name}</span><span>${amt}${unit}</span>
-                    </label>
                 </div>`;
         });
     }
     listDiv.innerHTML = html;
 
-    // 粉量計算での再描画後もチェック状態を維持する
-    restoreIngredientChecksOnly();
     updateCheckResetButtons();
 }
 
@@ -689,7 +689,7 @@ async function loadRelatedRecipes(currentId) {
                                  onerror="this.src='https://img.youtube.com/vi/${r.youtube}/mqdefault.jpg';">
                         </div>
                         <div class="onao-related-body">
-                            <h3 style="font-size:1rem; margin-top:10px; color:#4b3e2a;">${r.name}</h3>
+                            <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">${r.name}</h3>
                         </div>
                     </div>
                 </div>`;
@@ -748,32 +748,28 @@ function getChecksStorageKey() {
 
 function readChecksState() {
     const key = getChecksStorageKey();
-    if (!key) return { ingredients: [], steps: [] };
+    if (!key) return { steps: [] };
     try {
         const raw = JSON.parse(localStorage.getItem(key) || '{}');
         return {
-            ingredients: Array.isArray(raw.ingredients) ? raw.ingredients : [],
             steps: Array.isArray(raw.steps) ? raw.steps : []
         };
     } catch (e) {
-        return { ingredients: [], steps: [] };
+        return { steps: [] };
     }
 }
 
 function saveChecksState() {
     const key = getChecksStorageKey();
     if (!key) return;
-    const ingredients = [...document.querySelectorAll('.ingredient-check:checked')]
-        .map(el => el.id)
-        .filter(Boolean);
     const steps = [...document.querySelectorAll('.step-check:checked')]
         .map(el => el.id)
         .filter(Boolean);
     try {
-        if (ingredients.length === 0 && steps.length === 0) {
+        if (steps.length === 0) {
             localStorage.removeItem(key);
         } else {
-            localStorage.setItem(key, JSON.stringify({ ingredients, steps }));
+            localStorage.setItem(key, JSON.stringify({ steps }));
         }
     } catch (e) {}
 }
@@ -784,31 +780,12 @@ function applyCheckVisual(inputEl) {
         if (stepText) {
             stepText.classList.toggle('checked-item', inputEl.checked);
         }
-    } else if (inputEl.classList.contains('ingredient-check')) {
-        const label = inputEl.parentElement?.querySelector('label');
-        if (label) {
-            label.classList.toggle('checked-item', inputEl.checked);
-        }
     }
-}
-
-function restoreIngredientChecksOnly() {
-    const saved = new Set(readChecksState().ingredients);
-    document.querySelectorAll('.ingredient-check').forEach(check => {
-        check.checked = saved.has(check.id);
-        applyCheckVisual(check);
-    });
 }
 
 function restoreChecksState() {
     const state = readChecksState();
-    const savedIng = new Set(state.ingredients);
     const savedSteps = new Set(state.steps);
-
-    document.querySelectorAll('.ingredient-check').forEach(check => {
-        check.checked = savedIng.has(check.id);
-        applyCheckVisual(check);
-    });
 
     document.querySelectorAll('.step-check').forEach(check => {
         check.checked = savedSteps.has(check.id);
@@ -843,11 +820,6 @@ function ensureResetButton(containerId, selector, btnId, labelText) {
 }
 
 function updateCheckResetButtons() {
-    const ingWrap = ensureResetButton('ingredientsList', '.ingredient-check', 'resetIngredientsBtn', '材料のチェックを外す');
-    if (ingWrap) {
-        ingWrap.hidden = document.querySelectorAll('.ingredient-check:checked').length === 0;
-    }
-
     const stepsWrap = ensureResetButton('stepsList', '.step-check', 'resetStepsBtn', '手順のチェックを外す');
     if (stepsWrap) {
         stepsWrap.hidden = document.querySelectorAll('.step-check:checked').length === 0;
@@ -861,7 +833,7 @@ function setupCheckEvent() {
     document.addEventListener('change', (event) => {
         const target = event.target;
         if (!(target instanceof HTMLInputElement)) return;
-        if (!target.classList.contains('step-check') && !target.classList.contains('ingredient-check')) return;
+        if (!target.classList.contains('step-check')) return;
 
         applyCheckVisual(target);
         saveChecksState();
@@ -883,7 +855,7 @@ function setupWakeLockToggle() {
         <button type="button" id="wakeLockToggleBtn" class="onao-wakelock-btn" role="switch" aria-checked="false">
             <span class="onao-wakelock-title">
                 <i class="fa-regular fa-sun" aria-hidden="true"></i>
-                <span>画面を消さない</span>
+                <span>画面を暗くしない</span>
             </span>
             <span class="onao-wakelock-switch" aria-hidden="true">
                 <span class="onao-wakelock-track">
