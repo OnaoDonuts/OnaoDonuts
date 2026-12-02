@@ -883,7 +883,7 @@ function setupWakeLockToggle() {
         <button type="button" id="wakeLockToggleBtn" class="onao-wakelock-btn" role="switch" aria-checked="false">
             <span class="onao-wakelock-title">
                 <i class="fa-regular fa-sun" aria-hidden="true"></i>
-                <span>画面を消さない</span>
+                <span>画面を暗くしない</span>
             </span>
             <span class="onao-wakelock-switch" aria-hidden="true">
                 <span class="onao-wakelock-track">

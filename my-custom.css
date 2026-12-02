@@ -4370,6 +4370,7 @@ text-align: left !important;
 .recipe-filter-panel summary {
     min-height: 44px;
     display: flex;
+    justify-content: center;   /* 追加 */
     align-items: center;
     gap: 10px;
     list-style: none;
@@ -4389,7 +4390,7 @@ text-align: left !important;
     content: "";
     width: 8px;
     height: 8px;
-    margin-left: auto;
+    /*margin-left: auto;*/
     border-right: 2px solid currentColor;
     border-bottom: 2px solid currentColor;
     transform: rotate(45deg);
@@ -4542,7 +4543,7 @@ text-align: left !important;
 
     #scrollUp {
         right: 12px !important;
-        bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
         width: 44px;
         height: 44px;
         display: flex;
