@@ -204,7 +204,7 @@
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="my-custom.css?v=4">
+    <link rel="stylesheet" href="my-custom.css?v=5">
 
     <link rel="stylesheet" href="css/all.min.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
@@ -343,7 +343,7 @@
                             <h2>材料 <span class="yield-inline"><span id="yieldAmount">12</span><span class="yield-unit">個分</span></span></h2>
                         </div>
 
-                <div class="form-group mb-4 flour-calculator p-4">
+                <div class="form-group mb-4 flour-calculator">
                     <label for="flourAmount" class="small text-uppercase font-weight-bold">粉の量 (g)</label>
                     <div class="flour-stepper">
                         <button type="button" class="flour-step-btn" data-step="-10" aria-label="粉の量を10g減らす">−</button>
@@ -355,95 +355,50 @@
 
                         <div id="ingredientsList" class="px-2">
                             <div class="onao-ingredient-group"><h3>生地</h3></div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-0">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-0" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>強力粉</span><span>250g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-1">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-1" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>ドライイースト</span><span>3g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-2">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-2" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>砂糖</span><span>15g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-3">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-3" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>塩</span><span>2g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-4">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-4" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>バター</span><span>60g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-5">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-5" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>卵黄</span><span>1個</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-生地-6">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-生地-6" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>牛乳</span><span>150g</span>
-                    </label>
                 </div><div class="onao-ingredient-group"><h3>ハニーグレーズ</h3></div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-ハニーグレーズ-0">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-ハニーグレーズ-0" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>粉糖</span><span>30g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-ハニーグレーズ-1">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-ハニーグレーズ-1" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>蜂蜜</span><span>2g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-ハニーグレーズ-2">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-ハニーグレーズ-2" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>牛乳</span><span>4g</span>
-                    </label>
                 </div><div class="onao-ingredient-group"><h3>アイシング</h3></div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-アイシング-0">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-アイシング-0" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>粉糖</span><span>125g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-アイシング-1">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-アイシング-1" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>卵白</span><span>1個分</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-アイシング-2">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-アイシング-2" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>食用色素</span><span>適量</span>
-                    </label>
                 </div><div class="onao-ingredient-group"><h3>デコレーション</h3></div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-デコレーション-0">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-デコレーション-0" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>チョコ</span><span>80g</span>
-                    </label>
                 </div>
-                <div class="custom-control custom-checkbox d-flex align-items-center mb-2">
-                    <input type="checkbox" class="custom-control-input ingredient-check" id="check-デコレーション-1">
-                    <label class="custom-control-label d-flex justify-content-between w-100" for="check-デコレーション-1" style="cursor:pointer; padding-left:30px;">
+                <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>ナッツなど</span><span></span>
-                    </label>
                 </div>
                         </div>
                     </div>
@@ -725,7 +680,7 @@
                                 <img src="https://img.youtube.com/vi/xpbrA4XpoLA/hqdefault.jpg" alt="カスタード渦巻きパンの完成写真" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/xpbrA4XpoLA/mqdefault.jpg';">
                             </div>
                             <div class="onao-related-body">
-                                <h3 style="font-size:1rem; margin-top:10px; color:#4b3e2a;">カスタード渦巻きパン</h3>
+                                <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">カスタード渦巻きパン</h3>
                             </div>
                         </a>
                     </div>
@@ -737,7 +692,7 @@
                                 <img src="https://img.youtube.com/vi/w8p-0t5mtSw/hqdefault.jpg" alt="有塩バタークッキーの完成写真" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/w8p-0t5mtSw/mqdefault.jpg';">
                             </div>
                             <div class="onao-related-body">
-                                <h3 style="font-size:1rem; margin-top:10px; color:#4b3e2a;">有塩バタークッキー</h3>
+                                <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">有塩バタークッキー</h3>
                             </div>
                         </a>
                     </div>
@@ -749,7 +704,7 @@
                                 <img src="https://img.youtube.com/vi/ZgXDGXJ7dSQ/hqdefault.jpg" alt="パーネ・ビアンコの完成写真" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/ZgXDGXJ7dSQ/mqdefault.jpg';">
                             </div>
                             <div class="onao-related-body">
-                                <h3 style="font-size:1rem; margin-top:10px; color:#4b3e2a;">パーネ・ビアンコ</h3>
+                                <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">パーネ・ビアンコ</h3>
                             </div>
                         </a>
                     </div>

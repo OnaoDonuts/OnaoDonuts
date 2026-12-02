@@ -132,7 +132,7 @@ const hero = document.getElementById('recipeHero');
 if (hero) {
     // 画像のセットを中止し、ビターチョコレート・ブラウンを直接指定
     hero.style.backgroundImage = 'none'; // 念のため既存の画像を消す
-    hero.style.backgroundColor = '#4b3e2a'; // ここでお好きな色を指定
+    hero.style.backgroundColor = '#5d4037'; // ここでお好きな色を指定
 }
 
 
