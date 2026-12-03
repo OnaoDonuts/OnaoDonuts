@@ -193,7 +193,7 @@ const heartHtml = `
 `;
 
                 const card = `
-                    <div class="col-12 col-md-6 col-lg-3 mb-4 rs-card-col">
+                    <div class="col-6 col-md-6 col-lg-3 mb-4 rs-card-col">
                        <a href="recipe-${recipe.id}.html" class="rs-link">
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
@@ -249,8 +249,7 @@ function filterFavorites() {
     // 1. もし現在「お気に入り表示中」なら、通常表示に戻す
     if (btn && btn.classList.contains('is-filtering-fav')) {
         // ボタンを通常状態にリセット
-        btn.innerHTML = '<i class="fa-solid fa-heart mr-2"></i> お気に入りレシピを表示';
-        btn.style.backgroundColor = "#ff6b6b";
+        btn.innerHTML = '<i class="fa-solid fa-heart" aria-hidden="true"></i> お気に入り';
         btn.classList.remove('is-filtering-fav');
         btn.setAttribute('aria-pressed', 'false');
         
@@ -268,8 +267,7 @@ function filterFavorites() {
 
     // ボタンを「戻る」モードに切り替え
     if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-rotate-left mr-2"></i> 全レシピ表示に戻る';
-        btn.style.backgroundColor = "#9b9b9b"; // グレーに変更
+        btn.innerHTML = '<i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 全レシピ';
         btn.classList.add('is-filtering-fav');
         btn.setAttribute('aria-pressed', 'true');
     }

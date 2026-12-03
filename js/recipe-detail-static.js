@@ -713,7 +713,7 @@ function setupFavorite(recipeId) {
         if (isFav) {
             faveBtn.classList.add('active');
             faveIcon.classList.replace('fa-regular', 'fa-solid');
-            faveIcon.style.color = '#ff6b6b';
+            faveIcon.style.color = 'var(--onao-favorite)';
         } else {
             faveBtn.classList.remove('active');
             faveIcon.classList.replace('fa-solid', 'fa-regular');
