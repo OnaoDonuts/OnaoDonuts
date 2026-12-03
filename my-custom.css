@@ -5907,3 +5907,21 @@ body :is(main, article, .container, .container-fluid, .onao-lead-card, .search-i
     margin-bottom: 8px !important;
     padding-bottom: 4px;
 }
+
+/* タブレットでは検索キーワードチップを折り返して中央に揃える */
+@media (min-width: 768px) and (max-width: 991px) {
+    .search-page-search-tools + .popular-keywords.search-page-band {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        overflow-x: visible;
+        white-space: normal;
+    }
+}
+
+/* PC版コンタクトページの案内文を中央揃え */
+@media (min-width: 992px) {
+    .contact-form-card > p.mb-4 {
+        text-align: center !important;
+    }
+}
