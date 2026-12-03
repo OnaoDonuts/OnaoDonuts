@@ -5,6 +5,8 @@
     --onao-green: #52ad1a;
     --onao-brown: #5d4037;
     --onao-light-brown: #5d4037;
+    --onao-gold: #F3BD67;
+    --onao-favorite: #EF8B73;
 }
 
 body {
@@ -1154,9 +1156,9 @@ body, h1, h2, h3, h4, p, span, li, div {
     transform: scale(1.2);
 }
 
-/* お気に入り登録済み（赤） */
+/* お気に入り登録済み（おなおグリーン） */
 .zukan-heart .fa-heart.active {
-    color: #ff6b6b;
+    color: var(--onao-favorite);
 }
 
 /* お気に入り未登録（グレーの枠線） */
@@ -1177,9 +1179,9 @@ body, h1, h2, h3, h4, p, span, li, div {
     color: #a67c52;
 }
 
-/* 星（Star）の色：リクエスト通り「オレンジ」を維持 */
+/* 星はグラデーションと同じゴールド */
 .zukan-difficulty .fa-solid.fa-star {
-    color: #ff8a00;           /* 元気なオレンジ */
+    color: var(--onao-gold);
     margin: 0 1px;
     font-size: 10px;
 }
@@ -1436,7 +1438,7 @@ body, h1, h2, h3, h4, p, span, li, div {
 
 /* 3. 塗りつぶしの星（ビタミンオレンジ） */
 .yt-stars .fas.fa-star {
-    color: #ff8a00; /* 鮮やかなオレンジ */
+    color: var(--onao-gold);
 }
 
 /* 4. 白抜きの星（薄い茶色またはグレーで馴染ませる） */
@@ -2302,8 +2304,8 @@ button.video-text-link {
    お気に入り機能
    ========================================= */
 .is-favorite {
-    background-color: #ff6b6b !important;
-    border-color: #ff6b6b !important;
+    background-color: var(--onao-favorite) !important;
+    border-color: var(--onao-favorite) !important;
     color: white !important;
 }
 .is-favorite i {
@@ -2334,11 +2336,11 @@ button.video-text-link {
 }
 
 .detail-fav-btn-inline.active {
-    color: #ff6b6b; /* 登録時は赤く */
+    color: var(--onao-favorite);
 }
 
 .detail-fav-btn-inline.active i {
-    filter: drop-shadow(0 0 5px rgba(255,107,107,0.4));
+    filter: drop-shadow(0 0 5px rgba(198, 111, 104, 0.3));
 }
 
 /* 手順の各ステップ（1項目ごと）の余白調整 */
@@ -2836,9 +2838,9 @@ text-align: left !important;
     font-size: 12px; 
 }
 
-/* 塗りつぶしの星：オレンジ */
+/* 塗りつぶしの星：グラデーションと同じゴールド */
 .stars-area .fa-solid.fa-star {
-    color: #ff8a00 !important;
+    color: var(--onao-gold) !important;
     opacity: 1;
 }
 
@@ -4135,6 +4137,10 @@ text-align: left !important;
     font-size: 22px;
     font-weight: 800;
     line-height: 1.45;
+}
+
+.search-intro-card-title .fa-heart {
+    color: var(--onao-favorite);
 }
 
 .search-designed-box .search-intro-title::after {
@@ -5705,20 +5711,36 @@ text-align: left !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 0;
+    gap: 8px;
+    border: 1px solid #e5ded3;
     border-radius: 999px;
-    padding: 8px 25px;
-    background-color: #ff6b6b;
-    color: #fff;
-    font-weight: 700;
-    box-shadow: 0 4px 8px rgba(64, 48, 35, 0.14);
-    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    padding: 6px 15px;
+    background-color: #fff;
+    color: #5d4037;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+#favFilterBtn > i {
+    color: var(--onao-favorite);
 }
 
 #favFilterBtn:not(.is-filtering-fav):hover {
-    background-color: #f45b5b;
-    box-shadow: 0 6px 12px rgba(64, 48, 35, 0.18);
-    transform: translateY(-1px);
+    background-color: #fff9f0;
+    border-color: #d9bd9c;
+}
+
+#favFilterBtn.is-filtering-fav {
+    border-color: #d9bd9c;
+    background-color: #fff5e9;
+    color: #5d4037;
+    box-shadow: none;
+}
+
+#favFilterBtn.is-filtering-fav > i {
+    color: var(--onao-favorite);
 }
 
 #favFilterBtn:focus-visible {
@@ -5923,5 +5945,153 @@ body :is(main, article, .container, .container-fluid, .onao-lead-card, .search-i
 @media (min-width: 992px) {
     .contact-form-card > p.mb-4 {
         text-align: center !important;
+    }
+}
+
+/* スマホ用レシピ検索カード：写真を主役にした2列レイアウト */
+@media (max-width: 991.98px) {
+    #results > .rs-card-col {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 12px !important;
+        padding-right: 6px;
+        padding-left: 6px;
+    }
+
+    .rs-link {
+        display: block;
+        height: 100%;
+        color: inherit;
+        text-decoration: none !important;
+    }
+
+    .zukan-card-inner {
+        height: 100%;
+        flex-direction: column;
+        margin: 0 !important;
+        border: 1px solid #eee8de;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 3px 10px rgba(64, 48, 35, 0.07);
+    }
+
+    .zukan-image-wrapper {
+        width: 100% !important;
+        flex: 0 0 auto;
+        aspect-ratio: 4 / 3;
+        padding: 0;
+        background: #f7f5ef;
+    }
+
+    .zukan-image-wrapper img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .zukan-no {
+        top: 7px;
+        left: 7px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(93, 64, 55, 0.86);
+        font-size: 10px;
+    }
+
+    .zukan-content {
+        width: 100% !important;
+        min-width: 0;
+        flex: 1;
+        gap: 3px;
+        padding: 9px !important;
+        justify-content: flex-start;
+    }
+
+    .zukan-title {
+        order: 1;
+        display: -webkit-box;
+        width: 100%;
+        min-height: 1.3em;
+        margin: 0 !important;
+        overflow: hidden;
+        font-size: clamp(14px, 3.8vw, 16px) !important;
+        font-weight: 700;
+        line-height: 1.3 !important;
+        white-space: normal;
+        text-overflow: ellipsis;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .zukan-meta-row {
+        order: 2;
+        gap: 0;
+        margin: 0;
+    }
+
+    .rs-meta-top-row {
+        min-height: 36px;
+    }
+
+    .rs-time {
+        font-size: 11px;
+    }
+
+    .zukan-heart {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        margin-right: -8px;
+        font-size: 17px;
+    }
+
+    .rs-lvl-label {
+        display: none;
+    }
+
+    .zukan-difficulty .fa-solid.fa-star,
+    .zukan-difficulty .fa-regular.fa-star {
+        font-size: 10px;
+    }
+
+    .zukan-description {
+        display: none;
+    }
+}
+
+/* 幅の狭いスマホではカードを1列にしてタイトルを読みやすくする */
+@media (max-width: 359px) {
+    #results > .rs-card-col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 991px) {
+    #favFilterBtn {
+        padding: 6px 16px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* PC版レシピカードのNoタグもスマホ・タブレットと同じピル型に統一 */
+@media (min-width: 992px) {
+    .zukan-no {
+        top: 18px;
+        left: 18px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(93, 64, 55, 0.86);
+        font-size: 10px;
+    }
+
+    .rs-lvl-label {
+        display: none;
     }
 }

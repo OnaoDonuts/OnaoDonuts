@@ -322,7 +322,7 @@ recipe.steps.forEach((section, sIndex) => { // セクションの番号(sIndex)�
             if (isFav) {
                 faveBtn.classList.add('active');
                 faveIcon.classList.replace('fa-regular', 'fa-solid');
-                faveIcon.style.color = '#ff6b6b';
+                faveIcon.style.color = 'var(--onao-favorite)';
                 if (faveText) faveText.textContent = "お気に入りを解除";
             } else {
                 faveBtn.classList.remove('active');
