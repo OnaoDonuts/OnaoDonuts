@@ -443,7 +443,7 @@ def search_card_html(r):
     )
     rid, name = esc(r["id"]), esc(r.get("name", ""))
     return f'''
-                    <div class="col-6 col-md-6 col-lg-3 mb-4 rs-card-col">
+                    <div class="col-6 col-md-6 col-lg-4 mb-4 rs-card-col">
                        <a href="recipe-{rid}.html" class="rs-link">
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">

@@ -13,6 +13,38 @@ function formatTime(totalMinutes) {
     return `${hours}h ${displayMins}m`;
 }
 
+function syncRecipeFilterChips(selectId = null) {
+    const selectIds = selectId ? [selectId] : ['categoryFilter', 'timeFilter', 'difficultyFilter', 'sortOrder'];
+    selectIds.forEach(id => {
+        const select = document.getElementById(id);
+        if (!select) return;
+
+        document.querySelectorAll(`.recipe-filter-chip[data-filter-select="${id}"]`).forEach(chip => {
+            const isSelected = chip.dataset.filterValue === select.value;
+            chip.classList.toggle('is-active', isSelected);
+            chip.setAttribute('aria-pressed', String(isSelected));
+        });
+    });
+
+    const filterDefaults = {
+        categoryFilter: '0',
+        timeFilter: 'all',
+        difficultyFilter: 'all',
+        sortOrder: 'newest'
+    };
+    const activeCount = Object.entries(filterDefaults).reduce((count, [id, defaultValue]) => {
+        const select = document.getElementById(id);
+        return count + (select && select.value !== defaultValue ? 1 : 0);
+    }, 0);
+    const filterPanel = document.getElementById('recipeFilters');
+    const countLabel = document.getElementById('activeFilterCount');
+    filterPanel?.classList.toggle('has-active-filters', activeCount > 0);
+    if (countLabel) {
+        countLabel.textContent = activeCount > 0 ? `(${activeCount})` : '';
+        countLabel.hidden = activeCount === 0;
+    }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('searchInput');
     const clearBtn = document.getElementById('clearSearch');
@@ -50,6 +82,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (categoryFilter) categoryFilter.value = currentCategory;
+    syncRecipeFilterChips();
+
+    document.querySelectorAll('.recipe-filter-chip[data-filter-select]').forEach(chip => {
+        chip.addEventListener('click', () => {
+            const select = document.getElementById(chip.dataset.filterSelect);
+            if (!select || select.value === chip.dataset.filterValue) return;
+
+            select.value = chip.dataset.filterValue;
+            syncRecipeFilterChips(select.id);
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+    });
 
     if (searchInput) {
         let timeoutId;
@@ -94,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const control = document.getElementById(id);
                     if (control) control.value = value;
                 });
+            syncRecipeFilterChips();
             sessionStorage.setItem('lastSearchQuery', "");
             sessionStorage.setItem('lastCategory', "0");
             fetchAndDisplayRecipes("", "0");
@@ -119,7 +164,7 @@ async function fetchAndDisplayRecipes(query = "", category = "0") {
         const toKatakana = (str) => str.replace(/[ぁ-ん]/g, s => String.fromCharCode(s.charCodeAt(0) + 0x60));
 
         const currentFavorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
-        const favoritesOnly = document.getElementById('favFilterBtn')?.classList.contains('is-filtering-fav') || false;
+        const favoritesOnly = document.getElementById('savedRecipesTab')?.classList.contains('is-active') || false;
         const timeFilter = document.getElementById('timeFilter')?.value || 'all';
         const difficultyFilter = document.getElementById('difficultyFilter')?.value || 'all';
         const sortOrder = document.getElementById('sortOrder')?.value || 'newest';
@@ -193,7 +238,7 @@ const heartHtml = `
 `;
 
                 const card = `
-                    <div class="col-6 col-md-6 col-lg-3 mb-4 rs-card-col">
+                    <div class="col-6 col-md-6 col-lg-4 mb-4 rs-card-col">
                        <a href="recipe-${recipe.id}.html" class="rs-link">
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
@@ -239,38 +284,25 @@ document.addEventListener('click', (e) => {
     }
 });
 
-/**
- * お気に入りレシピの表示切り替え（トグル機能付き）
- */
-function filterFavorites() {
-    const btn = document.getElementById('favFilterBtn');
+/** レシピ一覧のタブを切り替える */
+function filterFavorites(view = 'favorites') {
+    const allTab = document.getElementById('allRecipesTab');
+    const savedTab = document.getElementById('savedRecipesTab');
     const searchInput = document.getElementById('searchInput');
-    
-    // 1. もし現在「お気に入り表示中」なら、通常表示に戻す
-    if (btn && btn.classList.contains('is-filtering-fav')) {
-        // ボタンを通常状態にリセット
-        btn.innerHTML = '<i class="fa-solid fa-heart" aria-hidden="true"></i> お気に入り';
-        btn.classList.remove('is-filtering-fav');
-        btn.setAttribute('aria-pressed', 'false');
-        
-        // 通常の検索表示を実行
-        fetchAndDisplayRecipes(searchInput?.value || '', currentCategory);
-        return;
+
+    const favoritesOnly = view === 'favorites';
+    if (favoritesOnly) {
+        const favorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
+        if (favorites.length === 0) {
+            alert("保存されたレシピがありません。");
+            return;
+        }
     }
 
-    // 2. お気に入り表示を開始する
-    const favorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
-    if (favorites.length === 0) {
-        alert("お気に入り登録されたレシピがありません。");
-        return;
-    }
-
-    // ボタンを「戻る」モードに切り替え
-    if (btn) {
-        btn.innerHTML = '<i class="fa-solid fa-rotate-left" aria-hidden="true"></i> 全レシピ';
-        btn.classList.add('is-filtering-fav');
-        btn.setAttribute('aria-pressed', 'true');
-    }
+    allTab?.classList.toggle('is-active', !favoritesOnly);
+    allTab?.setAttribute('aria-pressed', String(!favoritesOnly));
+    savedTab?.classList.toggle('is-active', favoritesOnly);
+    savedTab?.setAttribute('aria-pressed', String(favoritesOnly));
 
     fetchAndDisplayRecipes(searchInput?.value || '', currentCategory);
 }

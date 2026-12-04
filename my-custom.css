@@ -985,7 +985,7 @@ body, h1, h2, h3, h4, p, span, li, div {
     margin: 4px 4px;
     font-size: 13px;       /* 少し大きく */
     font-weight: 700;       /* ★フォントをしっかり太く */
-    color: #8c7e6d !important;
+    color: #a67c52 !important;
     
     /* 縁取りの工夫：薄いベージュの塗りと、少し濃いベージュの線を合わせる */
     background-color: #fff;
@@ -1428,7 +1428,6 @@ body, h1, h2, h3, h4, p, span, li, div {
 /* 1. 「難易度：」の文字色（落ち着いた茶色） */
 .yt-diff-label {
     color: #a67c52; /* キャラメルブラウン */
-    font-weight: 600;
 }
 
 /* 2. 星全体のエリア */
@@ -1542,7 +1541,7 @@ body, h1, h2, h3, h4, p, span, li, div {
     margin-top: 8px !important;         /* アイコンとの間隔 */
     font-size: 12px !important;
     font-weight: 700 !important;
-    color: #8c7e6d !important;           /* 少し薄い茶色 */
+    color: #a67c52 !important;           /* レシピカードの調理時間と同じ色 */
     text-align: center !important;
     white-space: nowrap !important;     /* 改行させない */
     display: block !important;
@@ -4418,7 +4417,7 @@ text-align: left !important;
 .recipe-filter-panel {
     margin: 0 auto 12px;
     padding: 10px 16px;
-    color: #5d4037;
+    color: #a67c52;
     border-radius: 12px;
 }
 
@@ -4468,7 +4467,7 @@ text-align: left !important;
     flex-direction: column;
     gap: 5px;
     min-width: 0;
-    color: #5d4037;
+    color: #a67c52;
     font-size: 13px;
     font-weight: 700;
 }
@@ -4480,9 +4479,13 @@ text-align: left !important;
     border: 1px solid #d8cbb8;
     border-radius: 8px;
     background-color: #fff;
-    color: #5d4037;
+    color: #a67c52;
     font: inherit;
     font-weight: 400;
+}
+
+.recipe-filter-controls select option {
+    color: #a67c52;
 }
 
 .onao-recipe-jump-nav {
@@ -5592,7 +5595,7 @@ text-align: left !important;
     border: 1px solid rgba(93, 64, 55, 0.14) !important;
     border-radius: 999px !important;
     background: rgba(255, 255, 255, 0.9) !important;
-    box-shadow: 0 7px 20px rgba(64, 48, 35, 0.12), 0 2px 5px rgba(64, 48, 35, 0.05);
+    box-shadow: 0 4px 12px rgba(64, 48, 35, 0.08), 0 1px 3px rgba(64, 48, 35, 0.03);
     -webkit-backdrop-filter: blur(14px) saturate(170%);
     backdrop-filter: blur(14px) saturate(170%);
     transition: border-color 160ms ease, box-shadow 160ms ease;
@@ -5601,7 +5604,7 @@ text-align: left !important;
 #home-main-search #searchForm:focus-within,
 .search-page-search-tools #searchForm:focus-within {
     border-color: rgba(82, 173, 26, 0.65) !important;
-    box-shadow: 0 0 0 3px rgba(82, 173, 26, 0.12), 0 8px 22px rgba(64, 48, 35, 0.12);
+    box-shadow: 0 0 0 2px rgba(82, 173, 26, 0.1), 0 5px 14px rgba(64, 48, 35, 0.08);
 }
 
 #home-main-search #searchInput,
@@ -5632,7 +5635,7 @@ text-align: left !important;
     padding: 8px 16px !important;
     border-radius: 999px !important;
     background: var(--onao-green, #52ad1a) !important;
-    box-shadow: 0 3px 8px rgba(82, 173, 26, 0.22);
+    box-shadow: 0 2px 5px rgba(82, 173, 26, 0.16);
 }
 
 /* 検索ページ固有の旧44px指定に負けず、トップと同じ高さを維持 */
@@ -5643,6 +5646,10 @@ text-align: left !important;
 /* トップページだけ検索窓をヘッダーから少し離す */
 #home-main-search {
     padding-top: 8px;
+}
+
+#home-main-search + .onao-v-nav-container {
+    margin-top: 4px !important;
 }
 
 /* レシピ検索：入力欄直下の人気キーワードを横スクロール式チップに */
@@ -5691,7 +5698,7 @@ text-align: left !important;
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.9);
         box-shadow: 0 4px 12px rgba(64, 48, 35, 0.08) !important;
-        color: #8c7e6d !important;
+        color: #a67c52 !important;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none;
@@ -5792,7 +5799,7 @@ text-align: left !important;
 
 .onao-page-title-hero .onao-title-sub {
     margin: 4px auto 0 !important;
-    color: #8c7e6d !important;
+    color: #a67c52 !important;
     font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif !important;
     font-size: 14px !important;
     font-weight: 500 !important;
@@ -6094,4 +6101,342 @@ body :is(main, article, .container, .container-fluid, .onao-lead-card, .search-i
     .rs-lvl-label {
         display: none;
     }
+}
+
+/* タブレット版の検索カードを動画リストと同じコンテナ幅・ガターに揃える */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    #results {
+        width: 100%;
+        max-width: 720px;
+        margin-right: auto !important;
+        margin-left: auto !important;
+    }
+
+    #results > .rs-card-col {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+/* PC版は動画リストと同じコンテナ幅・3列にし、画像をカード上端まで表示 */
+@media (min-width: 992px) {
+    #results {
+        width: 100%;
+        margin-right: auto !important;
+        margin-left: auto !important;
+    }
+
+    #results > .rs-card-col {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .zukan-card-inner {
+        overflow: hidden;
+        border: 1px solid #eee8de;
+        border-radius: 14px;
+        background-color: #fff;
+        box-shadow: 0 3px 10px rgba(64, 48, 35, 0.07);
+    }
+
+    .zukan-image-wrapper {
+        width: 100% !important;
+        aspect-ratio: 16 / 9;
+        padding: 0;
+        background: #fff;
+    }
+
+    .zukan-image-wrapper img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .zukan-content {
+        width: 100% !important;
+        background-color: #fff;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    #results {
+        max-width: 960px;
+    }
+}
+
+@media (min-width: 1200px) {
+    #results {
+        max-width: 1100px;
+    }
+}
+
+/* 検索窓に合わせ、キーワードと保存ボタンの枠線・影を統一 */
+.search-page-search-tools + .popular-keywords .keyword-tag,
+.search-page-search-tools + .popular-keywords .keyword-tag:hover,
+.search-page-search-tools + .popular-keywords .keyword-tag:focus-visible,
+.search-page-search-tools + .popular-keywords .keyword-tag:active,
+#favFilterBtn,
+#favFilterBtn:hover,
+#favFilterBtn.is-filtering-fav {
+    border-color: rgba(93, 64, 55, 0.14) !important;
+    box-shadow: 0 4px 12px rgba(64, 48, 35, 0.08), 0 1px 3px rgba(64, 48, 35, 0.03) !important;
+}
+
+/* 検索から絞り込みまでの縦間隔をコンパクトに */
+.container.search-page-search-tools .search-box {
+    margin-bottom: 8px !important;
+}
+
+.search-page-search-tools + .popular-keywords.search-page-band {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    margin-bottom: 8px !important;
+}
+
+#favFilterContainer.search-page-band {
+    padding: 4px 12px;
+    margin: 0 auto 8px !important;
+}
+
+@media (max-width: 991px) {
+    .search-page-search-tools + .popular-keywords.search-page-band {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+}
+
+/* レシピ一覧タブと選択式絞り込みチップ */
+.search-actions-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: min(600px, calc(100% - 24px));
+    margin: 0 auto 12px;
+}
+
+.recipe-view-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-bottom: 1px solid rgba(93, 64, 55, 0.16);
+}
+
+.recipe-view-tab {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 0 0 -1px;
+    padding: 8px 6px 10px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: #a67c52;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 160ms ease, border-color 160ms ease;
+}
+
+.recipe-view-tab.is-active {
+    border-bottom-color: var(--onao-green, #52ad1a);
+    color: var(--onao-green, #52ad1a);
+    font-weight: 700;
+}
+
+.recipe-view-tab .fa-heart {
+    color: var(--onao-favorite, #ef8b73);
+}
+
+.recipe-view-tab:focus-visible {
+    outline: 2px solid var(--onao-green, #52ad1a);
+    outline-offset: -3px;
+}
+
+.recipe-filter-disclosure {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+    border-radius: 14px;
+    background: transparent;
+}
+
+.recipe-filter-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    list-style: none;
+    color: #a67c52;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.recipe-filter-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.recipe-filter-disclosure > summary > i {
+    color: #a67c52;
+}
+
+.recipe-filter-disclosure > summary > span {
+    color: #a67c52 !important;
+}
+
+.recipe-filter-disclosure > summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-left: 0;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+}
+
+.recipe-filter-disclosure[open] {
+    background: #fdfbf7;
+}
+
+.recipe-filter-disclosure[open] > summary {
+    color: var(--onao-green, #52ad1a);
+}
+
+.recipe-filter-disclosure[open] > summary > i {
+    color: #a67c52;
+}
+
+.recipe-filter-disclosure[open] > summary > span {
+    color: var(--onao-green, #52ad1a) !important;
+}
+
+.recipe-filter-disclosure.has-active-filters:not([open]) > summary {
+    color: var(--onao-green, #52ad1a);
+}
+
+.recipe-filter-disclosure.has-active-filters:not([open]) > summary > .recipe-filter-title-text,
+.recipe-filter-disclosure.has-active-filters:not([open]) > summary > .recipe-filter-active-count {
+    color: var(--onao-green, #52ad1a) !important;
+}
+
+.recipe-filter-active-count {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.recipe-filter-disclosure[open] > summary::after {
+    transform: rotate(225deg);
+}
+
+.recipe-filter-disclosure > summary:focus-visible {
+    outline: 2px solid var(--onao-green, #52ad1a);
+    outline-offset: -2px;
+}
+
+.recipe-filter-chip-panel {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+    padding: 4px 0 10px;
+}
+
+.recipe-filter-chip-group {
+    min-width: 0;
+}
+
+.recipe-filter-chip-label {
+    display: block;
+    margin: 0 0 5px;
+    color: #a67c52;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.recipe-filter-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.recipe-filter-chip {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-height: 38px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    border: 1px solid rgba(93, 64, 55, 0.14);
+    border-radius: 999px;
+    background: #fff;
+    color: #a67c52;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.recipe-filter-chip:hover {
+    border-color: rgba(82, 173, 26, 0.38);
+    background: #f5f9f1;
+}
+
+.recipe-filter-chip.is-active {
+    border-color: var(--onao-green, #52ad1a);
+    background: #fff;
+    color: var(--onao-green, #52ad1a);
+    font-weight: 700;
+}
+
+.recipe-filter-chip:focus-visible {
+    outline: 2px solid var(--onao-green, #52ad1a);
+    outline-offset: 2px;
+}
+
+.filter-state-select {
+    display: none !important;
+}
+
+@media (max-width: 767px) {
+    .recipe-filter-chip {
+        min-height: 36px;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    .recipe-filter-chip-list {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 1px 1px 5px;
+    }
+
+    .recipe-filter-chip-list::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* 検索ページの操作ごとに形の強さを分ける */
+.search-page-search-tools + .popular-keywords.search-page-band .keyword-tag,
+.search-page-search-tools + .popular-keywords.search-page-band .keyword-tag:hover,
+.search-page-search-tools + .popular-keywords.search-page-band .keyword-tag:focus-visible {
+    border-radius: 12px;
+    box-shadow: none !important;
 }
