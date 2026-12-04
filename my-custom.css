@@ -5845,7 +5845,8 @@ h4 {
 }
 
 body :is(.step-text, .step-description, .onao-comment-text, .column-text, .search-intro-text, .search-intro-card-text, .search-intro-list, .onao-related-body, .onao-lead-card p, .onao-recipe-article p, .onao-recipe-article li) {
-    color: #666 !important;
+    /*color: #666 !important;*/
+    color: #767676 !important;
     font-weight: 400 !important;
 }
 
