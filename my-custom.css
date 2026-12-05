@@ -6434,6 +6434,17 @@ body :is(main, article, .container, .container-fluid, .onao-lead-card, .search-i
     }
 }
 
+/* スマホ・タブレットで材料カードと作り方カードの間隔を詰める */
+@media (max-width: 991.98px) {
+    .recipe-detail-page .onao-recipe-main-row > .col-lg-4 {
+        margin-bottom: 8px !important;
+    }
+
+    .recipe-detail-page #ingredientsSection {
+        margin-bottom: 0 !important;
+    }
+}
+
 /* 検索ページの操作ごとに形の強さを分ける */
 .search-page-search-tools + .popular-keywords.search-page-band .keyword-tag,
 .search-page-search-tools + .popular-keywords.search-page-band .keyword-tag:hover,
