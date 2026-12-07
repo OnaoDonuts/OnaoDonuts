@@ -2074,6 +2074,10 @@ button.video-text-link {
     content: "INGREDIENTS";
 }
 
+#toolsSection .onao-section-title h2::before {
+    content: "TOOLS";
+}
+
 /* 作り方 (How to make) */
 .onao-steps-side .onao-section-title:first-of-type h2::before {
     content: "RECIPE STEPS";
