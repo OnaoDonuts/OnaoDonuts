@@ -630,6 +630,9 @@ def build_recipes(limit_step_images=False):
         base_yield = recipe.get("yield")
         ingredients_html = ""
         ingredients_ld = []
+        tools_html = ""
+        tools_rows_html = []
+        tools_ld = []
 
         raw_ingredients = recipe.get("ingredients", {})
 
@@ -651,6 +654,32 @@ def build_recipes(limit_step_images=False):
                 <div class="ingredient-item d-flex justify-content-between mb-2">
                         <span>{name}</span><span>{amt}{unit}</span>
                 </div>'''
+
+        for tool in recipe.get("tools") or []:
+            name = tool.get("name", "")
+            size = tool.get("size", "")
+            tool_name = f"{name} {size}".strip()
+            if not tool_name:
+                continue
+
+            tools_ld.append({
+                "@type": "HowToTool",
+                "name": tool_name
+            })
+            tools_rows_html.append(f'''                            <div class="ingredient-item d-flex justify-content-between mb-2">
+                                    <span>{name}</span><span>{size}</span>
+                            </div>''')
+
+        if tools_rows_html:
+            tools_html = f'''
+                    <div id="toolsSection" class="onao-ingredients-card shadow-sm mt-3">
+                        <div class="onao-section-title">
+                            <h2>型</h2>
+                        </div>
+                        <div id="toolsList" class="px-2">
+{chr(10).join(tools_rows_html)}
+                        </div>
+                    </div>'''
 
         steps_html = ""
         instructions_ld = []
@@ -790,6 +819,9 @@ def build_recipes(limit_step_images=False):
             }
         }
 
+        if tools_ld:
+            json_ld_data["tool"] = tools_ld
+
         if recipe.get("uploadDate") and str(recipe.get("uploadDate")).strip():
             json_ld_data["datePublished"] = str(recipe.get("uploadDate")).strip()
         if iso_date(recipe.get("updatedDate")):
@@ -823,6 +855,7 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ base_flour }}", str(base_flour))
         html = html.replace("{{ yield_heading }}", yield_heading)
         html = html.replace("{{ ingredients_html }}", ingredients_html)
+        html = html.replace("{{ tools_html }}", tools_html)
         html = html.replace("{{ steps_html }}", steps_html)
         html = html.replace("{{ json_ld }}", json.dumps(json_ld_data, ensure_ascii=False, indent=2).replace("</", "<\\/"))
         html = html.replace("{{ description_plain }}", esc(description_plain))
