@@ -415,6 +415,14 @@ def _categories(recipe):
     return cat if isinstance(cat, list) else ([cat] if cat is not None else [])
 
 
+CATEGORY_RECIPE_MAP = {
+    1: "パン",
+    2: "パン",
+    3: "お菓子・パン",
+    4: "パン",
+}
+
+
 def format_time_search(total):
     """search.js の formatTime と同じ表記（例：180 → 3h 00m）"""
     if not total or str(total) in ("0", ""):
@@ -821,6 +829,20 @@ def build_recipes(limit_step_images=False):
 
         if tools_ld:
             json_ld_data["tool"] = tools_ld
+
+        explicit_cat = str(recipe.get("recipeCategory") or "").strip()
+        if explicit_cat:
+            json_ld_data["recipeCategory"] = explicit_cat
+        else:
+            cats = _categories(recipe)
+            if cats and _to_int(cats[0]) in CATEGORY_RECIPE_MAP:
+                json_ld_data["recipeCategory"] = CATEGORY_RECIPE_MAP[
+                    _to_int(cats[0])
+                ]
+
+        cuisine = str(recipe.get("recipeCuisine") or "").strip()
+        if cuisine:
+            json_ld_data["recipeCuisine"] = cuisine
 
         if recipe.get("uploadDate") and str(recipe.get("uploadDate")).strip():
             json_ld_data["datePublished"] = str(recipe.get("uploadDate")).strip()

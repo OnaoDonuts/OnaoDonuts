@@ -2659,6 +2659,7 @@
         "category": [
             3
         ],
+        "recipeCategory": "お菓子",
         "time": 100,
         "yield": 25,
         "ingredients": {
@@ -2795,6 +2796,8 @@
             1,
             3
         ],
+        "recipeCategory": "シュトーレン",
+        "recipeCuisine": "ドイツ",
         "time": 200,
         "yield": 2,
         "ingredients": {
@@ -3616,6 +3619,8 @@
             1,
             4
         ],
+        "recipeCategory": "シナモンロール",
+        "recipeCuisine": "アメリカ",
         "time": 200,
         "yield": 9,
         "ingredients": {
@@ -4510,6 +4515,7 @@
         "category": [
             3
         ],
+        "recipeCategory": "クッキー",
         "time": 90,
         "yield": 9,
         "ingredients": {
@@ -5243,6 +5249,8 @@
         "category": [
             3
         ],
+        "recipeCategory": "ケーキ",
+        "recipeCuisine": "ドイツ",
         "time": 180,
         "yield": 1,
         "ingredients": {
@@ -7336,6 +7344,8 @@
         "category": [
             3
         ],
+        "recipeCategory": "ケーキ",
+        "recipeCuisine": "イギリス",
         "time": 70,
         "yield": 1,
         "ingredients": {
