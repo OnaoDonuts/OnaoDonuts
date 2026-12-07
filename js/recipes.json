@@ -387,6 +387,7 @@
             3
         ],
         "time": 90,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -1941,6 +1942,7 @@
             3
         ],
         "time": 250,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -3448,6 +3450,7 @@
             4
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -4890,6 +4893,7 @@
             4
         ],
         "time": 160,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -5240,6 +5244,7 @@
             3
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "ビスケット生地": [
                 {
@@ -5414,6 +5419,7 @@
             3
         ],
         "time": 80,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -5551,6 +5557,7 @@
             1
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -5643,6 +5650,7 @@
             4
         ],
         "time": 190,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -5927,6 +5935,7 @@
             4
         ],
         "time": 170,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -6203,6 +6212,7 @@
             4
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -6795,7 +6805,7 @@
         "tools": [
             {
                 "name": "パウンド型",
-                "size": "18㎝2個"
+                "size": "18㎝"
             }
         ],
 "steps": [
@@ -7116,6 +7126,7 @@
             3
         ],
         "time": 270,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -7171,7 +7182,7 @@
         "tools": [
             {
                 "name": "ホーロー容器",
-                "size": "21㎝"
+                "size": "21㎝×15㎝×6㎝"
             }
         ],
 "steps": [
@@ -7230,6 +7241,7 @@
             2
         ],
         "time": 270,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -7273,7 +7285,7 @@
         "tools": [
             {
                 "name": "ホーロー容器",
-                "size": "21㎝"
+                "size": "21㎝×15㎝×6㎝"
             }
         ],
 "steps": [
@@ -7325,6 +7337,7 @@
             3
         ],
         "time": 70,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -7959,6 +7972,7 @@
             4
         ],
         "time": 100,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -8065,6 +8079,7 @@
             2
         ],
         "time": 100,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -8152,7 +8167,7 @@
         "tools": [
             {
                 "name": "ホーロー容器",
-                "size": "21㎝"
+                "size": "21㎝×15㎝×6㎝"
             }
         ],
 "steps": [
@@ -8537,6 +8552,7 @@
             4
         ],
         "time": 240,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -8981,7 +8997,7 @@
         "tools": [
             {
                 "name": "ホーロー容器",
-                "size": "21㎝"
+                "size": "21㎝×15㎝×6㎝"
             }
         ],
 "steps": [
@@ -9047,6 +9063,7 @@
             4
         ],
         "time": 200,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -9178,6 +9195,7 @@
             1
         ],
         "time": 240,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -9264,6 +9282,7 @@
             4
         ],
         "time": 210,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -9311,6 +9330,12 @@
                 }
             ]
         },
+        "tools": [
+            {
+                "name": "鍋",
+                "size": "内径18㎝×深さ11㎝"
+            }
+        ],
 "steps": [
     {
         "group": "生地",
@@ -9367,6 +9392,7 @@
             3
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -9594,6 +9620,7 @@
             1
         ],
         "time": 150,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -9678,6 +9705,7 @@
             4
         ],
         "time": 240,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -9825,6 +9853,7 @@
             4
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -10248,7 +10277,7 @@
         "tools": [
             {
                 "name": "ホーロー容器",
-                "size": "21㎝"
+                "size": "21㎝×15㎝×6㎝"
             }
         ],
 "steps": [
@@ -10300,6 +10329,7 @@
             4
         ],
         "time": 240,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -10423,6 +10453,7 @@
             4
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -10549,6 +10580,7 @@
             4
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -10837,6 +10869,7 @@
             4
         ],
         "time": 180,
+        "yield": 1,
         "ingredients": {
             "生地": [
                 {
@@ -11091,6 +11124,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "デニッシュドーナツの作り方をご紹介します。",
         "steps": [],
@@ -11105,6 +11139,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "クロワッサンの作り方をご紹介します。",
         "steps": [],
@@ -11119,6 +11154,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "もこもこパンの作り方をご紹介します。",
         "steps": [],
@@ -11133,6 +11169,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "ばらパンの作り方をご紹介します。",
         "steps": [],
@@ -11147,6 +11184,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "米粉のアメリカンビスケットの作り方をご紹介します。",
         "steps": [],
@@ -11161,6 +11199,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "鯛焼きパンの作り方をご紹介します。",
         "steps": [],
@@ -11175,6 +11214,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "魚焼きグリルピザの作り方をご紹介します。",
         "steps": [],
@@ -11189,6 +11229,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "キャロットケーキの作り方をご紹介します。",
         "steps": [],
@@ -11203,6 +11244,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "りんごカスタードパンの作り方をご紹介します。",
         "steps": [],
@@ -11217,6 +11259,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "柿とクリームチーズのパンの作り方をご紹介します。",
         "steps": [],
@@ -11231,6 +11274,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "チョコレートブリオッシュの作り方をご紹介します。",
         "steps": [],
@@ -11245,6 +11289,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "ハラーブレッドの作り方をご紹介します。",
         "steps": [],
@@ -11259,6 +11304,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "お花ベーグルの作り方をご紹介します。",
         "steps": [],
@@ -11273,6 +11319,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "三つ編みリングパンの作り方をご紹介します。",
         "steps": [],
@@ -11287,6 +11334,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "型なしバブカの作り方をご紹介します。",
         "steps": [],
@@ -11301,6 +11349,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "パーネビアンコの作り方をご紹介します。",
         "steps": [],
@@ -11315,6 +11364,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "ケーキパンの作り方をご紹介します。",
         "steps": [],
@@ -11329,6 +11379,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "カスタードクリームパンの作り方をご紹介します。",
         "steps": [],
@@ -11343,6 +11394,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "ジャムパンの作り方をご紹介します。",
         "steps": [],
@@ -11357,6 +11409,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "アメリカンドーナツの作り方をご紹介します。",
         "steps": [],
@@ -11371,6 +11424,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "苺ケーキパンの作り方をご紹介します。",
         "steps": [],
@@ -11385,6 +11439,7 @@
             5
         ],
         "time": 0,
+        "yield": 1,
         "isShort": true,
         "description": "コルネッティの作り方をご紹介します。",
         "steps": [],
