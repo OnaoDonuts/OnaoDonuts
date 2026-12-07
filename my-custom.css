@@ -1910,6 +1910,13 @@ button.video-text-link {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: background-color 0.15s, color 0.15s, transform 0.1s;
+
+    /* ダブルタップでの拡大を防ぐ(ピンチズームは使える) */
+    touch-action: manipulation;
+
+    /* 連打・長押しで文字が選択されるのを防ぐ */
+    -webkit-user-select: none;
+    user-select: none;
 }
 
 .flour-step-btn:hover {
@@ -4911,7 +4918,7 @@ text-align: left !important;
 @media (max-width: 991px) {
     #footer-nav-placeholder {
         right: 12px !important;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 4px) !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 1px) !important;
         left: 12px !important;
         width: auto !important;
         pointer-events: none;
@@ -4920,7 +4927,7 @@ text-align: left !important;
     #footer-nav-placeholder .bottom-nav {
         position: fixed !important;
         right: 12px !important;
-        bottom: calc(env(safe-area-inset-bottom, 0px) + 4px) !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 1px) !important;
         left: 12px !important;
         width: calc(100% - 24px) !important;
         max-width: 560px;
