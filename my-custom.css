@@ -9,10 +9,6 @@
     --onao-favorite: #EF8B73;
 }
 
-html {
-    background-color: #fafafa;
-}
-
 body {
     background-color: #fafafa !important; /* より白に近い清潔感のあるグレー */
     font-weight: 400;
