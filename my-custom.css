@@ -9,6 +9,10 @@
     --onao-favorite: #EF8B73;
 }
 
+html {
+    background-color: #fafafa;
+}
+
 body {
     background-color: #fafafa !important; /* より白に近い清潔感のあるグレー */
     font-weight: 400;
@@ -159,7 +163,7 @@ body, h1, h2, h3, h4, p, span, li, div {
 #searchInput {
     flex: 1; border: none !important; outline: none !important;
     background: transparent !important;
-    font-size: 15px !important;
+    font-size: 16px !important;
     font-weight: 400 !important;
     color: #5d4037 !important;
 }
@@ -4984,7 +4988,7 @@ text-align: left !important;
     }
 
     body {
-        padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px) + 26px) !important;
+        padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px) + 26px) !important;
     }
 }
 
@@ -5019,7 +5023,7 @@ text-align: left !important;
 #home-main-search #searchInput,
 .search-page-search-tools #searchInput {
     min-width: 0;
-    font-size: 15px !important;
+    font-size: 16px !important;
     color: #5d4037 !important;
 }
 
