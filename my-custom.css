@@ -4931,16 +4931,16 @@ text-align: left !important;
         left: 12px !important;
         width: calc(100% - 24px) !important;
         max-width: 560px;
-        height: 66px !important;
+        height: 56px !important;          /* 66px → 56px */
         margin: 0 auto;
-        padding: 6px !important;
+        padding: 4px !important;          /* 6px → 4px */
         display: flex !important;
         align-items: stretch;
         justify-content: space-around;
         border: 1px solid rgba(255, 255, 255, 0.78);
         border-radius: 999px;
         background: rgba(255, 255, 255, 0.84) !important;
-        box-shadow: 0 8px 28px rgba(64, 48, 35, 0.18), 0 2px 6px rgba(64, 48, 35, 0.08);
+        box-shadow: 0 6px 22px rgba(64, 48, 35, 0.16), 0 2px 6px rgba(64, 48, 35, 0.08);
         -webkit-backdrop-filter: blur(16px) saturate(180%);
         backdrop-filter: blur(16px) saturate(180%);
         overflow: hidden;
@@ -4950,14 +4950,14 @@ text-align: left !important;
     #footer-nav-placeholder .bottom-nav .nav-item {
         flex: 1 1 0;
         min-width: 0;
-        min-height: 52px;
+        min-height: 46px;                 /* 52px → 46px(タップ範囲44px以上は維持) */
         margin: 0 2px;
-        padding: 4px 2px;
+        padding: 2px 2px;                 /* 4px → 2px */
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 3px;
+        gap: 2px;                         /* 3px → 2px */
         border-radius: 999px;
         color: #5d4037 !important;
         font-size: 11px;
@@ -4969,7 +4969,7 @@ text-align: left !important;
 
     #footer-nav-placeholder .bottom-nav .nav-item i {
         margin: 0 !important;
-        font-size: 19px !important;
+        font-size: 18px !important;       /* 19px → 18px */
         line-height: 1;
     }
 
