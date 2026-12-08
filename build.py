@@ -219,6 +219,66 @@ def esc(text):
     return htmllib.escape(htmllib.unescape(str(text)), quote=True)
 
 
+def clean_faq_items(recipe):
+    """FAQとして表示できる、質問と回答が揃った項目だけを返す。"""
+    items = []
+    for item in recipe.get("faq", []) or []:
+        if not isinstance(item, dict):
+            continue
+        question = to_plain_text(item.get("q", ""))
+        answer = to_plain_text(item.get("a", ""))
+        if question and answer:
+            items.append({"q": question, "a": answer})
+    return items
+
+
+def build_faq_html(recipe):
+    """FAQデータがあるレシピだけに、Tipsと共通デザインのFAQ欄を作る。"""
+    items = clean_faq_items(recipe)
+    if not items:
+        return ""
+
+    faq_items_html = "\n".join(
+        f'''                            <div class="recipe-faq-item">
+                                <h3 class="recipe-faq-question">{esc(item["q"])}</h3>
+                                <p class="recipe-faq-answer">{esc(item["a"])}</p>
+                            </div>'''
+        for item in items
+    )
+    return f'''
+                    <section id="recipeFaqSection" class="recipe-faq-section search-intro-box search-intro-cream search-designed-box search-story-box mb-4" aria-labelledby="recipeFaqTitle">
+                        <h2 id="recipeFaqTitle" class="search-intro-title text-center">もっと楽しむための<br>Q&Aメモ</h2>
+                        <div class="recipe-faq-list">
+{faq_items_html}
+                        </div>
+                    </section>'''
+
+
+def build_faq_json_ld(recipe):
+    """FAQがある場合だけ、表示内容と一致するFAQPage JSON-LDを返す。"""
+    items = clean_faq_items(recipe)
+    if not items:
+        return ""
+
+    faq_data = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item["a"]
+                }
+            }
+            for item in items
+        ]
+    }
+    serialized = json.dumps(faq_data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return f'\n    <script type="application/ld+json">\n    {serialized}\n    </script>\n'
+
+
 def plain_step_title(step_title):
     """手順の見出しからHTMLタグと「[動画 09:20]」を取り除く（画像のalt用）"""
     t = re.sub(r"<[^>]+>", "", step_title)
@@ -880,6 +940,7 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ tools_html }}", tools_html)
         html = html.replace("{{ steps_html }}", steps_html)
         html = html.replace("{{ json_ld }}", json.dumps(json_ld_data, ensure_ascii=False, indent=2).replace("</", "<\\/"))
+        html = html.replace("{{ faq_json_ld }}", build_faq_json_ld(recipe))
         html = html.replace("{{ description_plain }}", esc(description_plain))
 
         # ページの <title> / og:title 用。seoTitle があればそれを、無ければレシピ名を使う（サイト名は自動で付く）
@@ -903,6 +964,7 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ related_attr }}", ' data-prerendered="1"' if related_html else "")
         html = html.replace("{{ steps_attr }}", ' data-images-prerendered="1"')
         html = html.replace("{{ author_box_html }}", build_author_box(recipe))
+        html = html.replace("{{ faq_html }}", build_faq_html(recipe))
 
         column_text = format_recipe_column(recipe.get("column", ""))
 
