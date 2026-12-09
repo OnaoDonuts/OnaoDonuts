@@ -356,6 +356,28 @@ async function loadRecipeDataAndSetupFlour(recipeId) {
 
         if (!currentRecipeData) return;
 
+        // "scalable": false のレシピでは「粉の量」計算ボックスごと非表示にする
+        if (currentRecipeData.scalable === false) {
+            const calcBox = flourInput.closest('.flour-calculator') || flourInput.parentElement;
+            if (calcBox) {
+                calcBox.style.display = 'none';
+            }
+            return;
+        }
+
+
+        // "scalable": false が指定されているレシピでは粉量計算UIを非表示にする
+        if (currentRecipeData.scalable === false) {
+            const calcBox =
+                flourInput.closest('.flour-calc, .onao-flour-calc, .flour-control, .flour-adjust') ||
+                flourInput.parentElement;
+            if (calcBox) {
+                calcBox.style.display = 'none';
+            }
+            return;
+        }
+
+
         // 【修正版】セクション名と粉名の部分一致キーワードリスト
         const targetSections = ["生地", "湯種"];
         const targetFlours = ["強力粉", "薄力粉", "小麦粉", "米粉", "全粒粉", "リスドォル", "中力粉", "準強力粉", "ライ麦粉"];
