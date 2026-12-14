@@ -3,6 +3,59 @@
  */
 
 let currentCategory = "0";
+let recipeDataPromise = null;
+let recipeDataCache = null;
+let showingFavoritesOnly = false;
+
+function loadRecipeData() {
+    if (!recipeDataPromise) {
+        recipeDataPromise = fetch('js/recipes.json')
+            .then(response => {
+                if (!response.ok) throw new Error(`レシピデータの読み込みに失敗しました: ${response.status}`);
+                return response.json();
+            })
+            .then(data => {
+                recipeDataCache = data;
+                return data;
+            })
+            .catch(error => {
+                recipeDataPromise = null;
+                throw error;
+            });
+    }
+
+    return recipeDataPromise;
+}
+
+function syncFavoriteHearts() {
+    const favorites = new Set(JSON.parse(localStorage.getItem('onao_favorites')) || []);
+
+    document.querySelectorAll('#results .rs-link').forEach(link => {
+        const recipeId = link.getAttribute('href')?.match(/^recipe-(v\d+)\.html$/)?.[1];
+        const heart = link.querySelector('.zukan-heart');
+        const icon = heart?.querySelector('.fa-heart');
+        if (!recipeId || !heart || !icon) return;
+
+        const isFavorite = favorites.has(recipeId);
+        icon.classList.toggle('fa-solid', isFavorite);
+        icon.classList.toggle('active', isFavorite);
+        icon.classList.toggle('fa-regular', !isFavorite);
+        icon.classList.toggle('inactive', !isFavorite);
+        heart.onclick = event => toggleFavorite(event, recipeId);
+    });
+}
+
+function refreshRecipeSearchAfterRestore() {
+    if (showingFavoritesOnly) {
+        fetchAndDisplayRecipes(
+            document.getElementById('searchInput')?.value || '',
+            currentCategory
+        );
+        return;
+    }
+
+    syncFavoriteHearts();
+}
 
 function formatTime(totalMinutes) {
     if (!totalMinutes || totalMinutes === "0" || totalMinutes === "") return '---';
@@ -58,31 +111,33 @@ document.addEventListener('DOMContentLoaded', () => {
     const catParam = urlParams.get('cat');    
     const searchParam = urlParams.get('search'); 
     const showAllRecipes = urlParams.get('all') === '1';
+    let initialQuery = "";
 
     if (showAllRecipes) {
         currentCategory = "0";
         if (searchInput) searchInput.value = "";
-        fetchAndDisplayRecipes("", "0");
     } else if (catParam || searchParam) {
         currentCategory = catParam || "0";
-        const initialQuery = searchParam || "";
+        initialQuery = searchParam || "";
         if (searchInput) {
             searchInput.value = initialQuery;
             sessionStorage.setItem('lastSearchQuery', initialQuery);
         }
         sessionStorage.setItem('lastCategory', currentCategory);
-        
-        fetchAndDisplayRecipes(initialQuery, currentCategory);
     } 
     else {
-        const lastQuery = sessionStorage.getItem('lastSearchQuery') || "";
+        initialQuery = sessionStorage.getItem('lastSearchQuery') || "";
         currentCategory = sessionStorage.getItem('lastCategory') || "0";
-        if (searchInput) searchInput.value = lastQuery;
-        fetchAndDisplayRecipes(lastQuery, currentCategory);
+        if (searchInput) searchInput.value = initialQuery;
     }
 
     if (categoryFilter) categoryFilter.value = currentCategory;
     syncRecipeFilterChips();
+    if (initialQuery || currentCategory !== "0") {
+        fetchAndDisplayRecipes(initialQuery, currentCategory);
+    } else {
+        syncFavoriteHearts();
+    }
 
     document.querySelectorAll('.recipe-filter-chip[data-filter-select]').forEach(chip => {
         chip.addEventListener('click', () => {
@@ -151,8 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
  */
 async function fetchAndDisplayRecipes(query = "", category = "0") {
     try {
-        const response = await fetch('js/recipes.json');
-        const data = await response.json();
+        const data = await loadRecipeData();
         
         const resultsDiv = document.getElementById('results');
         const countSpan = document.getElementById('searchCount');
@@ -165,6 +219,7 @@ async function fetchAndDisplayRecipes(query = "", category = "0") {
 
         const currentFavorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
         const favoritesOnly = document.getElementById('savedRecipesTab')?.classList.contains('is-active') || false;
+        showingFavoritesOnly = favoritesOnly;
         const timeFilter = document.getElementById('timeFilter')?.value || 'all';
         const difficultyFilter = document.getElementById('difficultyFilter')?.value || 'all';
         const sortOrder = document.getElementById('sortOrder')?.value || 'newest';
@@ -291,6 +346,9 @@ function filterFavorites(view = 'favorites') {
     const searchInput = document.getElementById('searchInput');
 
     const favoritesOnly = view === 'favorites';
+    const activeTab = favoritesOnly ? savedTab : allTab;
+    if (activeTab?.classList.contains('is-active')) return;
+
     if (favoritesOnly) {
         const favorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
         if (favorites.length === 0) {
@@ -313,29 +371,53 @@ function filterFavorites(view = 'favorites') {
  * @param {string} recipeId - レシピID
  */
 function toggleFavorite(event, recipeId) {
-    // 1. 詳細ページへの遷移（親要素のaタグの動き）を止める
     event.preventDefault();
     event.stopPropagation();
 
     let favorites = JSON.parse(localStorage.getItem('onao_favorites')) || [];
     const index = favorites.indexOf(recipeId);
+    const isRemovingFavorite = index > -1;
 
-    if (index > -1) {
-        // すでに登録済みなら解除
+    if (isRemovingFavorite) {
         favorites.splice(index, 1);
     } else {
-        // 未登録なら追加
         favorites.push(recipeId);
     }
 
-    // 2. 保存
     localStorage.setItem('onao_favorites', JSON.stringify(favorites));
 
-    // 3. 画面をリロードせずに見た目だけ更新（現在の検索状態を維持）
-    const searchInput = document.getElementById('searchInput');
-    const query = searchInput ? searchInput.value : "";
-    
-    fetchAndDisplayRecipes(query, currentCategory);
+    const heart = event.currentTarget;
+    const icon = heart.querySelector('.fa-heart');
+    const isFavorite = !isRemovingFavorite;
+    icon?.classList.toggle('fa-solid', isFavorite);
+    icon?.classList.toggle('active', isFavorite);
+    icon?.classList.toggle('fa-regular', !isFavorite);
+    icon?.classList.toggle('inactive', !isFavorite);
+
+    if (isRemovingFavorite && showingFavoritesOnly) {
+        heart.closest('.rs-card-col')?.remove();
+
+        const resultsDiv = document.getElementById('results');
+        const countSpan = document.getElementById('searchCount');
+        const noResultsMsg = document.getElementById('noResults');
+        const remainingCards = resultsDiv?.querySelectorAll('.rs-card-col').length || 0;
+
+        if (countSpan) {
+            countSpan.innerHTML = `お気に入り： <strong>${remainingCards}</strong> 件のレシピが見つかりました`;
+        }
+        if (noResultsMsg) noResultsMsg.style.display = remainingCards === 0 ? 'block' : 'none';
+
+        if (remainingCards === 0) {
+            document.getElementById('list-json-ld')?.remove();
+        } else if (recipeDataCache && resultsDiv) {
+            const recipesById = new Map(recipeDataCache.map(recipe => [recipe.id, recipe]));
+            const visibleRecipes = [...resultsDiv.querySelectorAll('.rs-link')].map(link => {
+                const visibleRecipeId = link.getAttribute('href')?.match(/^recipe-(v\d+)\.html$/)?.[1];
+                return visibleRecipeId ? recipesById.get(visibleRecipeId) : undefined;
+            }).filter(Boolean);
+            updateListSchema(visibleRecipes);
+        }
+    }
 }
 
 /**

@@ -135,16 +135,14 @@ window.addEventListener('pageshow', (event) => {
             preloader.style.display = 'none';
         }
 
-        // search.js に存在する、描画用のメイン関数を呼び出す
-        if (typeof fetchAndDisplayRecipes === 'function') {
+        if (typeof refreshRecipeSearchAfterRestore === 'function') {
+            refreshRecipeSearchAfterRestore();
+        } else if (typeof fetchAndDisplayRecipes === 'function') {
             const lastQuery = sessionStorage.getItem('lastSearchQuery') || "";
             const lastCategory = sessionStorage.getItem('lastCategory') || "0";
             
-            // 保存されている検索条件で再描画する
             fetchAndDisplayRecipes(lastQuery, lastCategory);
         } else {
-            // 【変更】トップページなど関数がない場所では、強制リロードをせず
-            // そのまま表示を維持する（これでくるくるが消えた状態で止まります）
             console.log("戻り時のリロードをスキップしました");
         }
     }
