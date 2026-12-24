@@ -5125,6 +5125,13 @@ text-align: left !important;
     padding-top: 8px;
 }
 
+.home-page-heading {
+    max-width: 900px;
+    margin: 0 auto 12px;
+    padding: 8px 0 0;
+    text-align: center;
+}
+
 #home-main-search + .onao-v-nav-container {
     margin-top: 4px !important;
 }

@@ -296,6 +296,15 @@ def get_image_size(path):
         return None
 
 
+def main_image_rel(recipe):
+    """ローカルの完成写真（main.webp）があればその相対パスを返す。無ければ None。"""
+    rid = str(recipe.get("id") or "").strip()
+    if not rid:
+        return None
+    rel = f"img/recipes/{rid}/main.webp"
+    return rel if os.path.exists(rel) else None
+
+
 def pick_related(recipe, recipes, count=3):
     """関連レシピを固定で選ぶ（毎回同じ結果）。
     同じカテゴリーのレシピをID順に並べ、自分の次のものから count 件を選ぶ。
@@ -334,12 +343,19 @@ def build_related_html(picked):
         rid = esc(r.get("id", ""))
         name = esc(r.get("name", ""))
         yt = esc(r.get("youtube", ""))
+        local_main = main_image_rel(r)
+        img_src = esc(local_main) if local_main else f"https://img.youtube.com/vi/{yt}/hqdefault.jpg"
+        img_style = (
+            "width: 100%; height: 100%; object-fit: cover;"
+            if local_main
+            else "width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;"
+        )
         out += f'''
                 <div class="col-12 col-sm-4 mb-4">
                     <div class="onao-related-card" style="cursor:pointer;">
                         <a href="recipe-{rid}.html" style="display:block; color:inherit; text-decoration:none;">
                             <div class="onao-related-thumb" style="position: relative; overflow: hidden; background: #000;">
-                                <img src="https://img.youtube.com/vi/{yt}/hqdefault.jpg" alt="{name}の完成写真" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
+                                <img src="{img_src}" alt="{name}の完成写真" loading="lazy" style="{img_style}" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                             </div>
                             <div class="onao-related-body">
                                 <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">{name}</h3>
@@ -355,6 +371,8 @@ def generate_sitemap(recipes):
 
     static_pages = [
         "",
+        "recipe-search.html",
+        "video-list.html",
         "profile.html",
         "policy.html",
         "contact.html",
@@ -510,13 +528,17 @@ def search_card_html(r):
         for i in range(1, 6)
     )
     rid, name = esc(r["id"]), esc(r.get("name", ""))
+    yt = esc(r.get("youtube", ""))
+    local_main = main_image_rel(r)
+    thumb_src = esc(local_main) if local_main else f"https://img.youtube.com/vi/{yt}/mqdefault.jpg"
+    thumb_w, thumb_h = (800, 450) if local_main else (320, 180)
     return f'''
                     <div class="col-6 col-md-6 col-lg-4 mb-4 rs-card-col">
                        <a href="recipe-{rid}.html" class="rs-link">
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.{zukan_no}</span>
-<img src="https://img.youtube.com/vi/{esc(r.get("youtube", ""))}/mqdefault.jpg" alt="{name}のレシピ" loading="lazy" decoding="async" width="320" height="180">
+<img src="{thumb_src}" alt="{name}のレシピ" loading="lazy" decoding="async" width="{thumb_w}" height="{thumb_h}" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -554,6 +576,9 @@ def video_card_html(r):
     stars = "".join('<i class="fas fa-star"></i>' if i <= diff else '<i class="far fa-star"></i>' for i in range(1, 6))
     is_short = r.get("isShort") is True or 5 in _categories(r)
     grid = "col-4 col-md-4 col-lg-2 px-1 mb-2" if is_short else "col-12 col-md-6 col-lg-4 mb-4"
+    local_main = None if is_short else main_image_rel(r)
+    thumb_src = esc(local_main) if local_main else f"https://img.youtube.com/vi/{yt}/mqdefault.jpg"
+    thumb_w, thumb_h = (800, 450) if local_main else (320, 180)
     name = esc(r.get("name", ""))
     h3 = f'<h3 class="yt-video-title">{name}</h3>'
     title_block = h3 if is_short else (
@@ -573,7 +598,7 @@ def video_card_html(r):
                 <div class="yt-card {"is-short" if is_short else ""}" id="card-{yt}">
                     <button type="button" class="yt-thumb-container" aria-label="{name}の動画を再生" onclick="playVideoInline('{yt}', {"true" if is_short else "false"})">
                         <div id="player-{yt}" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/{yt}/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
+                    <img src="{thumb_src}" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="{thumb_w}" height="{thumb_h}" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
                     </button>
@@ -860,13 +885,18 @@ def build_recipes(limit_step_images=False):
         # JSON-LD structured data
         description_plain = to_plain_text(recipe.get("description", ""))
         total_time_iso = iso_duration(recipe.get("time", 0))
+        local_main = main_image_rel(recipe)
+        main_image_src = local_main if local_main else f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg"
+        main_image_url = f"https://onaodonuts.com/{local_main}" if local_main else f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg"
+        main_size = get_image_size(local_main) if local_main else None
+        main_image_size_attr = f' width="{main_size[0]}" height="{main_size[1]}"' if main_size else ""
 
         json_ld_data = {
             "@context": "https://schema.org/",
             "@type": "Recipe",
             "name": recipe.get("name"),
             "image": [
-                f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg"
+                main_image_url
             ],
             "author": {
                 "@type": "Person",
@@ -880,7 +910,7 @@ def build_recipes(limit_step_images=False):
                 "@type": "VideoObject",
                 "name": f"{recipe.get('name')}の作り方動画",
                 "description": description_plain,
-                "thumbnailUrl": f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg",
+                "thumbnailUrl": main_image_url,
                 "contentUrl": f"https://www.youtube.com/watch?v={youtube_id}",
                 "embedUrl": f"https://www.youtube.com/embed/{youtube_id}",
                 "uploadDate": f"{upload_date}T00:00:00+09:00"
@@ -931,6 +961,9 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ name }}", recipe.get("name", ""))
         html = html.replace("{{ description }}", recipe.get("description", ""))
         html = html.replace("{{ youtube }}", youtube_id or "")
+        html = html.replace("{{ main_image_src }}", esc(main_image_src))
+        html = html.replace("{{ main_image_url }}", esc(main_image_url))
+        html = html.replace("{{ main_image_size_attr }}", main_image_size_attr)
         html = html.replace("{{ file_name }}", file_name)
         html = html.replace("{{ formatted_time }}", formatted_time)
         html = html.replace("{{ difficulty_stars }}", difficulty_stars)
