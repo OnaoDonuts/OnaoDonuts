@@ -293,7 +293,14 @@ def read_partial(path):
     """header.html などの部品ファイルを読む。無ければ空文字を返す。"""
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return f.read()
+            content = f.read().strip()
+        # 属性値の末尾に紛れた改行・空白を出力HTMLへ持ち込まない。
+        return re.sub(
+            r'(\bhref\s*=\s*["\'][^"\']*?)\s+(["\'])',
+            r'\1\2',
+            content,
+            flags=re.IGNORECASE,
+        )
     return ""
 
 
@@ -389,10 +396,25 @@ def main_image_rel(recipe):
 
 
 def pick_related(recipe, recipes, count=3):
-    """関連レシピを固定で選ぶ（毎回同じ結果）。
+    """指定があればその関連レシピを使い、なければ従来ロジックで選ぶ。
     同じカテゴリーのレシピをID順に並べ、自分の次のものから count 件を選ぶ。
     足りなければ、ほかのレシピをID順で補う。"""
     cur_id = recipe.get("id", "")
+    requested_ids = recipe.get("relatedRecipeIds")
+    if isinstance(requested_ids, list) and len(requested_ids) == count:
+        by_id = {
+            str(r.get("id")): r
+            for r in recipes
+            if not r.get("isShort") and r.get("id") != cur_id
+        }
+        normalized_ids = [str(rid).strip() for rid in requested_ids]
+        if (
+            all(normalized_ids)
+            and len(set(normalized_ids)) == count
+            and all(rid in by_id for rid in normalized_ids)
+        ):
+            return [by_id[rid] for rid in normalized_ids]
+
     cur_cats = recipe.get("category") or []
     if not isinstance(cur_cats, list):
         cur_cats = [cur_cats]
