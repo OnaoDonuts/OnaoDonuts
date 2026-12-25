@@ -2127,6 +2127,10 @@ div:has(+ #videoContainer) h2::before,
     line-height: 1.5;
 }
 
+#recipeColumn h3.tips-column-title {
+    display: block;
+}
+
 .onao-ingredient-group h3,
 .onao-section-title h3 {
     font-size: 1.1rem !important;
@@ -4471,6 +4475,19 @@ text-align: left !important;
     margin-bottom: 8px;
 }
 
+#recipeColumn .tips-column-card .tips-column-title {
+    margin: 0 0 12px;
+    padding: 9px 14px;
+    border-bottom: 2px solid var(--onao-green);
+    border-radius: 8px 8px 0 0;
+    background: #f4f7ef;
+    color: #4f663c !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.55;
+    text-align: center;
+}
+
 .search-story-box #recipeColumn.search-intro-brown {
     padding-left: 0;
     border-left: 0;
@@ -5123,6 +5140,13 @@ text-align: left !important;
 /* トップページだけ検索窓をヘッダーから少し離す */
 #home-main-search {
     padding-top: 8px;
+}
+
+.home-page-heading {
+    max-width: 900px;
+    margin: 0 auto 12px;
+    padding: 8px 0 0;
+    text-align: center;
 }
 
 #home-main-search + .onao-v-nav-container {

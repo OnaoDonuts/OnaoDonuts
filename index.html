@@ -77,7 +77,7 @@
     
     <!-- ##### Header Area Start ##### -->
     <header class="header-area" id="header-placeholder" data-prerendered="1"><!-- prerender:header:start -->
-        <!-- Navbar Area -->
+<!-- Navbar Area -->
         <div class="delicious-main-menu">
             <div class="classy-nav-container breakpoint-off">
                 <div class="container">
@@ -112,8 +112,7 @@
                                     <li><a href="index.html"><i class="fa-solid fa-house"></i><span>ホーム</span></a></li>
 												 <li><a href="recipe-search.html"><i class="fa-solid fa-magnifying-glass"></i><span>検索</span></a></li>
                                     <li><a href="video-list.html"><i class="fa-brands fa-youtube"></i><span>動画</span></a></li>
-												 <li><a href="contact.html"><i class="fa-solid fa-envelope
-"></i><span>コンタクト</span></a></li>
+												 <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span>コンタクト</span></a></li>
                                 </ul>
                             </div>
                             <!-- Nav End -->
@@ -124,14 +123,17 @@
         </div>
 <!-- prerender:header:end --></header>
 
-<h1 class="visually-hidden">おなおドーナツ｜お家パン作りがもっと楽しくなるレシピと動画の図鑑</h1>
-
-
     <!-- ##### Search Area Start ##### -->
     <div class="global-search-area" id="home-main-search">
         <div class="container-fluid">
             <div class="row justify-content-center">
                 <div class="col-12 col-md-10">
+                    <div class="home-page-heading onao-page-title-hero">
+                        <div class="onao-hero-content">
+                            <h1 class="onao-title-main"><span class="onao-title-en" aria-hidden="true">HOME</span>おうちで楽しむパンのレシピ</h1>
+                            <p class="onao-title-sub">写真と動画で、パン作りの手順やコツを紹介します。</p>
+                        </div>
+                    </div>
                     <div class="search-box">
 
 
@@ -150,24 +152,24 @@
 <div class="onao-v-nav-container mt-2 mb-1">
     <div class="onao-v-nav">
         
-        <a class="v-nav-item" href="recipe-search.html?cat=1" aria-label="ホームベーカリーのレシピ">
-            <div class="v-icon-circle"><i class="fa-solid fa-bread-slice"></i></div>
-            <span class="v-nav-label">HB</span>
+        <a class="v-nav-item" href="#best-recipes" aria-label="おすすめレシピを見る">
+            <div class="v-icon-circle"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+            <span class="v-nav-label">おすすめ</span>
         </a>
 
-        <a class="v-nav-item" href="recipe-search.html?cat=2" aria-label="こねないパンのレシピ">
-            <div class="v-icon-circle"><i class="fa-solid fa-mortar-pestle"></i></div>
-            <span class="v-nav-label">こねないパン</span>
+        <a class="v-nav-item" href="#beginner-guide" aria-label="初めての方向けレシピガイドを見る">
+            <div class="v-icon-circle"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+            <span class="v-nav-label">はじめて</span>
         </a>
 
-        <a class="v-nav-item" href="recipe-search.html?cat=3" aria-label="お菓子・惣菜パンのレシピ">
-            <div class="v-icon-circle"><i class="fa-solid fa-cookie-bite"></i></div>
-            <span class="v-nav-label">お菓子<br>惣菜パン</span>
+        <a class="v-nav-item" href="video-list.html" aria-label="動画一覧を見る">
+            <div class="v-icon-circle"><i class="fa-brands fa-youtube" aria-hidden="true"></i></div>
+            <span class="v-nav-label">動画</span>
         </a>
 
-        <a class="v-nav-item" href="recipe-search.html?cat=4" aria-label="成形パンのレシピ">
-            <div class="v-icon-circle"><i class="fa-solid fa-mitten"></i></div>
-            <span class="v-nav-label">成形パン</span>
+        <a class="v-nav-item" href="recipe-search.html?all=1" aria-label="全レシピを見る">
+            <div class="v-icon-circle"><i class="fa-solid fa-list" aria-hidden="true"></i></div>
+            <span class="v-nav-label">全レシピ</span>
         </a>
 
     </div>
@@ -311,7 +313,7 @@
 </section>
 
     <!-- ##### Best Receipe Area Start ##### -->
-<section class="best-receipe-area">
+<section class="best-receipe-area" id="best-recipes">
     <div class="container">
         
         <div class="onao-section-title best-recipe-title">
@@ -320,16 +322,6 @@
 
         <div class="row">
             
-            <div class="col-6 col-sm-6 col-lg-3">
-                <div class="onao-recipe-card">
-                    <img src="img/bg-img/syokupan.webp" alt="ホームベーカリーで作る！毎日食べたいふわふわ生食パンのレシピ" loading="lazy" decoding="async">
-                    <div class="recipe-text-box">
-                        <h3>HBで最高の食パン</h3>
-                    </div>
-                    <a href="recipe-v130.html" class="full-area-link" aria-label="HBで最高の食パンのレシピを見る"></a>
-                </div>
-            </div>
-
             <div class="col-6 col-sm-6 col-lg-3">
                 <div class="onao-recipe-card">
                     <img src="img/bg-img/s_marble.webp" alt="切り口がきれい！チョコたっぷりのマーブル食パンの作り方" loading="lazy" decoding="async">
@@ -382,6 +374,16 @@
 
             <div class="col-6 col-sm-6 col-lg-3">
                 <div class="onao-recipe-card">
+                    <img src="img/bg-img/syokupan.webp" alt="ホームベーカリーで作る！毎日食べたいふわふわ生食パンのレシピ" loading="lazy" decoding="async">
+                    <div class="recipe-text-box">
+                        <h3>HBで最高の食パン</h3>
+                    </div>
+                    <a href="recipe-v130.html" class="full-area-link" aria-label="HBで最高の食パンのレシピを見る"></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-sm-6 col-lg-3">
+                <div class="onao-recipe-card">
                     <img src="img/bg-img/bakeddonut.webp" alt="揚げないからヘルシー！子供のおやつにぴったりの焼きドーナツのレシピ" loading="lazy" decoding="async">
                     <div class="recipe-text-box">
                         <h3>レーズンデニッシュドーナツ</h3>
@@ -419,7 +421,7 @@
 
 
 <!-- はじめて作るなら、このレシピから！ -->
-<div class="mt-4 search-intro-box search-intro-start search-designed-box search-start-guide-box">
+<div class="mt-4 search-intro-box search-intro-start search-designed-box search-start-guide-box" id="beginner-guide">
     <h2 class="search-intro-title text-center">
         はじめて作るなら、このレシピ！
     </h2>
@@ -498,49 +500,49 @@
         
 <div class="single-insta-feeds">
             <a href="recipe-v138.html">
-                <img src="https://img.youtube.com/vi/8amQNpiGnSc/mqdefault.jpg" 
+                <img src="img/recipes/v138/main.webp" 
                      alt="こねないパン！スクエアチャバタのレシピ" loading="lazy" decoding="async">
             </a>
         </div>
 
         <div class="single-insta-feeds">
             <a href="recipe-v123.html">
-                <img src="https://img.youtube.com/vi/YhSNeDHCIx0/mqdefault.jpg" 
+                <img src="img/recipes/v123/main.webp" 
                      alt="可愛いお花の白パン！マーガレットのレシピ" loading="lazy" decoding="async">
             </a>
         </div>
 
         <div class="single-insta-feeds">
             <a href="recipe-v128.html">
-                <img src="https://img.youtube.com/vi/h_rKhiRTlRI/mqdefault.jpg" 
+                <img src="img/recipes/v128/main.webp" 
                      alt="じゅわっと甘い！はちみつバターパンのレシピ" loading="lazy" decoding="async">
             </a>
         </div>
 
         <div class="single-insta-feeds">
             <a href="recipe-v025.html">
-                <img src="https://img.youtube.com/vi/bxnTciqYo5Y/mqdefault.jpg" 
+                <img src="img/recipes/v025/main.webp" 
                      alt="サクサク！パイバスケットのレシピ" loading="lazy" decoding="async">
             </a>
         </div>
 
         <div class="single-insta-feeds">
             <a href="recipe-v118.html">
-                <img src="https://img.youtube.com/vi/ImrL72zKxvU/mqdefault.jpg" 
+                <img src="img/recipes/v118/main.webp" 
                      alt="憧れの成形！ばらパンのレシピ" loading="lazy" decoding="async">
             </a>
         </div>
 
         <div class="single-insta-feeds">
             <a href="recipe-v057.html">
-                <img src="https://img.youtube.com/vi/YqjIgTGrItk/mqdefault.jpg" 
+                <img src="img/recipes/v057/main.webp" 
                      alt="本格プレッツェルのレシピ" loading="lazy" decoding="async">
             </a>
         </div>
 
         <div class="single-insta-feeds">
             <a href="recipe-v135.html">
-                <img src="https://img.youtube.com/vi/mDtQzPgmqJk/mqdefault.jpg" 
+                <img src="img/recipes/v135/main.webp" 
                      alt="贅沢デニッシュチョコパンのレシピ" loading="lazy" decoding="async">
             </a>
         </div>

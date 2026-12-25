@@ -704,11 +704,11 @@ async function loadRelatedRecipes(currentId) {
                 <div class="col-12 col-sm-4 mb-4">
                     <div class="onao-related-card" style="cursor:pointer;" onclick="location.href='recipe-${r.id}.html'">
                         <div class="onao-related-thumb" style="position: relative; overflow: hidden; background: #000;">
-                            <img src="https://img.youtube.com/vi/${r.youtube}/hqdefault.jpg" 
+                            <img src="img/recipes/${r.id}/main.webp" 
                                  alt="${r.name}の完成写真" 
                                  loading="lazy"
-                                 style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;"
-                                 onerror="this.src='https://img.youtube.com/vi/${r.youtube}/mqdefault.jpg';">
+                                 style="width: 100%; height: 100%; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${r.youtube}/mqdefault.jpg';">
                         </div>
                         <div class="onao-related-body">
                             <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">${r.name}</h3>

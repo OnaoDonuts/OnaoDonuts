@@ -54,31 +54,114 @@ def select_adsense_review_step_images(recipe_id, raw_steps):
 
 TIPS_HEADING_PATTERN = re.compile(
     r'(?P<line_breaks>(?:<br\s*/?>\s*){2,})'
-    r'(?:(?P<number><strong>\s*[①-⑳]+\s*</strong>)\s*)?'
+    r'(?:<strong>\s*[①-⑳]+\s*</strong>\s*)?'
     r'<strong>(?P<title>.*?)</strong>',
     re.IGNORECASE | re.DOTALL,
 )
+COLUMN_PARAGRAPH_BREAK_PATTERN = re.compile(r'(?:<br\s*/?>\s*){2,}', re.IGNORECASE)
+TIP_NUMBER_MARKUP_PATTERN = re.compile(
+    r'<span\b[^>]*\bclass=["\'][^"\']*\btips-column-number\b[^"\']*["\'][^>]*>'
+    r'\s*[①-⑳]+\s*</span>\s*',
+    re.IGNORECASE,
+)
+
+
+def remove_recipe_column_numbers(column_html):
+    return TIP_NUMBER_MARKUP_PATTERN.sub("", column_html)
 
 
 def format_recipe_column(column):
-    """Style column headings and omit their separate number for bracketed labels."""
-    def format_heading(match):
-        title = match.group("title")
-        number = match.group("number")
-        title_text = htmllib.unescape(re.sub(r"<[^>]+>", "", title)).strip()
-        is_bracketed_title = re.match(r"【[^】]+】", title_text)
+    """Convert legacy recipe columns into semantic paragraphs and tip sections."""
+    column = str(column or "").strip()
+    if not column:
+        return ""
 
-        number_html = ""
-        if number and not is_bracketed_title:
-            number_text = re.sub(r"</?strong>", "", number, flags=re.IGNORECASE).strip()
-            number_html = f'<strong class="tips-column-number">{number_text}</strong> '
-
-        title_html = (
-            f'<strong class="tips-column-title search-intro-card-title">{title}</strong>'
+    def format_paragraphs(content):
+        paragraphs = COLUMN_PARAGRAPH_BREAK_PATTERN.split(content.strip())
+        return "".join(
+            f"<p>{paragraph.strip()}</p>"
+            for paragraph in paragraphs
+            if paragraph.strip()
         )
-        return f'{match.group("line_breaks")}{number_html}{title_html}'
 
-    return TIPS_HEADING_PATTERN.sub(format_heading, str(column or ""))
+    headings = list(TIPS_HEADING_PATTERN.finditer(column))
+    if not headings:
+        return format_paragraphs(column)
+
+    sections = [format_paragraphs(column[:headings[0].start()])]
+    summary = ""
+
+    for index, heading in enumerate(headings):
+        if index + 1 < len(headings):
+            body = column[heading.end():headings[index + 1].start()]
+        else:
+            tail = column[heading.end():]
+            final_breaks = list(COLUMN_PARAGRAPH_BREAK_PATTERN.finditer(tail))
+            if final_breaks:
+                final_break = final_breaks[-1]
+                body = tail[:final_break.start()]
+                summary = format_paragraphs(tail[final_break.end():])
+            else:
+                body = tail
+
+        body = re.sub(r'^(?:<br\s*/?>\s*)+', "", body, flags=re.IGNORECASE).strip()
+        paragraphs = format_paragraphs(body)
+
+        title = heading.group("title")
+
+        sections.append(
+            '<section class="search-intro-card tips-column-card">'
+            f'<h3 class="tips-column-title search-intro-card-title">'
+            f'{title}</h3>{paragraphs}</section>'
+        )
+
+    sections.append(summary)
+    return "".join(sections)
+
+
+def update_recipe_columns(recipes):
+    column_container = re.compile(
+        r'(?P<open><div\s+id="recipeColumn"[^>]*>)'
+        r'[\s\S]*?'
+        r'(?P<close></div>)',
+        re.IGNORECASE,
+    )
+    updates = []
+
+    for recipe in recipes:
+        if recipe.get("isShort") is True:
+            continue
+
+        column = recipe.get("columnHtml") or recipe.get("column", "")
+        if not column:
+            continue
+
+        file_name = f"recipe-{recipe['id']}.html"
+        if not os.path.exists(file_name):
+            raise FileNotFoundError(f"レシピページが見つかりません: {file_name}")
+
+        with open(file_name, "r", encoding="utf-8") as source:
+            page = source.read()
+
+        formatted_column = remove_recipe_column_numbers(
+            recipe.get("columnHtml") or format_recipe_column(column)
+        )
+        updated_page, count = column_container.subn(
+            lambda match: f'{match.group("open")}\n{formatted_column}\n{match.group("close")}',
+            page,
+        )
+        if count != 1:
+            raise ValueError(
+                f"{file_name} の #recipeColumn を1つ特定できませんでした（{count}件）。"
+            )
+
+        updates.append((file_name, updated_page))
+
+    for file_name, updated_page in updates:
+        with open(file_name, "w", encoding="utf-8") as output:
+            output.write(updated_page)
+
+    print(f"コラムを更新しました: {len(updates)} 件")
 
 
 def format_time(mins_str):
@@ -210,7 +293,14 @@ def read_partial(path):
     """header.html などの部品ファイルを読む。無ければ空文字を返す。"""
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
-            return f.read()
+            content = f.read().strip()
+        # 属性値の末尾に紛れた改行・空白を出力HTMLへ持ち込まない。
+        return re.sub(
+            r'(\bhref\s*=\s*["\'][^"\']*?)\s+(["\'])',
+            r'\1\2',
+            content,
+            flags=re.IGNORECASE,
+        )
     return ""
 
 
@@ -296,11 +386,35 @@ def get_image_size(path):
         return None
 
 
+def main_image_rel(recipe):
+    """ローカルの完成写真（main.webp）があればその相対パスを返す。無ければ None。"""
+    rid = str(recipe.get("id") or "").strip()
+    if not rid:
+        return None
+    rel = f"img/recipes/{rid}/main.webp"
+    return rel if os.path.exists(rel) else None
+
+
 def pick_related(recipe, recipes, count=3):
-    """関連レシピを固定で選ぶ（毎回同じ結果）。
+    """指定があればその関連レシピを使い、なければ従来ロジックで選ぶ。
     同じカテゴリーのレシピをID順に並べ、自分の次のものから count 件を選ぶ。
     足りなければ、ほかのレシピをID順で補う。"""
     cur_id = recipe.get("id", "")
+    requested_ids = recipe.get("relatedRecipeIds")
+    if isinstance(requested_ids, list) and len(requested_ids) == count:
+        by_id = {
+            str(r.get("id")): r
+            for r in recipes
+            if not r.get("isShort") and r.get("id") != cur_id
+        }
+        normalized_ids = [str(rid).strip() for rid in requested_ids]
+        if (
+            all(normalized_ids)
+            and len(set(normalized_ids)) == count
+            and all(rid in by_id for rid in normalized_ids)
+        ):
+            return [by_id[rid] for rid in normalized_ids]
+
     cur_cats = recipe.get("category") or []
     if not isinstance(cur_cats, list):
         cur_cats = [cur_cats]
@@ -334,12 +448,19 @@ def build_related_html(picked):
         rid = esc(r.get("id", ""))
         name = esc(r.get("name", ""))
         yt = esc(r.get("youtube", ""))
+        local_main = main_image_rel(r)
+        img_src = esc(local_main) if local_main else f"https://img.youtube.com/vi/{yt}/hqdefault.jpg"
+        img_style = (
+            "width: 100%; height: 100%; object-fit: cover;"
+            if local_main
+            else "width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;"
+        )
         out += f'''
                 <div class="col-12 col-sm-4 mb-4">
                     <div class="onao-related-card" style="cursor:pointer;">
                         <a href="recipe-{rid}.html" style="display:block; color:inherit; text-decoration:none;">
                             <div class="onao-related-thumb" style="position: relative; overflow: hidden; background: #000;">
-                                <img src="https://img.youtube.com/vi/{yt}/hqdefault.jpg" alt="{name}の完成写真" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.4); transform-origin: center;" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
+                                <img src="{img_src}" alt="{name}の完成写真" loading="lazy" style="{img_style}" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                             </div>
                             <div class="onao-related-body">
                                 <h3 style="font-size:1rem; margin-top:10px; color:#5d4037;">{name}</h3>
@@ -355,6 +476,8 @@ def generate_sitemap(recipes):
 
     static_pages = [
         "",
+        "recipe-search.html",
+        "video-list.html",
         "profile.html",
         "policy.html",
         "contact.html",
@@ -510,13 +633,17 @@ def search_card_html(r):
         for i in range(1, 6)
     )
     rid, name = esc(r["id"]), esc(r.get("name", ""))
+    yt = esc(r.get("youtube", ""))
+    local_main = main_image_rel(r)
+    thumb_src = esc(local_main) if local_main else f"https://img.youtube.com/vi/{yt}/mqdefault.jpg"
+    thumb_w, thumb_h = (800, 450) if local_main else (320, 180)
     return f'''
                     <div class="col-6 col-md-6 col-lg-4 mb-4 rs-card-col">
                        <a href="recipe-{rid}.html" class="rs-link">
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.{zukan_no}</span>
-<img src="https://img.youtube.com/vi/{esc(r.get("youtube", ""))}/mqdefault.jpg" alt="{name}のレシピ" loading="lazy" decoding="async" width="320" height="180">
+<img src="{thumb_src}" alt="{name}のレシピ" loading="lazy" decoding="async" width="{thumb_w}" height="{thumb_h}" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">
@@ -554,6 +681,9 @@ def video_card_html(r):
     stars = "".join('<i class="fas fa-star"></i>' if i <= diff else '<i class="far fa-star"></i>' for i in range(1, 6))
     is_short = r.get("isShort") is True or 5 in _categories(r)
     grid = "col-4 col-md-4 col-lg-2 px-1 mb-2" if is_short else "col-12 col-md-6 col-lg-4 mb-4"
+    local_main = None if is_short else main_image_rel(r)
+    thumb_src = esc(local_main) if local_main else f"https://img.youtube.com/vi/{yt}/mqdefault.jpg"
+    thumb_w, thumb_h = (800, 450) if local_main else (320, 180)
     name = esc(r.get("name", ""))
     h3 = f'<h3 class="yt-video-title">{name}</h3>'
     title_block = h3 if is_short else (
@@ -573,7 +703,7 @@ def video_card_html(r):
                 <div class="yt-card {"is-short" if is_short else ""}" id="card-{yt}">
                     <button type="button" class="yt-thumb-container" aria-label="{name}の動画を再生" onclick="playVideoInline('{yt}', {"true" if is_short else "false"})">
                         <div id="player-{yt}" class="video-embed-wrapper">
-                    <img src="https://img.youtube.com/vi/{yt}/mqdefault.jpg" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
+                    <img src="{thumb_src}" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="{thumb_w}" height="{thumb_h}" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/{yt}/mqdefault.jpg';">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
                     </button>
@@ -860,13 +990,18 @@ def build_recipes(limit_step_images=False):
         # JSON-LD structured data
         description_plain = to_plain_text(recipe.get("description", ""))
         total_time_iso = iso_duration(recipe.get("time", 0))
+        local_main = main_image_rel(recipe)
+        main_image_src = local_main if local_main else f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg"
+        main_image_url = f"https://onaodonuts.com/{local_main}" if local_main else f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg"
+        main_size = get_image_size(local_main) if local_main else None
+        main_image_size_attr = f' width="{main_size[0]}" height="{main_size[1]}"' if main_size else ""
 
         json_ld_data = {
             "@context": "https://schema.org/",
             "@type": "Recipe",
             "name": recipe.get("name"),
             "image": [
-                f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg"
+                main_image_url
             ],
             "author": {
                 "@type": "Person",
@@ -880,7 +1015,7 @@ def build_recipes(limit_step_images=False):
                 "@type": "VideoObject",
                 "name": f"{recipe.get('name')}の作り方動画",
                 "description": description_plain,
-                "thumbnailUrl": f"https://img.youtube.com/vi/{youtube_id}/hqdefault.jpg",
+                "thumbnailUrl": main_image_url,
                 "contentUrl": f"https://www.youtube.com/watch?v={youtube_id}",
                 "embedUrl": f"https://www.youtube.com/embed/{youtube_id}",
                 "uploadDate": f"{upload_date}T00:00:00+09:00"
@@ -931,6 +1066,9 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ name }}", recipe.get("name", ""))
         html = html.replace("{{ description }}", recipe.get("description", ""))
         html = html.replace("{{ youtube }}", youtube_id or "")
+        html = html.replace("{{ main_image_src }}", esc(main_image_src))
+        html = html.replace("{{ main_image_url }}", esc(main_image_url))
+        html = html.replace("{{ main_image_size_attr }}", main_image_size_attr)
         html = html.replace("{{ file_name }}", file_name)
         html = html.replace("{{ formatted_time }}", formatted_time)
         html = html.replace("{{ difficulty_stars }}", difficulty_stars)
@@ -966,7 +1104,11 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ author_box_html }}", build_author_box(recipe))
         html = html.replace("{{ faq_html }}", build_faq_html(recipe))
 
-        column_text = format_recipe_column(recipe.get("column", ""))
+        column_text = remove_recipe_column_numbers(
+            recipe.get("columnHtml") or format_recipe_column(
+                recipe.get("column", "")
+            )
+        )
 
         if column_text:
             html = html.replace("{% if column %}", "").replace("{% endif %}", "")
@@ -999,5 +1141,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Use the existing selection logic to keep up to three step photos per recipe.",
     )
+    parser.add_argument(
+        "--columns-only",
+        action="store_true",
+        help="Update recipe-column markup without regenerating other page content.",
+    )
     args = parser.parse_args()
-    build_recipes(limit_step_images=args.limit_step_images)
+    if args.columns_only:
+        with open("js/recipes.json", "r", encoding="utf-8") as f:
+            update_recipe_columns(json.load(f))
+    else:
+        build_recipes(limit_step_images=args.limit_step_images)

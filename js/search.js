@@ -298,7 +298,7 @@ const heartHtml = `
                        <div class="zukan-card-inner">
                                 <div class="zukan-image-wrapper">
                                     <span class="zukan-no">No.${zukanNo}</span>
-<img src="https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg" alt="${recipe.name}のレシピ" loading="lazy" decoding="async" width="320" height="180">
+<img src="img/recipes/${recipe.id}/main.webp" alt="${recipe.name}のレシピ" loading="lazy" decoding="async" width="800" height="450" onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg';">
                                 </div>
                                 <div class="zukan-content">
                                     <div class="zukan-meta-row">

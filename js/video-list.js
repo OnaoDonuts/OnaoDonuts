@@ -123,14 +123,14 @@ function renderMoreCards() {
     const nextRecipes = filteredRecipes.slice(currentDisplayCount, currentDisplayCount + PAGE_SIZE);
 
     nextRecipes.forEach(recipe => {
-        const thumbImg = `https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg`;
+        const isShort = recipe.isShort === true || (recipe.category && recipe.category.includes(5));
+        const fallbackThumb = `https://img.youtube.com/vi/${recipe.youtube}/mqdefault.jpg`;
+        const thumbImg = isShort ? fallbackThumb : `img/recipes/${recipe.id}/main.webp`;
         const diff = parseInt(recipe.difficulty) || 0;
         let starHtml = "";
         for (let i = 1; i <= 5; i++) {
             starHtml += (i <= diff) ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
         }
-
-        const isShort = recipe.isShort === true || (recipe.category && recipe.category.includes(5));
         const gridClass = isShort 
                 ? 'col-4 col-md-4 col-lg-2 px-1 mb-2' 
                 : 'col-12 col-md-6 col-lg-4 mb-4';
@@ -143,7 +143,7 @@ function renderMoreCards() {
                 <div class="yt-card ${isShort ? 'is-short' : ''}" id="card-${recipe.youtube}">
                     <button type="button" class="yt-thumb-container" aria-label="${recipe.name}の動画を再生" onclick="playVideoInline('${recipe.youtube}', ${isShort})">
                         <div id="player-${recipe.youtube}" class="video-embed-wrapper">
-                            <img src="${thumbImg}" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="320" height="180">
+                            <img src="${thumbImg}" alt="" class="yt-thumb-img" loading="lazy" decoding="async" width="800" height="450" onerror="this.onerror=null; this.src='${fallbackThumb}';">
                             <div class="yt-play-badge"><i class="fas fa-play"></i></div>
                         </div>
                     </button>
