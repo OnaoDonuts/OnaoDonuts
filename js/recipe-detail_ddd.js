@@ -204,7 +204,7 @@ recipe.steps.forEach((section, sIndex) => { // セクションの番号(sIndex)�
     
     if (columnSection && columnContent) {
         if (recipe.column) {
-            columnContent.innerHTML = recipe.column;
+            columnContent.innerHTML = recipe.columnHtml || recipe.column;
             columnSection.style.display = 'block'; // コラムがある時はカードごと表示
         } else {
             columnSection.style.display = 'none';  // ない時はカードごと非表示

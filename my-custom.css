@@ -2127,6 +2127,10 @@ div:has(+ #videoContainer) h2::before,
     line-height: 1.5;
 }
 
+#recipeColumn h3.tips-column-title {
+    display: block;
+}
+
 .onao-ingredient-group h3,
 .onao-section-title h3 {
     font-size: 1.1rem !important;

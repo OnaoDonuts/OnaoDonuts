@@ -54,31 +54,114 @@ def select_adsense_review_step_images(recipe_id, raw_steps):
 
 TIPS_HEADING_PATTERN = re.compile(
     r'(?P<line_breaks>(?:<br\s*/?>\s*){2,})'
-    r'(?:(?P<number><strong>\s*[①-⑳]+\s*</strong>)\s*)?'
+    r'(?:<strong>\s*[①-⑳]+\s*</strong>\s*)?'
     r'<strong>(?P<title>.*?)</strong>',
     re.IGNORECASE | re.DOTALL,
 )
+COLUMN_PARAGRAPH_BREAK_PATTERN = re.compile(r'(?:<br\s*/?>\s*){2,}', re.IGNORECASE)
+TIP_NUMBER_MARKUP_PATTERN = re.compile(
+    r'<span\b[^>]*\bclass=["\'][^"\']*\btips-column-number\b[^"\']*["\'][^>]*>'
+    r'\s*[①-⑳]+\s*</span>\s*',
+    re.IGNORECASE,
+)
+
+
+def remove_recipe_column_numbers(column_html):
+    return TIP_NUMBER_MARKUP_PATTERN.sub("", column_html)
 
 
 def format_recipe_column(column):
-    """Style column headings and omit their separate number for bracketed labels."""
-    def format_heading(match):
-        title = match.group("title")
-        number = match.group("number")
-        title_text = htmllib.unescape(re.sub(r"<[^>]+>", "", title)).strip()
-        is_bracketed_title = re.match(r"【[^】]+】", title_text)
+    """Convert legacy recipe columns into semantic paragraphs and tip sections."""
+    column = str(column or "").strip()
+    if not column:
+        return ""
 
-        number_html = ""
-        if number and not is_bracketed_title:
-            number_text = re.sub(r"</?strong>", "", number, flags=re.IGNORECASE).strip()
-            number_html = f'<strong class="tips-column-number">{number_text}</strong> '
-
-        title_html = (
-            f'<strong class="tips-column-title search-intro-card-title">{title}</strong>'
+    def format_paragraphs(content):
+        paragraphs = COLUMN_PARAGRAPH_BREAK_PATTERN.split(content.strip())
+        return "".join(
+            f"<p>{paragraph.strip()}</p>"
+            for paragraph in paragraphs
+            if paragraph.strip()
         )
-        return f'{match.group("line_breaks")}{number_html}{title_html}'
 
-    return TIPS_HEADING_PATTERN.sub(format_heading, str(column or ""))
+    headings = list(TIPS_HEADING_PATTERN.finditer(column))
+    if not headings:
+        return format_paragraphs(column)
+
+    sections = [format_paragraphs(column[:headings[0].start()])]
+    summary = ""
+
+    for index, heading in enumerate(headings):
+        if index + 1 < len(headings):
+            body = column[heading.end():headings[index + 1].start()]
+        else:
+            tail = column[heading.end():]
+            final_breaks = list(COLUMN_PARAGRAPH_BREAK_PATTERN.finditer(tail))
+            if final_breaks:
+                final_break = final_breaks[-1]
+                body = tail[:final_break.start()]
+                summary = format_paragraphs(tail[final_break.end():])
+            else:
+                body = tail
+
+        body = re.sub(r'^(?:<br\s*/?>\s*)+', "", body, flags=re.IGNORECASE).strip()
+        paragraphs = format_paragraphs(body)
+
+        title = heading.group("title")
+
+        sections.append(
+            '<section class="search-intro-card tips-column-card">'
+            f'<h3 class="tips-column-title search-intro-card-title">'
+            f'{title}</h3>{paragraphs}</section>'
+        )
+
+    sections.append(summary)
+    return "".join(sections)
+
+
+def update_recipe_columns(recipes):
+    column_container = re.compile(
+        r'(?P<open><div\s+id="recipeColumn"[^>]*>)'
+        r'[\s\S]*?'
+        r'(?P<close></div>)',
+        re.IGNORECASE,
+    )
+    updates = []
+
+    for recipe in recipes:
+        if recipe.get("isShort") is True:
+            continue
+
+        column = recipe.get("columnHtml") or recipe.get("column", "")
+        if not column:
+            continue
+
+        file_name = f"recipe-{recipe['id']}.html"
+        if not os.path.exists(file_name):
+            raise FileNotFoundError(f"レシピページが見つかりません: {file_name}")
+
+        with open(file_name, "r", encoding="utf-8") as source:
+            page = source.read()
+
+        formatted_column = remove_recipe_column_numbers(
+            recipe.get("columnHtml") or format_recipe_column(column)
+        )
+        updated_page, count = column_container.subn(
+            lambda match: f'{match.group("open")}\n{formatted_column}\n{match.group("close")}',
+            page,
+        )
+        if count != 1:
+            raise ValueError(
+                f"{file_name} の #recipeColumn を1つ特定できませんでした（{count}件）。"
+            )
+
+        updates.append((file_name, updated_page))
+
+    for file_name, updated_page in updates:
+        with open(file_name, "w", encoding="utf-8") as output:
+            output.write(updated_page)
+
+    print(f"コラムを更新しました: {len(updates)} 件")
 
 
 def format_time(mins_str):
@@ -999,7 +1082,11 @@ def build_recipes(limit_step_images=False):
         html = html.replace("{{ author_box_html }}", build_author_box(recipe))
         html = html.replace("{{ faq_html }}", build_faq_html(recipe))
 
-        column_text = format_recipe_column(recipe.get("column", ""))
+        column_text = remove_recipe_column_numbers(
+            recipe.get("columnHtml") or format_recipe_column(
+                recipe.get("column", "")
+            )
+        )
 
         if column_text:
             html = html.replace("{% if column %}", "").replace("{% endif %}", "")
@@ -1032,5 +1119,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Use the existing selection logic to keep up to three step photos per recipe.",
     )
+    parser.add_argument(
+        "--columns-only",
+        action="store_true",
+        help="Update recipe-column markup without regenerating other page content.",
+    )
     args = parser.parse_args()
-    build_recipes(limit_step_images=args.limit_step_images)
+    if args.columns_only:
+        with open("js/recipes.json", "r", encoding="utf-8") as f:
+            update_recipe_columns(json.load(f))
+    else:
+        build_recipes(limit_step_images=args.limit_step_images)
