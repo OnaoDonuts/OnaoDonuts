@@ -1,7 +1,7 @@
 [
     {
         "id": "v010",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v139","v115","v137"],
         "name": "おしゃれピザパン",
         "title": "海外のバズり成形！",
         "seoTitle": "ピザパンのレシピを検証！楽しい成形パンの作り方",
@@ -271,7 +271,7 @@
     },
     {
         "id": "v012",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v116","v105","v062"],
         "name": "海外風クリームパン",
         "title": "海外のバズりレシピ検証！ほんとにできるのか！？",
         "seoTitle": "卵白生地＆クリーム検証！クリームパンのレシピ",
@@ -693,7 +693,7 @@
     },
     {
         "id": "v019",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v071","v143","v144"],
         "name": "切り株シナモンロール",
         "title": "巻き巻き楽しい！",
         "seoTitle": "巻き重ねて映える！切り株シナモンロールのレシピ",
@@ -1080,7 +1080,7 @@
     },
     {
         "id": "v027",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v127","v075","v068"],
         "name": "クロフィン",
         "title": "文句ばっかり言ってるとバチが当たる",
         "seoTitle": "クロフィンのレシピ！バターシート不要で簡単手作り",
@@ -1345,7 +1345,7 @@
     },
     {   
         "id": "v033",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v057","v034","v053"],
         "name": "クラプフェン",
         "title": "なんでそんなことに・・・",
         "seoTitle": "ドイツ揚げパン！シュー生地クラプフェンの本格レシピ",
@@ -1478,7 +1478,7 @@
     },
     {
         "id": "v034",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v057","v053","v056"],
         "name": "プレッツェルベーグル",
         "title": "独特の食感が最高！",
         "seoTitle": "プレッツェルベーグルのレシピ！重曹×ホームベーカリー",
@@ -1766,7 +1766,7 @@
     },
     {
         "id": "v038",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v077","v133","v060"],
         "name": "ボンボローニ",
         "title": "世間話お隣さんとの距離感",
         "seoTitle": "強力粉100%でふわふわ！本格ボンボローニのレシピ",
@@ -4160,7 +4160,7 @@
     },
     {
         "id": "v071",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v143","v144","v114"],
         "name": "アメリカンシナモンロール",
         "title": "これぞアメリカの味！",
         "seoTitle": "シナボン風！HBでアメリカンシナモンロールのレシピ",
@@ -4600,7 +4600,7 @@
     },
     {
         "id": "v076",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v142","v096","v042"],
         "name": "ハンバーガーバンズ",
         "title": "気の乗らないBBQってありますよね",
         "seoTitle": "ハンバーガーバンズのレシピ！HB×湯種でふわふわブリオッシュ",
@@ -5160,7 +5160,7 @@
     },
     {
         "id": "v080",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v114","v025","v077"],
         "name": "有塩バタークッキー",
         "title": "『無塩バターに塩ひとつまみ』という矛盾",
         "seoTitle": "有塩バタークッキーのレシピ！無塩との違いも徹底検証",
@@ -12414,7 +12414,7 @@
     },
     {
         "id": "v144",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v136","v135","v068"],
         "name": "チョコレートバブカ",
         "title": "卵黄と蜂蜜でしっとり生地！",
         "seoTitle": "チョコレートバブカのレシピ！パウンド型で簡単",
@@ -12593,7 +12593,7 @@
     },
     {
         "id": "v145",
-        "relatedRecipeIds": [],
+        "relatedRecipeIds": ["v130","v142","v129"],
         "name": "全粒粉食パン",
         "title": "最高のしっとり食感！",
         "seoTitle": "全粒粉食パンのレシピ！パウンド型でパサつかない",

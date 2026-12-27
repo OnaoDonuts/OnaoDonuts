@@ -5990,3 +5990,9 @@ body :is(main, article, .container, .container-fluid, .onao-lead-card, .search-i
         display: none !important;
     }
 }
+
+@media (max-width: 991px) and (max-height: 520px) {
+    #footer-nav-placeholder {
+        display: none !important;
+    }
+}
