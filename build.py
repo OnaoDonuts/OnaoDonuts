@@ -1084,7 +1084,7 @@ def build_recipes(limit_step_images=False):
         # ページの <title> / og:title 用。seoTitle があればそれを、無ければレシピ名を使う（サイト名は自動で付く）
         seo_title = str(recipe.get("seoTitle") or "").strip() or recipe.get("name", "")
         html = html.replace("{{ seo_title }}", esc(seo_title))
-        if len(seo_title) + len(" | おなおドーナツ") > 35:
+        if len(seo_title) + len(" | おなおドーナツ") > 36:
             long_titles.append((recipe_id, seo_title, len(seo_title) + len(" | おなおドーナツ")))
 
         # 関連レシピ（固定）
